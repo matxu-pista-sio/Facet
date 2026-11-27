@@ -34,6 +34,9 @@ int grab(QQmlEngine &engine, const QVariantMap &props, QSize size, qreal dpr, co
     QQuickWindow window(&control);
     window.setColor(Qt::transparent);
     window.resize(size);
+    // The window is never shown, so nothing resizes its content item (and the
+    // popup overlay that follows it); do it here or popups get squeezed.
+    window.contentItem()->setSize(size);
     if (!control.initialize()) {
         qWarning("could not initialize the scene graph");
         return 2;

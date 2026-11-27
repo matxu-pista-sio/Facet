@@ -6,6 +6,236 @@ import Facet.Blueprint
 import Facet.Gallery
 
 GalleryPage {
+    id: page
     title: "Overlays"
-    description: "Coming soon."
+    description: "Menu, Popup (Blueprint Popover), ToolTip, Dialog and Drawer. Popups inherit "
+               + "Blueprint.theme from the item they belong to. The examples below are pinned open; "
+               + "the buttons open real, interactive ones."
+
+    // A placeholder that keeps a pinned popup open only while it is scrolled into view.
+    // Popups are placed when they open, so wait until the layouts have
+    // positioned the stage before opening them.
+    component Stage: Item {
+        id: stage
+        property bool laidOut: false
+        readonly property bool inView: {
+            if (!laidOut || !pinned.checked)
+                return false
+            page.contentY // re-evaluate while scrolling
+            page.height
+            const p = mapToItem(page, 0, 0)
+            return p.y > -20 && p.y + height < page.height + 20
+        }
+        Timer {
+            interval: 50
+            running: true
+            onTriggered: stage.laidOut = true
+        }
+    }
+
+    Switch {
+        id: pinned
+        text: "Pin the example overlays open"
+        checked: true
+    }
+
+    Example {
+        title: "Menu"
+        description: "Icons use icon.name, submenus show a caret, checkable items a tick, and "
+                   + "Blueprint.intent colors an item. A string Action.shortcut becomes the right label."
+
+        Stage {
+            width: 230
+            height: 300
+            Menu {
+                visible: parent.inView
+                closePolicy: Popup.NoAutoClose
+                Action { text: "New"; icon.name: "new-object"; shortcut: "Ctrl+N" }
+                Action { text: "Open…"; icon.name: "folder-open"; shortcut: "Ctrl+O" }
+                Action { text: "Save"; icon.name: "floppy-disk"; shortcut: "Ctrl+S" }
+                MenuSeparator { }
+                MenuItem { text: "Show hidden files"; checkable: true; checked: true }
+                MenuItem { text: "Show previews"; checkable: true }
+                Menu {
+                    title: "Export"
+                    MenuItem { text: "PDF" }
+                    MenuItem { text: "PNG" }
+                }
+                MenuItem { text: "Print"; icon.name: "print"; enabled: false }
+                MenuSeparator { }
+                MenuItem { text: "Delete"; icon.name: "trash"; Blueprint.intent: Blueprint.Danger }
+            }
+        }
+
+        Button {
+            text: "Open menu"
+            icon.name: "share"
+            Blueprint.rightIcon: "caret-down"
+            onClicked: dropdown.open()
+            Menu {
+                id: dropdown
+                y: parent.height + 4
+                MenuItem { text: "Copy link"; icon.name: "link" }
+                MenuItem { text: "Duplicate"; icon.name: "duplicate" }
+                MenuItem { text: "History"; icon.name: "history" }
+                MenuSeparator { }
+                MenuItem { text: "Archive"; icon.name: "archive"; Blueprint.intent: Blueprint.Warning }
+            }
+        }
+    }
+
+    Example {
+        title: "Popover and ToolTip"
+        description: "Popup is drawn as a Blueprint Popover (elevation 3). ToolTip is inverted in the dark theme."
+
+        Stage {
+            width: 300
+            height: 170
+            Popup {
+                visible: parent.inView
+                closePolicy: Popup.NoAutoClose
+                width: 280
+                ColumnLayout {
+                    anchors.fill: parent
+                    spacing: 12
+                    Label {
+                        text: "Confirm deletion"
+                        font.weight: Font.DemiBold
+                        font.pixelSize: 16
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.Wrap
+                        text: "Are you sure you want to delete these items?"
+                    }
+                    RowLayout {
+                        Layout.alignment: Qt.AlignRight
+                        spacing: 8
+                        Button { text: "Cancel" }
+                        Button { text: "Delete"; Blueprint.intent: Blueprint.Danger }
+                    }
+                }
+            }
+        }
+
+        Stage {
+            width: 380
+            height: 170
+            Button {
+                y: 60
+                text: "Hover target"
+                ToolTip { visible: parent.parent.inView; text: "A Blueprint tooltip" }
+            }
+            Button {
+                x: 200
+                y: 60
+                text: "Intent"
+                Blueprint.intent: Blueprint.Primary
+                ToolTip {
+                    visible: parent.parent.inView
+                    text: "Saved"
+                    Blueprint.intent: Blueprint.Success
+                }
+            }
+            Button {
+                y: 120
+                text: "Hover me"
+                ToolTip.visible: hovered
+                ToolTip.text: "Shown on hover"
+                ToolTip.delay: 100
+            }
+        }
+    }
+
+    Example {
+        title: "Dialog"
+        description: "A white header with an optional icon (iconName) and a close button, 16px body margins "
+                   + "and right-aligned footer buttons; the accept button is primary."
+
+        Stage {
+            width: 580
+            height: 190
+            Dialog {
+                visible: parent.inView
+                modal: false
+                closePolicy: Popup.NoAutoClose
+                title: "Rename project"
+                iconName: "edit"
+                standardButtons: Dialog.Ok | Dialog.Cancel
+                ColumnLayout {
+                    anchors.fill: parent
+                    spacing: 8
+                    Label {
+                        Layout.fillWidth: true
+                        wrapMode: Text.Wrap
+                        text: "Choose a new name for the project. Links to the old name keep working."
+                    }
+                    Label {
+                        text: "Dialogs open with Blueprint's 300 ms bounce."
+                        color: Tokens.of(page.Blueprint.dark).textMuted
+                    }
+                }
+            }
+        }
+
+        ColumnLayout {
+            spacing: 12
+            Button {
+                text: "Open modal dialog"
+                Blueprint.intent: Blueprint.Primary
+                onClicked: modalDialog.open()
+            }
+            Button {
+                text: "Open drawer"
+                icon.name: "properties"
+                onClicked: drawer.open()
+            }
+        }
+    }
+
+    // Keep the page as the dialog's parent (so it follows the page's theme)
+    // and center it in the window's overlay.
+    Dialog {
+        id: modalDialog
+        anchors.centerIn: Overlay.overlay
+        modal: true
+        title: "Delete project?"
+        iconName: "trash"
+        standardButtons: Dialog.Yes | Dialog.No
+        Label {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: "This permanently deletes the project and its 24 files. This cannot be undone."
+        }
+    }
+
+    // A Drawer lives in the window overlay, so it follows the window's theme;
+    // bind it to the page's theme because this gallery themes the page.
+    Drawer {
+        id: drawer
+        Blueprint.theme: page.Blueprint.theme
+        edge: Qt.RightEdge
+        width: 360
+        height: page.height
+        ColumnLayout {
+            anchors.fill: parent
+            spacing: 12
+            Label {
+                text: "Properties"
+                font.pixelSize: 18
+                font.weight: Font.DemiBold
+            }
+            Label {
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+                text: "Drawers slide in from an edge in 200 ms and dim the rest of the window."
+            }
+            Item { Layout.fillHeight: true }
+            Button {
+                Layout.alignment: Qt.AlignRight
+                text: "Close"
+                onClicked: drawer.close()
+            }
+        }
+    }
 }

@@ -41,6 +41,25 @@ set(FACET_BLUEPRINT_CONTROLS_SELECTION
 )
 
 set(FACET_BLUEPRINT_CONTROLS_OVERLAYS
+    Dialog.qml
+    DialogButtonBox.qml
+    Drawer.qml
+    ItemDelegate.qml
+    Menu.qml
+    MenuBar.qml
+    MenuBarItem.qml
+    MenuItem.qml
+    MenuSeparator.qml
+    Popup.qml
+    ScrollBar.qml
+    ScrollIndicator.qml
+    ScrollView.qml
+    SplitView.qml
+    TabBar.qml
+    TabButton.qml
+    ToolBar.qml
+    ToolSeparator.qml
+    ToolTip.qml
 )
 
 # Blueprint-only components (Icon, Tag, Callout, Card, ...).
@@ -108,6 +127,7 @@ set(FACET_BLUEPRINT_INTERNAL_MORE
     ComponentSegment.qml
     DataCell.qml
     ToastButton.qml
+    OverlayBackdrop.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
