@@ -171,6 +171,30 @@ void Blueprint::resetIntent()
     setIntent(NoIntent);
 }
 
+void Blueprint::setRightIcon(const QString &icon)
+{
+    if (m_rightIcon == icon)
+        return;
+    m_rightIcon = icon;
+    emit rightIconChanged();
+}
+
+void Blueprint::setLoading(bool loading)
+{
+    if (m_loading == loading)
+        return;
+    m_loading = loading;
+    emit loadingChanged();
+}
+
+void Blueprint::setAlignText(Qt::Alignment alignment)
+{
+    if (m_alignText == alignment)
+        return;
+    m_alignText = alignment;
+    emit alignTextChanged();
+}
+
 void Blueprint::attachedParentChange(QQuickAttachedPropertyPropagator *newParent,
                                      QQuickAttachedPropertyPropagator *)
 {

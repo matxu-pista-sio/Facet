@@ -9,7 +9,7 @@
 // theme, size and variant propagate down the item/popup/window tree exactly
 // like Material.theme does (a Pane with `Blueprint.theme: Blueprint.Dark`
 // turns its whole subtree dark, like Blueprint's `.bp6-dark` class).
-// intent only applies to the item it is set on.
+// intent, rightIcon, loading and alignText only apply to the item they are set on.
 class Blueprint : public QQuickAttachedPropertyPropagator
 {
     Q_OBJECT
@@ -18,6 +18,9 @@ class Blueprint : public QQuickAttachedPropertyPropagator
     Q_PROPERTY(Size size READ size WRITE setSize RESET resetSize NOTIFY sizeChanged FINAL)
     Q_PROPERTY(Variant variant READ variant WRITE setVariant RESET resetVariant NOTIFY variantChanged FINAL)
     Q_PROPERTY(Intent intent READ intent WRITE setIntent RESET resetIntent NOTIFY intentChanged FINAL)
+    Q_PROPERTY(QString rightIcon READ rightIcon WRITE setRightIcon NOTIFY rightIconChanged FINAL)
+    Q_PROPERTY(bool loading READ loading WRITE setLoading NOTIFY loadingChanged FINAL)
+    Q_PROPERTY(Qt::Alignment alignText READ alignText WRITE setAlignText NOTIFY alignTextChanged FINAL)
     QML_ELEMENT
     QML_ATTACHED(Blueprint)
     QML_UNCREATABLE("Blueprint is an attached property")
@@ -52,12 +55,24 @@ public:
     void setIntent(Intent intent);
     void resetIntent();
 
+    QString rightIcon() const { return m_rightIcon; }
+    void setRightIcon(const QString &icon);
+
+    bool loading() const { return m_loading; }
+    void setLoading(bool loading);
+
+    Qt::Alignment alignText() const { return m_alignText; }
+    void setAlignText(Qt::Alignment alignment);
+
 Q_SIGNALS:
     void themeChanged();
     void darkChanged();
     void sizeChanged();
     void variantChanged();
     void intentChanged();
+    void rightIconChanged();
+    void loadingChanged();
+    void alignTextChanged();
 
 protected:
     void attachedParentChange(QQuickAttachedPropertyPropagator *newParent,
@@ -73,6 +88,9 @@ private:
     Size m_size = Medium;
     Variant m_variant = Solid;
     Intent m_intent = NoIntent;
+    QString m_rightIcon;
+    bool m_loading = false;
+    Qt::Alignment m_alignText = Qt::AlignHCenter;
     bool m_explicitTheme = false;
     bool m_explicitSize = false;
     bool m_explicitVariant = false;

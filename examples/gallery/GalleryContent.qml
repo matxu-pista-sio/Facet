@@ -1,23 +1,93 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
+// The gallery UI. Main.qml shows it in a window; `facet-gallery --grab`
+// renders it headless for the README screenshots.
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Effects
+import QtQuick.Layouts
 import Facet.Blueprint
 
 Page {
     id: root
-    property string page
+
+    property string page: "Buttons"
     property string themeName: "system"
     property bool bare
+
+    readonly property var pages: [
+        { name: "Buttons", icon: "widget-button" },
+        { name: "Inputs", icon: "text-highlight" },
+        { name: "Selection", icon: "segmented-control" },
+        { name: "Overlays", icon: "applications" },
+        { name: "Navigation", icon: "menu" },
+        { name: "Components", icon: "cube" },
+        { name: "Groups", icon: "group-objects" },
+        { name: "Data", icon: "th" },
+        { name: "Icons", icon: "media" }
+    ]
 
     Blueprint.theme: themeName === "dark" ? Blueprint.Dark
                    : themeName === "light" ? Blueprint.Light : Blueprint.System
 
-    Column {
-        anchors.centerIn: parent
-        spacing: 10
-        Text { text: BlueprintIcons.glyph("cog") + " " + BlueprintIcons.glyph("tick"); font.family: BlueprintIcons.family16; font.pixelSize: 32; color: Colors.blue3 }
-        Button { text: "Hello" }
-        Item { width: 120; height: 60; RectangularShadow { anchors.fill: r; radius: 4; blur: 24; offset.y: 8; color: "#a0000000" } Rectangle { id: r; anchors.fill: parent; radius: 4; color: "white" } }
+    RowLayout {
+        anchors.fill: parent
+        spacing: 0
+
+        Rectangle {
+            visible: !root.bare
+            Layout.fillHeight: true
+            Layout.preferredWidth: 220
+            color: Tokens.of(root.Blueprint.dark).surface
+
+            Rectangle {
+                anchors.right: parent.right
+                width: 1
+                height: parent.height
+                color: Tokens.of(root.Blueprint.dark).divider
+            }
+
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 12
+                spacing: 2
+
+                RowLayout {
+                    Layout.margins: 8
+                    Layout.bottomMargin: 16
+                    spacing: 8
+                    Icon { name: "style"; size: 20; Blueprint.intent: Blueprint.Primary }
+                    Label { text: "Facet"; font.pixelSize: 18; font.weight: Font.DemiBold }
+                    Label { text: "Blueprint"; color: Tokens.of(root.Blueprint.dark).textMuted }
+                }
+
+                Repeater {
+                    model: root.pages
+                    delegate: Button {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        text: modelData.name
+                        icon.name: modelData.icon
+                        checked: root.page === modelData.name
+                        flat: true
+                        onClicked: root.page = modelData.name
+                        Blueprint.alignText: Qt.AlignLeft
+                    }
+                }
+
+                Item { Layout.fillHeight: true }
+
+                Switch {
+                    Layout.margins: 8
+                    text: "Dark theme"
+                    checked: root.Blueprint.dark
+                    onToggled: root.themeName = checked ? "dark" : "light"
+                }
+            }
+        }
+
+        Loader {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            source: Qt.resolvedUrl("pages/" + root.page + "Page.qml")
+        }
     }
 }

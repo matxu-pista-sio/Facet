@@ -6,6 +6,17 @@ qt_add_qml_module(facet-gallery
     QML_FILES
         Main.qml
         GalleryContent.qml
+        GalleryPage.qml
+        Example.qml
+        pages/ButtonsPage.qml
+        pages/InputsPage.qml
+        pages/SelectionPage.qml
+        pages/OverlaysPage.qml
+        pages/NavigationPage.qml
+        pages/ComponentsPage.qml
+        pages/GroupsPage.qml
+        pages/DataPage.qml
+        pages/IconsPage.qml
 )
 
 target_link_libraries(facet-gallery PRIVATE
