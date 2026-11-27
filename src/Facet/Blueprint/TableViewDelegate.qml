@@ -4,17 +4,18 @@
 //
 // The table look is read from the TableView:
 //   - `alternatingRows: true` gives Blueprint's striped rows;
-//   - optional properties `bordered`, `compact`, `interactive` and
+//   - optional properties `bordered`, `compact`, `interactiveRows` and
 //     `hoveredRow` (declare them on your TableView) turn on column lines,
 //     30px rows and row hover:
 //
 //     TableView {
 //         property bool bordered: true
-//         property bool interactive: true
+//         property bool interactiveRows: true
 //         property int hoveredRow: -1
 //         alternatingRows: true
 //         ...
 //     }
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Blueprint
@@ -28,7 +29,7 @@ T.TableViewDelegate {
 
     readonly property var __view: tableView
     readonly property bool __compact: !!(__view && __view.compact)
-    readonly property bool __interactive: !!(__view && __view.interactive && __view.hoveredRow !== undefined)
+    readonly property bool __interactive: !!(__view && __view.interactiveRows && __view.hoveredRow !== undefined)
 
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
@@ -83,7 +84,6 @@ T.TableViewDelegate {
     // The edit delegate is a separate component and does not follow the
     // control rules.
     // qmllint disable attached-property-reuse
-    // qmllint disable controls-attached-property-reuse
     TableView.editDelegate: FocusScope {
         width: parent.width
         height: parent.height
@@ -104,5 +104,4 @@ T.TableViewDelegate {
         }
     }
     // qmllint enable attached-property-reuse
-    // qmllint enable controls-attached-property-reuse
 }
