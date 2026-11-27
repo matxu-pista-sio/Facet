@@ -22,6 +22,8 @@ set(FACET_BLUEPRINT_CONTROLS_SELECTION
     CheckDelegate.qml
     RadioButton.qml
     RadioDelegate.qml
+    RangeSlider.qml
+    Slider.qml
     Switch.qml
     SwitchDelegate.qml
 )
@@ -53,6 +55,7 @@ set(FACET_BLUEPRINT_INTERNAL
 set(FACET_BLUEPRINT_INTERNAL_MORE
     SelectionDelegateBackground.qml
     SelectionIndicator.qml
+    SelectionSliderHandle.qml
     SwitchIndicator.qml
 )
 
