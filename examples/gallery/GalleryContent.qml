@@ -28,6 +28,15 @@ Page {
     Blueprint.theme: themeName === "dark" ? Blueprint.Dark
                    : themeName === "light" ? Blueprint.Light : Blueprint.System
 
+    // Popups, menus and tooltips live in the window's overlay and inherit
+    // their theme from the window, so apply the gallery theme there too. An
+    // app would just set Blueprint.theme on its ApplicationWindow.
+    Binding {
+        target: root.Window.window ? root.Window.window.Blueprint : null
+        property: "theme"
+        value: root.Blueprint.theme
+    }
+
     RowLayout {
         anchors.fill: parent
         spacing: 0
