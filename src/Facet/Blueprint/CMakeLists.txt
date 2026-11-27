@@ -52,6 +52,27 @@ set(FACET_BLUEPRINT_COMPONENTS
 
 set(FACET_BLUEPRINT_COMPONENTS_EXTRAS
     InputGroup.qml
+    Breadcrumbs.qml
+    ButtonStrip.qml
+    Callout.qml
+    Card.qml
+    Code.qml
+    ControlGroup.qml
+    Divider.qml
+    EntityTitle.qml
+    FormGroup.qml
+    Heading.qml
+    KeyCombo.qml
+    Navbar.qml
+    NavbarDivider.qml
+    NavbarGroup.qml
+    NavbarHeading.qml
+    NonIdealState.qml
+    Section.qml
+    SectionCard.qml
+    SegmentedControl.qml
+    Skeleton.qml
+    Tag.qml
 )
 
 set(FACET_BLUEPRINT_COMPONENTS_DATA
@@ -72,6 +93,8 @@ set(FACET_BLUEPRINT_INTERNAL_MORE
     SelectionIndicator.qml
     SelectionSliderHandle.qml
     SwitchIndicator.qml
+    ComponentKey.qml
+    ComponentSegment.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
