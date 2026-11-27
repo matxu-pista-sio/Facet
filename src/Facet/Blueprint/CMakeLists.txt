@@ -18,8 +18,12 @@ set(FACET_BLUEPRINT_CONTROLS_INPUTS
 )
 
 set(FACET_BLUEPRINT_CONTROLS_SELECTION
+    BusyIndicator.qml
     CheckBox.qml
     CheckDelegate.qml
+    Dial.qml
+    PageIndicator.qml
+    ProgressBar.qml
     RadioButton.qml
     RadioDelegate.qml
     RangeSlider.qml
