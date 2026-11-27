@@ -16,6 +16,7 @@
 //
 // A row can also be an object keyed by column title. For large or editable
 // data use TableView + HorizontalHeaderView, which this style draws the same.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Facet.Blueprint

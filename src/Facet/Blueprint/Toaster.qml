@@ -20,6 +20,7 @@
 //     }
 //
 // show() returns a key; show() again with { key } updates that toast in place.
+pragma ComponentBehavior: Bound
 import QtQuick
 import Facet.Blueprint
 

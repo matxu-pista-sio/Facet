@@ -118,7 +118,8 @@ T.SearchField {
         y: control.height + 4
         width: Math.max(control.width, 180)
         height: Math.min(contentItem.implicitHeight + topPadding + bottomPadding,
-                         control.Window.height - topMargin - bottomMargin)
+                         (T.Overlay.overlay ? T.Overlay.overlay.height : control.height * 10)
+                         - topMargin - bottomMargin)
         topMargin: 8
         bottomMargin: 8
         padding: 4
