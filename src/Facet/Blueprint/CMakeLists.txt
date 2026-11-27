@@ -31,6 +31,18 @@ set(FACET_BLUEPRINT_COMPONENTS
 )
 
 set(FACET_BLUEPRINT_COMPONENTS_EXTRAS
+    Callout.qml
+    Card.qml
+    Code.qml
+    Divider.qml
+    EntityTitle.qml
+    Heading.qml
+    KeyCombo.qml
+    NonIdealState.qml
+    Section.qml
+    SectionCard.qml
+    Skeleton.qml
+    Tag.qml
 )
 
 set(FACET_BLUEPRINT_COMPONENTS_DATA
@@ -45,6 +57,7 @@ set(FACET_BLUEPRINT_INTERNAL
 )
 
 set(FACET_BLUEPRINT_INTERNAL_MORE
+    ComponentKey.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
