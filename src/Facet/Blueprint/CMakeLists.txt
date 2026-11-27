@@ -84,6 +84,9 @@ qt_add_qml_module(FacetBlueprint
 )
 add_library(Facet::Blueprint ALIAS FacetBlueprint)
 add_library(Facet::BlueprintPlugin ALIAS FacetBlueprintplugin)
+# Installed/exported as Facet::Blueprint and Facet::BlueprintPlugin too.
+set_target_properties(FacetBlueprint PROPERTIES EXPORT_NAME Blueprint)
+set_target_properties(FacetBlueprintplugin PROPERTIES EXPORT_NAME BlueprintPlugin)
 
 target_compile_features(FacetBlueprint PUBLIC cxx_std_17)
 target_link_libraries(FacetBlueprint
