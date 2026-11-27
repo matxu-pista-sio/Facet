@@ -1,6 +1,7 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
 // The gallery UI. Main.qml shows it in a window; `facet-gallery --grab`
 // renders it headless for the README screenshots.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts

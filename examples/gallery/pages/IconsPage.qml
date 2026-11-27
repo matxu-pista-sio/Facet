@@ -1,4 +1,5 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
