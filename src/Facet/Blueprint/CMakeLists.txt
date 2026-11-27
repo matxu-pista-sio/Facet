@@ -26,6 +26,18 @@ if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
 endif()
 
 set(FACET_BLUEPRINT_CONTROLS_SELECTION
+    BusyIndicator.qml
+    CheckBox.qml
+    CheckDelegate.qml
+    Dial.qml
+    PageIndicator.qml
+    ProgressBar.qml
+    RadioButton.qml
+    RadioDelegate.qml
+    RangeSlider.qml
+    Slider.qml
+    Switch.qml
+    SwitchDelegate.qml
 )
 
 set(FACET_BLUEPRINT_CONTROLS_OVERLAYS
@@ -56,6 +68,10 @@ set(FACET_BLUEPRINT_INTERNAL
 set(FACET_BLUEPRINT_INTERNAL_MORE
     InputBackground.qml
     InputStepper.qml
+    SelectionDelegateBackground.qml
+    SelectionIndicator.qml
+    SelectionSliderHandle.qml
+    SwitchIndicator.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
