@@ -17,6 +17,8 @@ qt_add_qml_module(facet-gallery
         pages/GroupsPage.qml
         pages/DataPage.qml
         pages/IconsPage.qml
+    SOURCES
+        gallerytreemodel.h gallerytreemodel.cpp
 )
 
 target_link_libraries(facet-gallery PRIVATE

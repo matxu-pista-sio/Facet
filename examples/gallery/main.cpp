@@ -65,6 +65,9 @@ int grab(QQmlEngine &engine, const QVariantMap &props, QSize size, qreal dpr, co
         qWarning() << component.errorString();
         return 1;
     }
+    // The window is never shown, so size its content item by hand; the popup
+    // overlay follows it (otherwise popups are clamped into a 0x0 overlay).
+    window.contentItem()->setSize(size);
     item->setParentItem(window.contentItem());
     item->setSize(size);
 

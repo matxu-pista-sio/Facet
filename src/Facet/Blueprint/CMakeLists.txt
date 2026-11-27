@@ -76,6 +76,17 @@ set(FACET_BLUEPRINT_COMPONENTS_EXTRAS
 )
 
 set(FACET_BLUEPRINT_COMPONENTS_DATA
+    Alert.qml
+    Collapse.qml
+    HorizontalHeaderView.qml
+    HorizontalHeaderViewDelegate.qml
+    HtmlTable.qml
+    TableViewDelegate.qml
+    Toast.qml
+    Toaster.qml
+    TreeViewDelegate.qml
+    VerticalHeaderView.qml
+    VerticalHeaderViewDelegate.qml
 )
 
 # Building blocks shared by the controls; visible only inside this module.
@@ -95,6 +106,8 @@ set(FACET_BLUEPRINT_INTERNAL_MORE
     SwitchIndicator.qml
     ComponentKey.qml
     ComponentSegment.qml
+    DataCell.qml
+    ToastButton.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
