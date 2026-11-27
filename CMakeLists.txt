@@ -3,7 +3,6 @@ cmake_minimum_required(VERSION 3.22)
 project(Facet
     VERSION 0.1.0
     DESCRIPTION "Design-system styles for Qt Quick Controls"
-    HOMEPAGE_URL "https://github.com/YasserGrimes/facet"
     LANGUAGES CXX)
 
 # Facet targets Qt 6.12 LTS and newer.
