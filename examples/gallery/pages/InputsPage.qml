@@ -6,6 +6,103 @@ import Facet.Blueprint
 import Facet.Gallery
 
 GalleryPage {
+    id: page
     title: "Inputs"
-    description: "Coming soon."
+    description: "TextField, TextArea, SpinBox, ComboBox and SearchField from QtQuick.Controls, drawn as "
+               + "Blueprint inputs, plus InputGroup for a left icon and a right element. "
+               + "Blueprint.intent colors the ring and Blueprint.size sets the height."
+
+    readonly property var intents: [
+        { name: "Primary", value: Blueprint.Primary },
+        { name: "Success", value: Blueprint.Success },
+        { name: "Warning", value: Blueprint.Warning },
+        { name: "Danger", value: Blueprint.Danger }
+    ]
+
+    Example {
+        title: "TextField"
+        TextField { placeholderText: "Placeholder" }
+        TextField { text: "Value" }
+        TextField { id: focused; text: "Focused"; Component.onCompleted: forceActiveFocus() }
+        TextField { text: "Read-only"; readOnly: true }
+        TextField { text: "Disabled"; enabled: false }
+    }
+
+    Example {
+        title: "Intents"
+        Repeater {
+            model: page.intents
+            delegate: TextField {
+                required property var modelData
+                text: modelData.name
+                Blueprint.intent: modelData.value
+            }
+        }
+    }
+
+    Example {
+        title: "Sizes"
+        TextField { placeholderText: "Small"; Blueprint.size: Blueprint.Small }
+        TextField { placeholderText: "Regular" }
+        TextField { placeholderText: "Large"; Blueprint.size: Blueprint.Large }
+    }
+
+    Example {
+        title: "InputGroup"
+        description: "A TextField with leftIcon and rightElement. Buttons on the right are minimal and sized to fit."
+        InputGroup { leftIcon: "search"; placeholderText: "Search…" }
+        InputGroup {
+            leftIcon: "lock"
+            text: "hunter2"
+            echoMode: TextInput.Password
+            rightElement: Button { icon.name: "eye-off" }
+        }
+        InputGroup {
+            leftIcon: "filter"
+            placeholderText: "Filter histogram…"
+            rightElement: Button { icon.name: "arrow-right"; Blueprint.intent: Blueprint.Primary }
+        }
+        InputGroup {
+            leftIcon: "search"
+            placeholderText: "Large"
+            Blueprint.size: Blueprint.Large
+            rightElement: Button { icon.name: "cross" }
+        }
+        InputGroup { leftIcon: "filter"; placeholderText: "Round"; round: true }
+        InputGroup { leftIcon: "person"; text: "Disabled"; enabled: false }
+    }
+
+    Example {
+        title: "SearchField"
+        SearchField { suggestionModel: ["Apple", "Banana", "Cherry", "Date"] }
+        SearchField { text: "Query" }
+    }
+
+    Example {
+        title: "SpinBox (NumericInput)"
+        SpinBox { from: 0; to: 100; value: 42; editable: true }
+        SpinBox { from: 0; to: 100; value: 7; Blueprint.intent: Blueprint.Danger; editable: true }
+        SpinBox { from: 0; to: 100; value: 12; Blueprint.size: Blueprint.Large; editable: true }
+        SpinBox { from: 0; to: 100; value: 3; enabled: false }
+    }
+
+    Example {
+        title: "ComboBox (HTMLSelect)"
+        ComboBox { model: ["Choose an item…", "Apple", "Banana", "Cherry"] }
+        ComboBox { model: ["Minimal", "Apple", "Banana"]; Blueprint.variant: Blueprint.Minimal }
+        ComboBox { model: ["Large", "Apple", "Banana"]; Blueprint.size: Blueprint.Large }
+        ComboBox { model: ["Disabled"]; enabled: false }
+        ComboBox { model: ["Editable", "Apple", "Banana"]; editable: true }
+    }
+
+    Example {
+        title: "TextArea"
+        TextArea {
+            width: 360
+            wrapMode: TextEdit.Wrap
+            text: "Blueprint text areas use a monospace font.\nThey grow with their content."
+        }
+        TextArea { width: 240; placeholderText: "Placeholder" }
+        TextArea { width: 240; text: "Danger"; Blueprint.intent: Blueprint.Danger }
+    }
 }

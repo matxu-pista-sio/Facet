@@ -15,7 +15,15 @@ set(FACET_BLUEPRINT_CONTROLS_BASE
 )
 
 set(FACET_BLUEPRINT_CONTROLS_INPUTS
+    ComboBox.qml
+    SpinBox.qml
+    TextArea.qml
+    TextField.qml
 )
+# T.SearchField is new in Qt 6.10.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
+    list(APPEND FACET_BLUEPRINT_CONTROLS_INPUTS SearchField.qml)
+endif()
 
 set(FACET_BLUEPRINT_CONTROLS_SELECTION
 )
@@ -31,6 +39,7 @@ set(FACET_BLUEPRINT_COMPONENTS
 )
 
 set(FACET_BLUEPRINT_COMPONENTS_EXTRAS
+    InputGroup.qml
 )
 
 set(FACET_BLUEPRINT_COMPONENTS_DATA
@@ -45,6 +54,8 @@ set(FACET_BLUEPRINT_INTERNAL
 )
 
 set(FACET_BLUEPRINT_INTERNAL_MORE
+    InputBackground.qml
+    InputStepper.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
