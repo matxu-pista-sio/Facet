@@ -1,0 +1,20 @@
+Facet
+Copyright 2026 Yasser Grimes
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party material:
+
+  Blueprint (@blueprintjs/core, @blueprintjs/colors, @blueprintjs/icons)
+  Copyright Palantir Technologies, Inc.
+  Licensed under the Apache License, Version 2.0 (see 3rdparty/blueprintjs/LICENSE)
+  https://github.com/palantir/blueprint
+
+  - src/Facet/Blueprint/fonts/blueprint-icons-16.ttf, blueprint-icons-20.ttf
+    (unmodified, from @blueprintjs/icons 6.17.0)
+  - tools/blueprint-icons.json (unmodified, from @blueprintjs/icons 6.17.0)
+  - Design tokens (colors, sizes, shadows) in src/Facet/Blueprint/*.qml are
+    derived from the @blueprintjs/core 6.23.3 and @blueprintjs/colors 5.1.16
+    SCSS sources.
+
+Facet is not affiliated with or endorsed by Palantir Technologies.

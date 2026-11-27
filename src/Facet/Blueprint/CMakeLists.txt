@@ -1,0 +1,48 @@
+# Facet.Blueprint: a Qt Quick Controls style that matches Palantir Blueprint,
+# plus the Blueprint components that Qt Quick Controls does not have.
+
+# Style files: one per Qt Quick Controls type. They derive from QtQuick.Templates
+# and must not import QtQuick.Controls. Anything not listed falls back to Basic.
+set(FACET_BLUEPRINT_CONTROLS
+    ApplicationWindow.qml
+)
+
+# Blueprint-only components (Icon, Tag, Callout, Card, ...).
+set(FACET_BLUEPRINT_COMPONENTS
+)
+
+# Singletons.
+set(FACET_BLUEPRINT_SINGLETONS
+    Colors.qml
+)
+set_source_files_properties(${FACET_BLUEPRINT_SINGLETONS} PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
+qt_add_qml_module(FacetBlueprint
+    URI Facet.Blueprint
+    VERSION 1.0
+    # Controls this style does not implement come from Basic (latest version).
+    IMPORTS QtQuick.Controls.Basic
+    SOURCES
+        blueprint.h blueprint.cpp
+        blueprinticons.h blueprinticons.cpp
+        blueprinticons_table.inc
+    QML_FILES
+        ${FACET_BLUEPRINT_SINGLETONS}
+        ${FACET_BLUEPRINT_CONTROLS}
+        ${FACET_BLUEPRINT_COMPONENTS}
+    RESOURCES
+        fonts/blueprint-icons-16.ttf
+        fonts/blueprint-icons-20.ttf
+)
+add_library(Facet::Blueprint ALIAS FacetBlueprint)
+add_library(Facet::BlueprintPlugin ALIAS FacetBlueprintplugin)
+
+target_compile_features(FacetBlueprint PUBLIC cxx_std_17)
+target_link_libraries(FacetBlueprint
+    PRIVATE
+        Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick
+    PUBLIC
+        Qt6::QuickControls2
+)
+target_compile_definitions(FacetBlueprint PRIVATE
+    QT_NO_CAST_FROM_ASCII QT_NO_CAST_TO_ASCII)
