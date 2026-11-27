@@ -12,6 +12,7 @@
 //
 // Items can also be plain strings; the last one is then the current page.
 // Spec section 23.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Blueprint

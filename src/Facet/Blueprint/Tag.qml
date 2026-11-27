@@ -88,6 +88,7 @@ T.AbstractButton {
     font.pixelSize: __large ? Tokens.fontSize : Tokens.fontSizeSmall
 
     contentItem: Item {
+        id: content
         readonly property bool hasIcon: control.icon.name.length > 0
         readonly property bool hasRight: control.Blueprint.rightIcon.length > 0
         readonly property real fixedWidth: (hasIcon ? Tokens.iconSize + control.spacing : 0)
@@ -103,7 +104,7 @@ T.AbstractButton {
             spacing: control.spacing
 
             Icon {
-                visible: parent.parent.hasIcon
+                visible: content.hasIcon
                 anchors.verticalCenter: parent.verticalCenter
                 name: control.icon.name
                 color: control.__iconColor
@@ -112,14 +113,14 @@ T.AbstractButton {
                 id: label
                 visible: text.length > 0
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.max(0, Math.min(implicitWidth, control.availableWidth - parent.parent.fixedWidth))
+                width: Math.max(0, Math.min(implicitWidth, control.availableWidth - content.fixedWidth))
                 text: control.text
                 font: control.font
                 color: control.__foreground
                 elide: Text.ElideRight
             }
             Icon {
-                visible: parent.parent.hasRight
+                visible: content.hasRight
                 anchors.verticalCenter: parent.verticalCenter
                 name: control.Blueprint.rightIcon
                 color: control.__iconColor

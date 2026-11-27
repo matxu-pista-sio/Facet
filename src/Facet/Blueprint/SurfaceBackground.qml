@@ -2,6 +2,7 @@
 // A Blueprint surface (Card, Popover, Menu, Dialog, Navbar) with its
 // elevation shadows. Shadow layers are spec section 1, "Elevation shadows".
 // In light themes the 1px ring sits outside the surface, in dark themes inside.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 

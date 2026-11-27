@@ -1,4 +1,5 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -67,7 +68,7 @@ GalleryPage {
     Example {
         title: "TableView with HorizontalHeaderView"
         description: "Any TableView gets Blueprint cells. alternatingRows gives stripes; bordered, compact and "
-                   + "interactive are optional properties declared on the TableView."
+                   + "interactiveRows are optional properties declared on the TableView."
 
         ColumnLayout {
             spacing: 0
@@ -79,7 +80,7 @@ GalleryPage {
             TableView {
                 id: table
                 property bool bordered: true
-                property bool interactive: true
+                property bool interactiveRows: true
                 property int hoveredRow: -1
                 implicitWidth: 520
                 implicitHeight: 160

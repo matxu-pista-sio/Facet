@@ -13,6 +13,7 @@
 //     SegmentedControl { Blueprint.intent: Blueprint.Primary; Blueprint.size: Blueprint.Small; ... }
 //
 // Spec section 29.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Blueprint

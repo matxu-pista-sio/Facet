@@ -1,4 +1,5 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -89,11 +90,12 @@ GalleryPage {
         Repeater {
             model: 5
             delegate: Card {
+                id: elevationCard
                 required property int index
                 width: 150
                 height: 90
                 elevation: index
-                Label { text: "Elevation " + parent.parent.index }
+                Label { text: "Elevation " + elevationCard.index }
             }
         }
         Card {

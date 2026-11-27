@@ -1,4 +1,5 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -45,10 +46,11 @@ GalleryPage {
                    + "Blueprint.intent colors an item. A string Action.shortcut becomes the right label."
 
         Stage {
+            id: menuStage
             width: 230
             height: 300
             Menu {
-                visible: parent.inView
+                visible: menuStage.inView
                 closePolicy: Popup.NoAutoClose
                 Action { text: "New"; icon.name: "new-object"; shortcut: "Ctrl+N" }
                 Action { text: "Open…"; icon.name: "folder-open"; shortcut: "Ctrl+O" }
@@ -89,10 +91,11 @@ GalleryPage {
         description: "Popup is drawn as a Blueprint Popover (elevation 3). ToolTip is inverted in the dark theme."
 
         Stage {
+            id: popoverStage
             width: 300
             height: 170
             Popup {
-                visible: parent.inView
+                visible: popoverStage.inView
                 closePolicy: Popup.NoAutoClose
                 width: 280
                 ColumnLayout {
@@ -119,12 +122,13 @@ GalleryPage {
         }
 
         Stage {
+            id: tooltipStage
             width: 380
             height: 170
             Button {
                 y: 60
                 text: "Hover target"
-                ToolTip { visible: parent.parent.inView; text: "A Blueprint tooltip" }
+                ToolTip { visible: tooltipStage.inView; text: "A Blueprint tooltip" }
             }
             Button {
                 x: 200
@@ -132,7 +136,7 @@ GalleryPage {
                 text: "Intent"
                 Blueprint.intent: Blueprint.Primary
                 ToolTip {
-                    visible: parent.parent.inView
+                    visible: tooltipStage.inView
                     text: "Saved"
                     Blueprint.intent: Blueprint.Success
                 }
@@ -153,10 +157,11 @@ GalleryPage {
                    + "and right-aligned footer buttons; the accept button is primary."
 
         Stage {
+            id: dialogStage
             width: 580
             height: 190
             Dialog {
-                visible: parent.inView
+                visible: dialogStage.inView
                 modal: false
                 closePolicy: Popup.NoAutoClose
                 title: "Rename project"
