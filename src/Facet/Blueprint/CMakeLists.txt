@@ -18,6 +18,12 @@ set(FACET_BLUEPRINT_CONTROLS_INPUTS
 )
 
 set(FACET_BLUEPRINT_CONTROLS_SELECTION
+    CheckBox.qml
+    CheckDelegate.qml
+    RadioButton.qml
+    RadioDelegate.qml
+    Switch.qml
+    SwitchDelegate.qml
 )
 
 set(FACET_BLUEPRINT_CONTROLS_OVERLAYS
@@ -45,6 +51,9 @@ set(FACET_BLUEPRINT_INTERNAL
 )
 
 set(FACET_BLUEPRINT_INTERNAL_MORE
+    SelectionDelegateBackground.qml
+    SelectionIndicator.qml
+    SwitchIndicator.qml
 )
 
 set_source_files_properties(${FACET_BLUEPRINT_INTERNAL} ${FACET_BLUEPRINT_INTERNAL_MORE}
