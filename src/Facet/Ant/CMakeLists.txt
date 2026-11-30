@@ -9,6 +9,13 @@
 # importing QtQuick.Controls). Anything not listed falls back to Basic.
 set(FACET_ANT_CONTROLS_BASE
     ApplicationWindow.qml
+    Button.qml
+    Frame.qml
+    Label.qml
+    Page.qml
+    Pane.qml
+    RoundButton.qml
+    ToolButton.qml
 )
 
 set(FACET_ANT_CONTROLS_INPUTS
@@ -22,6 +29,7 @@ set(FACET_ANT_CONTROLS_OVERLAYS
 
 # Ant Design components that Qt Quick Controls does not have.
 set(FACET_ANT_COMPONENTS
+    Icon.qml
 )
 
 set(FACET_ANT_COMPONENTS_DISPLAY
@@ -32,6 +40,11 @@ set(FACET_ANT_COMPONENTS_FEEDBACK
 
 # Building blocks shared by the controls; visible only inside this module.
 set(FACET_ANT_INTERNAL
+    ButtonColors.qml
+    ButtonContent.qml
+    DashedBorder.qml
+    FocusOutline.qml
+    Wave.qml
 )
 
 set(FACET_ANT_INTERNAL_MORE
