@@ -10,6 +10,7 @@ set(FACET_QT_MINIMUM_VERSION 6.12 CACHE STRING "Minimum Qt version Facet builds 
 
 option(FACET_BUILD_EXAMPLES "Build the gallery and the examples" ${PROJECT_IS_TOP_LEVEL})
 option(FACET_INSTALL "Generate install rules and a FacetConfig.cmake package" ${PROJECT_IS_TOP_LEVEL})
+option(FACET_BUILD_TESTS "Build the tests (run them with ctest)" ${PROJECT_IS_TOP_LEVEL})
 
 find_package(Qt6 ${FACET_QT_MINIMUM_VERSION} REQUIRED
     COMPONENTS Core Gui Qml Quick QuickControls2 QuickTemplates2)
@@ -37,6 +38,11 @@ add_subdirectory(src/Facet/Ant)
 if(FACET_BUILD_EXAMPLES)
     add_subdirectory(examples/gallery)
     add_subdirectory(examples/hello)
+endif()
+
+if(FACET_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
 endif()
 
 if(FACET_INSTALL)

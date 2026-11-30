@@ -1,0 +1,2285 @@
+{
+ "antd": "6.7.2",
+ "name": "orange-radius16-dark",
+ "seed": {
+  "colorPrimary": "#fa8c16",
+  "colorSuccess": "#52c41a",
+  "colorWarning": "#faad14",
+  "colorError": "#ff4d4f",
+  "colorInfo": "#1677ff",
+  "borderRadius": 16,
+  "fontSize": 14,
+  "controlHeight": 32,
+  "dark": true,
+  "compact": false
+ },
+ "tokens": {
+  "blue": [
+   22,
+   119,
+   255,
+   1
+  ],
+  "blue1": [
+   17,
+   26,
+   44,
+   1
+  ],
+  "blue10": [
+   183,
+   220,
+   250,
+   1
+  ],
+  "blue2": [
+   17,
+   37,
+   69,
+   1
+  ],
+  "blue3": [
+   21,
+   50,
+   91,
+   1
+  ],
+  "blue4": [
+   21,
+   65,
+   126,
+   1
+  ],
+  "blue5": [
+   21,
+   84,
+   173,
+   1
+  ],
+  "blue6": [
+   22,
+   104,
+   220,
+   1
+  ],
+  "blue7": [
+   60,
+   137,
+   232,
+   1
+  ],
+  "blue8": [
+   101,
+   169,
+   243,
+   1
+  ],
+  "blue9": [
+   141,
+   197,
+   248,
+   1
+  ],
+  "blueActive": [
+   60,
+   137,
+   232,
+   1
+  ],
+  "blueHover": [
+   21,
+   84,
+   173,
+   1
+  ],
+  "borderRadius": 16,
+  "borderRadiusLG": 16,
+  "borderRadiusOuter": 6,
+  "borderRadiusSM": 8,
+  "borderRadiusXS": 2,
+  "boxShadow": [
+   {
+    "x": 0,
+    "y": 6,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "blur": 6,
+    "spread": -4,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 9,
+    "blur": 28,
+    "spread": 8,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowCard": [
+   {
+    "x": 0,
+    "y": 1,
+    "blur": 2,
+    "spread": -2,
+    "color": [
+     255,
+     255,
+     255,
+     0.032
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "blur": 6,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 5,
+    "blur": 12,
+    "spread": 4,
+    "color": [
+     255,
+     255,
+     255,
+     0.018
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowDrawerDown": [
+   {
+    "x": 0,
+    "y": -6,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": -3,
+    "blur": 6,
+    "spread": -4,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": -9,
+    "blur": 28,
+    "spread": 8,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowDrawerLeft": [
+   {
+    "x": 6,
+    "y": 0,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": 3,
+    "y": 0,
+    "blur": 6,
+    "spread": -4,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 9,
+    "y": 0,
+    "blur": 28,
+    "spread": 8,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowDrawerRight": [
+   {
+    "x": -6,
+    "y": 0,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": -3,
+    "y": 0,
+    "blur": 6,
+    "spread": -4,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": -9,
+    "y": 0,
+    "blur": 28,
+    "spread": 8,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowDrawerUp": [
+   {
+    "x": 0,
+    "y": 6,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "blur": 6,
+    "spread": -4,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 9,
+    "blur": 28,
+    "spread": 8,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowPopoverArrow": [
+   {
+    "x": 2,
+    "y": 2,
+    "blur": 5,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowSecondary": [
+   {
+    "x": 0,
+    "y": 6,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "blur": 6,
+    "spread": -4,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 9,
+    "blur": 28,
+    "spread": 8,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "boxShadowTabsOverflowBottom": [
+   {
+    "x": 0,
+    "y": -10,
+    "blur": 8,
+    "spread": -8,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": true
+   }
+  ],
+  "boxShadowTabsOverflowLeft": [
+   {
+    "x": 10,
+    "y": 0,
+    "blur": 8,
+    "spread": -8,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": true
+   }
+  ],
+  "boxShadowTabsOverflowRight": [
+   {
+    "x": -10,
+    "y": 0,
+    "blur": 8,
+    "spread": -8,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": true
+   }
+  ],
+  "boxShadowTabsOverflowTop": [
+   {
+    "x": 0,
+    "y": 10,
+    "blur": 8,
+    "spread": -8,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": true
+   }
+  ],
+  "boxShadowTertiary": [
+   {
+    "x": 0,
+    "y": 1,
+    "blur": 2,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 1,
+    "blur": 6,
+    "spread": -1,
+    "color": [
+     255,
+     255,
+     255,
+     0.006
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 2,
+    "blur": 4,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.006
+    ],
+    "inset": false
+   }
+  ],
+  "colorBgBase": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "colorBgBlur": [
+   255,
+   255,
+   255,
+   0.04
+  ],
+  "colorBgContainer": [
+   20,
+   20,
+   20,
+   1
+  ],
+  "colorBgContainerDisabled": [
+   255,
+   255,
+   255,
+   0.08
+  ],
+  "colorBgElevated": [
+   31,
+   31,
+   31,
+   1
+  ],
+  "colorBgLayout": [
+   0,
+   0,
+   0,
+   1
+  ],
+  "colorBgMask": [
+   0,
+   0,
+   0,
+   0.45
+  ],
+  "colorBgSolid": [
+   255,
+   255,
+   255,
+   0.95
+  ],
+  "colorBgSolidActive": [
+   255,
+   255,
+   255,
+   0.9
+  ],
+  "colorBgSolidHover": [
+   255,
+   255,
+   255,
+   1
+  ],
+  "colorBgSpotlight": [
+   66,
+   66,
+   66,
+   1
+  ],
+  "colorBgTextActive": [
+   255,
+   255,
+   255,
+   0.18
+  ],
+  "colorBgTextHover": [
+   255,
+   255,
+   255,
+   0.12
+  ],
+  "colorBorder": [
+   66,
+   66,
+   66,
+   1
+  ],
+  "colorBorderBg": [
+   20,
+   20,
+   20,
+   1
+  ],
+  "colorBorderDisabled": [
+   66,
+   66,
+   66,
+   1
+  ],
+  "colorBorderSecondary": [
+   48,
+   48,
+   48,
+   1
+  ],
+  "colorError": [
+   220,
+   68,
+   70,
+   1
+  ],
+  "colorErrorActive": [
+   173,
+   57,
+   58,
+   1
+  ],
+  "colorErrorAffix": [
+   220,
+   68,
+   70,
+   1
+  ],
+  "colorErrorBg": [
+   44,
+   22,
+   24,
+   1
+  ],
+  "colorErrorBgActive": [
+   91,
+   37,
+   38,
+   1
+  ],
+  "colorErrorBgFilledHover": [
+   68,
+   30,
+   31,
+   1
+  ],
+  "colorErrorBgHover": [
+   69,
+   29,
+   31,
+   1
+  ],
+  "colorErrorBorder": [
+   91,
+   37,
+   38,
+   1
+  ],
+  "colorErrorBorderHover": [
+   126,
+   46,
+   47,
+   1
+  ],
+  "colorErrorHover": [
+   232,
+   110,
+   107,
+   1
+  ],
+  "colorErrorOutline": [
+   238,
+   38,
+   56,
+   0.11
+  ],
+  "colorErrorText": [
+   220,
+   68,
+   70,
+   1
+  ],
+  "colorErrorTextActive": [
+   173,
+   57,
+   58,
+   1
+  ],
+  "colorErrorTextHover": [
+   232,
+   110,
+   107,
+   1
+  ],
+  "colorFill": [
+   255,
+   255,
+   255,
+   0.18
+  ],
+  "colorFillAlter": [
+   255,
+   255,
+   255,
+   0.04
+  ],
+  "colorFillContent": [
+   255,
+   255,
+   255,
+   0.12
+  ],
+  "colorFillContentHover": [
+   255,
+   255,
+   255,
+   0.18
+  ],
+  "colorFillQuaternary": [
+   255,
+   255,
+   255,
+   0.04
+  ],
+  "colorFillSecondary": [
+   255,
+   255,
+   255,
+   0.12
+  ],
+  "colorFillTertiary": [
+   255,
+   255,
+   255,
+   0.08
+  ],
+  "colorHighlight": [
+   220,
+   68,
+   70,
+   1
+  ],
+  "colorIcon": [
+   255,
+   255,
+   255,
+   0.45
+  ],
+  "colorIconHover": [
+   255,
+   255,
+   255,
+   0.85
+  ],
+  "colorInfo": [
+   22,
+   104,
+   220,
+   1
+  ],
+  "colorInfoActive": [
+   21,
+   84,
+   173,
+   1
+  ],
+  "colorInfoBg": [
+   17,
+   26,
+   44,
+   1
+  ],
+  "colorInfoBgHover": [
+   17,
+   37,
+   69,
+   1
+  ],
+  "colorInfoBorder": [
+   21,
+   50,
+   91,
+   1
+  ],
+  "colorInfoBorderHover": [
+   21,
+   65,
+   126,
+   1
+  ],
+  "colorInfoHover": [
+   21,
+   65,
+   126,
+   1
+  ],
+  "colorInfoText": [
+   22,
+   104,
+   220,
+   1
+  ],
+  "colorInfoTextActive": [
+   21,
+   84,
+   173,
+   1
+  ],
+  "colorInfoTextHover": [
+   60,
+   137,
+   232,
+   1
+  ],
+  "colorLink": [
+   22,
+   104,
+   220,
+   1
+  ],
+  "colorLinkActive": [
+   21,
+   84,
+   173,
+   1
+  ],
+  "colorLinkHover": [
+   21,
+   65,
+   126,
+   1
+  ],
+  "colorPrimary": [
+   216,
+   122,
+   22,
+   1
+  ],
+  "colorPrimaryActive": [
+   170,
+   98,
+   21,
+   1
+  ],
+  "colorPrimaryBg": [
+   89,
+   56,
+   21,
+   1
+  ],
+  "colorPrimaryBgHover": [
+   124,
+   74,
+   21,
+   1
+  ],
+  "colorPrimaryBorder": [
+   89,
+   56,
+   21,
+   1
+  ],
+  "colorPrimaryBorderHover": [
+   124,
+   74,
+   21,
+   1
+  ],
+  "colorPrimaryHover": [
+   232,
+   154,
+   60,
+   1
+  ],
+  "colorPrimaryText": [
+   216,
+   122,
+   22,
+   1
+  ],
+  "colorPrimaryTextActive": [
+   170,
+   98,
+   21,
+   1
+  ],
+  "colorPrimaryTextHover": [
+   232,
+   154,
+   60,
+   1
+  ],
+  "colorShadow": [
+   255,
+   255,
+   255,
+   0.2
+  ],
+  "colorSplit": [
+   253,
+   253,
+   253,
+   0.12
+  ],
+  "colorSuccess": [
+   73,
+   170,
+   25,
+   1
+  ],
+  "colorSuccessActive": [
+   60,
+   134,
+   24,
+   1
+  ],
+  "colorSuccessBg": [
+   22,
+   35,
+   18,
+   1
+  ],
+  "colorSuccessBgHover": [
+   29,
+   55,
+   18,
+   1
+  ],
+  "colorSuccessBorder": [
+   39,
+   73,
+   22,
+   1
+  ],
+  "colorSuccessBorderHover": [
+   48,
+   99,
+   23,
+   1
+  ],
+  "colorSuccessHover": [
+   48,
+   99,
+   23,
+   1
+  ],
+  "colorSuccessText": [
+   73,
+   170,
+   25,
+   1
+  ],
+  "colorSuccessTextActive": [
+   60,
+   134,
+   24,
+   1
+  ],
+  "colorSuccessTextHover": [
+   106,
+   190,
+   57,
+   1
+  ],
+  "colorText": [
+   255,
+   255,
+   255,
+   0.85
+  ],
+  "colorTextBase": [
+   255,
+   255,
+   255,
+   1
+  ],
+  "colorTextDescription": [
+   255,
+   255,
+   255,
+   0.45
+  ],
+  "colorTextDisabled": [
+   255,
+   255,
+   255,
+   0.25
+  ],
+  "colorTextHeading": [
+   255,
+   255,
+   255,
+   0.85
+  ],
+  "colorTextLabel": [
+   255,
+   255,
+   255,
+   0.65
+  ],
+  "colorTextLightSolid": [
+   255,
+   255,
+   255,
+   1
+  ],
+  "colorTextPlaceholder": [
+   255,
+   255,
+   255,
+   0.25
+  ],
+  "colorTextQuaternary": [
+   255,
+   255,
+   255,
+   0.25
+  ],
+  "colorTextSecondary": [
+   255,
+   255,
+   255,
+   0.65
+  ],
+  "colorTextTertiary": [
+   255,
+   255,
+   255,
+   0.45
+  ],
+  "colorWarning": [
+   216,
+   150,
+   20,
+   1
+  ],
+  "colorWarningActive": [
+   170,
+   119,
+   20,
+   1
+  ],
+  "colorWarningAffix": [
+   216,
+   150,
+   20,
+   1
+  ],
+  "colorWarningBg": [
+   43,
+   33,
+   17,
+   1
+  ],
+  "colorWarningBgHover": [
+   68,
+   49,
+   17,
+   1
+  ],
+  "colorWarningBorder": [
+   89,
+   66,
+   20,
+   1
+  ],
+  "colorWarningBorderHover": [
+   124,
+   89,
+   20,
+   1
+  ],
+  "colorWarningHover": [
+   124,
+   89,
+   20,
+   1
+  ],
+  "colorWarningOutline": [
+   173,
+   107,
+   0,
+   0.15
+  ],
+  "colorWarningText": [
+   216,
+   150,
+   20,
+   1
+  ],
+  "colorWarningTextActive": [
+   170,
+   119,
+   20,
+   1
+  ],
+  "colorWarningTextHover": [
+   232,
+   179,
+   57,
+   1
+  ],
+  "colorWhite": [
+   255,
+   255,
+   255,
+   1
+  ],
+  "controlHeight": 32,
+  "controlHeightLG": 40,
+  "controlHeightSM": 24,
+  "controlHeightXS": 16,
+  "controlInteractiveSize": 16,
+  "controlItemBgActive": [
+   89,
+   56,
+   21,
+   1
+  ],
+  "controlItemBgActiveDisabled": [
+   255,
+   255,
+   255,
+   0.18
+  ],
+  "controlItemBgActiveHover": [
+   124,
+   74,
+   21,
+   1
+  ],
+  "controlItemBgHover": [
+   255,
+   255,
+   255,
+   0.08
+  ],
+  "controlOutline": [
+   250,
+   140,
+   23,
+   0.3
+  ],
+  "controlOutlineWidth": 2,
+  "controlPaddingHorizontal": 12,
+  "controlPaddingHorizontalSM": 8,
+  "controlTmpOutline": [
+   255,
+   255,
+   255,
+   0.04
+  ],
+  "cyan": [
+   19,
+   194,
+   194,
+   1
+  ],
+  "cyan1": [
+   17,
+   33,
+   35,
+   1
+  ],
+  "cyan10": [
+   178,
+   241,
+   232,
+   1
+  ],
+  "cyan2": [
+   17,
+   53,
+   54,
+   1
+  ],
+  "cyan3": [
+   20,
+   72,
+   72,
+   1
+  ],
+  "cyan4": [
+   20,
+   98,
+   98,
+   1
+  ],
+  "cyan5": [
+   19,
+   133,
+   133,
+   1
+  ],
+  "cyan6": [
+   19,
+   168,
+   168,
+   1
+  ],
+  "cyan7": [
+   51,
+   188,
+   183,
+   1
+  ],
+  "cyan8": [
+   88,
+   209,
+   201,
+   1
+  ],
+  "cyan9": [
+   132,
+   226,
+   216,
+   1
+  ],
+  "cyanActive": [
+   51,
+   188,
+   183,
+   1
+  ],
+  "cyanHover": [
+   19,
+   133,
+   133,
+   1
+  ],
+  "dropShadowPopover": [
+   {
+    "x": 0,
+    "y": 6,
+    "blur": 16,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.016
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "blur": 6,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.024
+    ],
+    "inset": false
+   },
+   {
+    "x": 0,
+    "y": 9,
+    "blur": 28,
+    "spread": 0,
+    "color": [
+     255,
+     255,
+     255,
+     0.010000000000000002
+    ],
+    "inset": false
+   }
+  ],
+  "focusOutline": true,
+  "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,\n'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',\n'Noto Color Emoji'",
+  "fontFamilyCode": "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",
+  "fontHeight": 22,
+  "fontHeightLG": 24,
+  "fontHeightSM": 20,
+  "fontSize": 14,
+  "fontSizeHeading1": 38,
+  "fontSizeHeading2": 30,
+  "fontSizeHeading3": 24,
+  "fontSizeHeading4": 20,
+  "fontSizeHeading5": 16,
+  "fontSizeIcon": 12,
+  "fontSizeLG": 16,
+  "fontSizeSM": 12,
+  "fontSizeXL": 20,
+  "fontWeightStrong": 600,
+  "geekblue": [
+   47,
+   84,
+   235,
+   1
+  ],
+  "geekblue1": [
+   19,
+   22,
+   41,
+   1
+  ],
+  "geekblue10": [
+   210,
+   224,
+   250,
+   1
+  ],
+  "geekblue2": [
+   22,
+   29,
+   64,
+   1
+  ],
+  "geekblue3": [
+   28,
+   39,
+   85,
+   1
+  ],
+  "geekblue4": [
+   32,
+   49,
+   117,
+   1
+  ],
+  "geekblue5": [
+   38,
+   62,
+   160,
+   1
+  ],
+  "geekblue6": [
+   43,
+   74,
+   203,
+   1
+  ],
+  "geekblue7": [
+   82,
+   115,
+   224,
+   1
+  ],
+  "geekblue8": [
+   127,
+   158,
+   243,
+   1
+  ],
+  "geekblue9": [
+   168,
+   193,
+   248,
+   1
+  ],
+  "geekblueActive": [
+   82,
+   115,
+   224,
+   1
+  ],
+  "geekblueHover": [
+   38,
+   62,
+   160,
+   1
+  ],
+  "gold": [
+   250,
+   173,
+   20,
+   1
+  ],
+  "gold1": [
+   43,
+   33,
+   17,
+   1
+  ],
+  "gold10": [
+   250,
+   237,
+   181,
+   1
+  ],
+  "gold2": [
+   68,
+   49,
+   17,
+   1
+  ],
+  "gold3": [
+   89,
+   66,
+   20,
+   1
+  ],
+  "gold4": [
+   124,
+   89,
+   20,
+   1
+  ],
+  "gold5": [
+   170,
+   119,
+   20,
+   1
+  ],
+  "gold6": [
+   216,
+   150,
+   20,
+   1
+  ],
+  "gold7": [
+   232,
+   179,
+   57,
+   1
+  ],
+  "gold8": [
+   243,
+   204,
+   98,
+   1
+  ],
+  "gold9": [
+   248,
+   223,
+   139,
+   1
+  ],
+  "goldActive": [
+   232,
+   179,
+   57,
+   1
+  ],
+  "goldHover": [
+   170,
+   119,
+   20,
+   1
+  ],
+  "green": [
+   82,
+   196,
+   26,
+   1
+  ],
+  "green1": [
+   22,
+   35,
+   18,
+   1
+  ],
+  "green10": [
+   213,
+   242,
+   187,
+   1
+  ],
+  "green2": [
+   29,
+   55,
+   18,
+   1
+  ],
+  "green3": [
+   39,
+   73,
+   22,
+   1
+  ],
+  "green4": [
+   48,
+   99,
+   23,
+   1
+  ],
+  "green5": [
+   60,
+   134,
+   24,
+   1
+  ],
+  "green6": [
+   73,
+   170,
+   25,
+   1
+  ],
+  "green7": [
+   106,
+   190,
+   57,
+   1
+  ],
+  "green8": [
+   143,
+   212,
+   96,
+   1
+  ],
+  "green9": [
+   178,
+   229,
+   139,
+   1
+  ],
+  "greenActive": [
+   106,
+   190,
+   57,
+   1
+  ],
+  "greenHover": [
+   60,
+   134,
+   24,
+   1
+  ],
+  "lime": [
+   160,
+   217,
+   17,
+   1
+  ],
+  "lime1": [
+   31,
+   38,
+   17,
+   1
+  ],
+  "lime10": [
+   240,
+   250,
+   181,
+   1
+  ],
+  "lime2": [
+   46,
+   60,
+   16,
+   1
+  ],
+  "lime3": [
+   62,
+   79,
+   19,
+   1
+  ],
+  "lime4": [
+   83,
+   109,
+   19,
+   1
+  ],
+  "lime5": [
+   111,
+   148,
+   18,
+   1
+  ],
+  "lime6": [
+   139,
+   187,
+   17,
+   1
+  ],
+  "lime7": [
+   169,
+   209,
+   52,
+   1
+  ],
+  "lime8": [
+   201,
+   231,
+   93,
+   1
+  ],
+  "lime9": [
+   228,
+   248,
+   139,
+   1
+  ],
+  "limeActive": [
+   169,
+   209,
+   52,
+   1
+  ],
+  "limeHover": [
+   111,
+   148,
+   18,
+   1
+  ],
+  "lineHeight": 1.5714285714285714,
+  "lineHeightHeading1": 1.2105263157894737,
+  "lineHeightHeading2": 1.2666666666666666,
+  "lineHeightHeading3": 1.3333333333333333,
+  "lineHeightHeading4": 1.4,
+  "lineHeightHeading5": 1.5,
+  "lineHeightLG": 1.5,
+  "lineHeightSM": 1.6666666666666667,
+  "lineType": "solid",
+  "lineWidth": 1,
+  "lineWidthBold": 2,
+  "lineWidthFocus": 3,
+  "linkDecoration": "none",
+  "linkFocusDecoration": "none",
+  "linkHoverDecoration": "none",
+  "magenta": [
+   235,
+   47,
+   150,
+   1
+  ],
+  "magenta1": [
+   41,
+   19,
+   33,
+   1
+  ],
+  "magenta10": [
+   250,
+   210,
+   227,
+   1
+  ],
+  "magenta2": [
+   64,
+   22,
+   47,
+   1
+  ],
+  "magenta3": [
+   85,
+   28,
+   59,
+   1
+  ],
+  "magenta4": [
+   117,
+   32,
+   79,
+   1
+  ],
+  "magenta5": [
+   160,
+   38,
+   105,
+   1
+  ],
+  "magenta6": [
+   203,
+   43,
+   131,
+   1
+  ],
+  "magenta7": [
+   224,
+   82,
+   156,
+   1
+  ],
+  "magenta8": [
+   243,
+   127,
+   183,
+   1
+  ],
+  "magenta9": [
+   248,
+   168,
+   204,
+   1
+  ],
+  "magentaActive": [
+   224,
+   82,
+   156,
+   1
+  ],
+  "magentaHover": [
+   160,
+   38,
+   105,
+   1
+  ],
+  "margin": 16,
+  "marginLG": 24,
+  "marginMD": 20,
+  "marginSM": 12,
+  "marginXL": 32,
+  "marginXS": 8,
+  "marginXXL": 48,
+  "marginXXS": 4,
+  "motion": true,
+  "motionBase": 0,
+  "motionDurationFast": 100,
+  "motionDurationMid": 200,
+  "motionDurationSlow": 300,
+  "motionEaseInBack": [
+   0.71,
+   -0.46,
+   0.88,
+   0.6,
+   1,
+   1
+  ],
+  "motionEaseInOut": [
+   0.645,
+   0.045,
+   0.355,
+   1,
+   1,
+   1
+  ],
+  "motionEaseInOutCirc": [
+   0.78,
+   0.14,
+   0.15,
+   0.86,
+   1,
+   1
+  ],
+  "motionEaseInQuint": [
+   0.755,
+   0.05,
+   0.855,
+   0.06,
+   1,
+   1
+  ],
+  "motionEaseOut": [
+   0.215,
+   0.61,
+   0.355,
+   1,
+   1,
+   1
+  ],
+  "motionEaseOutBack": [
+   0.12,
+   0.4,
+   0.29,
+   1.46,
+   1,
+   1
+  ],
+  "motionEaseOutCirc": [
+   0.08,
+   0.82,
+   0.17,
+   1,
+   1,
+   1
+  ],
+  "motionEaseOutQuint": [
+   0.23,
+   1,
+   0.32,
+   1,
+   1,
+   1
+  ],
+  "motionUnit": 0.1,
+  "opacityImage": 1,
+  "opacityLoading": 0.65,
+  "orange": [
+   250,
+   140,
+   22,
+   1
+  ],
+  "orange1": [
+   43,
+   29,
+   17,
+   1
+  ],
+  "orange10": [
+   250,
+   227,
+   183,
+   1
+  ],
+  "orange2": [
+   68,
+   42,
+   17,
+   1
+  ],
+  "orange3": [
+   89,
+   56,
+   21,
+   1
+  ],
+  "orange4": [
+   124,
+   74,
+   21,
+   1
+  ],
+  "orange5": [
+   170,
+   98,
+   21,
+   1
+  ],
+  "orange6": [
+   216,
+   122,
+   22,
+   1
+  ],
+  "orange7": [
+   232,
+   154,
+   60,
+   1
+  ],
+  "orange8": [
+   243,
+   183,
+   101,
+   1
+  ],
+  "orange9": [
+   248,
+   207,
+   141,
+   1
+  ],
+  "orangeActive": [
+   232,
+   154,
+   60,
+   1
+  ],
+  "orangeHover": [
+   170,
+   98,
+   21,
+   1
+  ],
+  "padding": 16,
+  "paddingContentHorizontal": 16,
+  "paddingContentHorizontalLG": 24,
+  "paddingContentHorizontalSM": 16,
+  "paddingContentVertical": 12,
+  "paddingContentVerticalLG": 16,
+  "paddingContentVerticalSM": 8,
+  "paddingLG": 24,
+  "paddingMD": 20,
+  "paddingSM": 12,
+  "paddingXL": 32,
+  "paddingXS": 8,
+  "paddingXXS": 4,
+  "pink": [
+   235,
+   47,
+   150,
+   1
+  ],
+  "pink1": [
+   41,
+   19,
+   33,
+   1
+  ],
+  "pink10": [
+   250,
+   210,
+   227,
+   1
+  ],
+  "pink2": [
+   64,
+   22,
+   47,
+   1
+  ],
+  "pink3": [
+   85,
+   28,
+   59,
+   1
+  ],
+  "pink4": [
+   117,
+   32,
+   79,
+   1
+  ],
+  "pink5": [
+   160,
+   38,
+   105,
+   1
+  ],
+  "pink6": [
+   203,
+   43,
+   131,
+   1
+  ],
+  "pink7": [
+   224,
+   82,
+   156,
+   1
+  ],
+  "pink8": [
+   243,
+   127,
+   183,
+   1
+  ],
+  "pink9": [
+   248,
+   168,
+   204,
+   1
+  ],
+  "pinkActive": [
+   224,
+   82,
+   156,
+   1
+  ],
+  "pinkHover": [
+   160,
+   38,
+   105,
+   1
+  ],
+  "purple": [
+   114,
+   46,
+   209,
+   1
+  ],
+  "purple1": [
+   26,
+   19,
+   37,
+   1
+  ],
+  "purple10": [
+   235,
+   215,
+   250,
+   1
+  ],
+  "purple2": [
+   36,
+   22,
+   58,
+   1
+  ],
+  "purple3": [
+   48,
+   28,
+   77,
+   1
+  ],
+  "purple4": [
+   62,
+   32,
+   105,
+   1
+  ],
+  "purple5": [
+   81,
+   37,
+   143,
+   1
+  ],
+  "purple6": [
+   100,
+   42,
+   181,
+   1
+  ],
+  "purple7": [
+   133,
+   78,
+   202,
+   1
+  ],
+  "purple8": [
+   171,
+   122,
+   224,
+   1
+  ],
+  "purple9": [
+   205,
+   168,
+   240,
+   1
+  ],
+  "purpleActive": [
+   133,
+   78,
+   202,
+   1
+  ],
+  "purpleHover": [
+   81,
+   37,
+   143,
+   1
+  ],
+  "red": [
+   245,
+   34,
+   45,
+   1
+  ],
+  "red1": [
+   42,
+   18,
+   21,
+   1
+  ],
+  "red10": [
+   250,
+   200,
+   195,
+   1
+  ],
+  "red2": [
+   67,
+   20,
+   24,
+   1
+  ],
+  "red3": [
+   88,
+   24,
+   28,
+   1
+  ],
+  "red4": [
+   121,
+   26,
+   31,
+   1
+  ],
+  "red5": [
+   166,
+   29,
+   36,
+   1
+  ],
+  "red6": [
+   211,
+   32,
+   41,
+   1
+  ],
+  "red7": [
+   232,
+   71,
+   73,
+   1
+  ],
+  "red8": [
+   243,
+   115,
+   112,
+   1
+  ],
+  "red9": [
+   248,
+   159,
+   154,
+   1
+  ],
+  "redActive": [
+   232,
+   71,
+   73,
+   1
+  ],
+  "redHover": [
+   166,
+   29,
+   36,
+   1
+  ],
+  "screenLG": 992,
+  "screenLGMax": 1199,
+  "screenLGMin": 992,
+  "screenMD": 768,
+  "screenMDMax": 991,
+  "screenMDMin": 768,
+  "screenSM": 576,
+  "screenSMMax": 767,
+  "screenSMMin": 576,
+  "screenXL": 1200,
+  "screenXLMax": 1599,
+  "screenXLMin": 1200,
+  "screenXS": 480,
+  "screenXSMax": 575,
+  "screenXSMin": 480,
+  "screenXXL": 1600,
+  "screenXXLMax": 1919,
+  "screenXXLMin": 1600,
+  "screenXXXL": 1920,
+  "screenXXXLMin": 1920,
+  "size": 16,
+  "sizeLG": 24,
+  "sizeMD": 20,
+  "sizeMS": 16,
+  "sizePopupArrow": 16,
+  "sizeSM": 12,
+  "sizeStep": 4,
+  "sizeUnit": 4,
+  "sizeXL": 32,
+  "sizeXS": 8,
+  "sizeXXL": 48,
+  "sizeXXS": 4,
+  "volcano": [
+   250,
+   84,
+   28,
+   1
+  ],
+  "volcano1": [
+   43,
+   22,
+   17,
+   1
+  ],
+  "volcano10": [
+   250,
+   212,
+   188,
+   1
+  ],
+  "volcano2": [
+   68,
+   29,
+   18,
+   1
+  ],
+  "volcano3": [
+   89,
+   39,
+   22,
+   1
+  ],
+  "volcano4": [
+   124,
+   49,
+   24,
+   1
+  ],
+  "volcano5": [
+   170,
+   62,
+   25,
+   1
+  ],
+  "volcano6": [
+   216,
+   74,
+   27,
+   1
+  ],
+  "volcano7": [
+   232,
+   112,
+   64,
+   1
+  ],
+  "volcano8": [
+   243,
+   149,
+   106,
+   1
+  ],
+  "volcano9": [
+   248,
+   182,
+   146,
+   1
+  ],
+  "volcanoActive": [
+   232,
+   112,
+   64,
+   1
+  ],
+  "volcanoHover": [
+   170,
+   62,
+   25,
+   1
+  ],
+  "wireframe": false,
+  "yellow": [
+   250,
+   219,
+   20,
+   1
+  ],
+  "yellow1": [
+   43,
+   38,
+   17,
+   1
+  ],
+  "yellow10": [
+   250,
+   250,
+   181,
+   1
+  ],
+  "yellow2": [
+   68,
+   59,
+   17,
+   1
+  ],
+  "yellow3": [
+   89,
+   80,
+   20,
+   1
+  ],
+  "yellow4": [
+   124,
+   110,
+   20,
+   1
+  ],
+  "yellow5": [
+   170,
+   149,
+   20,
+   1
+  ],
+  "yellow6": [
+   216,
+   189,
+   20,
+   1
+  ],
+  "yellow7": [
+   232,
+   214,
+   57,
+   1
+  ],
+  "yellow8": [
+   243,
+   234,
+   98,
+   1
+  ],
+  "yellow9": [
+   248,
+   244,
+   139,
+   1
+  ],
+  "yellowActive": [
+   232,
+   214,
+   57,
+   1
+  ],
+  "yellowHover": [
+   170,
+   149,
+   20,
+   1
+  ],
+  "zIndexBase": 0,
+  "zIndexPopupBase": 1000
+ }
+}
