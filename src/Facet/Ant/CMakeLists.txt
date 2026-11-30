@@ -56,6 +56,9 @@ qt_add_qml_module(FacetAnt
     SOURCES
         ant.h ant.cpp
         anttoken.h anttoken.cpp
+        anttoken_properties.inc anttoken_assign.inc
+        antthemeengine.h antthemeengine.cpp
+        antcolors.h antcolors.cpp
     QML_FILES
         ${FACET_ANT_SINGLETONS}
         ${FACET_ANT_CONTROLS_BASE}
@@ -82,3 +85,8 @@ target_link_libraries(FacetAnt
 )
 target_compile_definitions(FacetAnt PRIVATE
     QT_NO_CAST_FROM_ASCII QT_NO_CAST_TO_ASCII)
+
+# The token engine mirrors antd's JavaScript arithmetic step by step; fused
+# multiply-adds would round differently at palette and alpha boundaries.
+set_source_files_properties(antthemeengine.cpp PROPERTIES
+    COMPILE_OPTIONS "$<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-ffp-contract=off>")
