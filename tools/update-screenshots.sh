@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Re-render the README screenshots in docs/images from the gallery.
+# Re-render the README screenshots in docs/images/<design>/ from the gallery.
 #
-#   tools/update-screenshots.sh [build-dir]
+#   tools/update-screenshots.sh [build-dir] [blueprint|ant|all]
 #
 # Rendering is headless (QQuickRenderControl + OpenGL, no window is shown) but
 # needs a GPU-capable session: run it from a desktop session or under Xvfb.
@@ -9,25 +9,32 @@ set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 build="${1:-$root/build/default}"
+which="${2:-all}"
 gallery="$build/examples/gallery/facet-gallery"
-out="$root/docs/images"
-mkdir -p "$out"
 
-shot() { # page theme size [extra args...]
-    local page=$1 theme=$2 size=$3; shift 3
+shot() { # design page theme size
+    local design=$1 page=$2 theme=$3 size=$4
+    local out="$root/docs/images/$design"
+    mkdir -p "$out"
     local file="$out/$(echo "$page" | tr '[:upper:]' '[:lower:]')-$theme.png"
-    "$gallery" --page "$page" --theme "$theme" --size "$size" --grab "$file" "$@"
+    "$gallery" --design "$design" --page "$page" --theme "$theme" --size "$size" --grab "$file"
     echo "wrote ${file#$root/}"
 }
 
-for theme in light dark; do
-    shot Buttons    $theme 1200x900
-    shot Inputs     $theme 1200x900
-    shot Selection  $theme 1200x900
-    shot Overlays   $theme 1200x900
-    shot Navigation $theme 1200x900
-    shot Components $theme 1200x900
-    shot Groups     $theme 1200x900
-    shot Data       $theme 1200x900
-    shot Icons      $theme 1200x700
-done
+if [[ $which == all || $which == blueprint ]]; then
+    for theme in light dark; do
+        for page in Buttons Inputs Selection Overlays Navigation Components Groups Data; do
+            shot blueprint $page $theme 1200x900
+        done
+        shot blueprint Icons $theme 1200x700
+    done
+fi
+
+if [[ $which == all || $which == ant ]]; then
+    for theme in light dark; do
+        for page in Buttons Inputs Selection Navigation Overlays Display Feedback Data Theme; do
+            shot ant $page $theme 1200x900
+        done
+        shot ant Icons $theme 1200x700
+    done
+fi

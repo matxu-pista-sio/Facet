@@ -10,7 +10,8 @@ import Facet.Blueprint
 Page {
     id: root
 
-    property string page: "Buttons"
+    property string page
+    readonly property string currentPage: page.length > 0 ? page : "Buttons"
     property string themeName: "system"
     property bool bare
 
@@ -76,7 +77,7 @@ Page {
                         Layout.fillWidth: true
                         text: modelData.name
                         icon.name: modelData.icon
-                        checked: root.page === modelData.name
+                        checked: root.currentPage === modelData.name
                         flat: true
                         onClicked: root.page = modelData.name
                         Blueprint.alignText: Qt.AlignLeft
@@ -84,6 +85,16 @@ Page {
                 }
 
                 Item { Layout.fillHeight: true }
+
+                Button {
+                    Layout.fillWidth: true
+                    Layout.margins: 8
+                    Layout.bottomMargin: 0
+                    text: "Ant Design gallery"
+                    icon.name: "swap-horizontal"
+                    Blueprint.variant: Blueprint.Outlined
+                    onClicked: GalleryApp.switchDesign("ant", root.Blueprint.dark ? "dark" : "light")
+                }
 
                 Switch {
                     Layout.margins: 8
@@ -97,7 +108,7 @@ Page {
         Loader {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            source: Qt.resolvedUrl("pages/" + root.page + "Page.qml")
+            source: Qt.resolvedUrl("pages/" + root.currentPage + "Page.qml")
         }
     }
 }

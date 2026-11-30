@@ -11,16 +11,16 @@ system's components that Qt does not have.
 
 Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
 
-![Buttons, light theme](docs/images/buttons-light.png)
+![Buttons, light theme](docs/images/blueprint/buttons-light.png)
 
 <table>
 <tr>
-<td><img src="docs/images/inputs-dark.png" alt="Inputs, dark theme"></td>
-<td><img src="docs/images/overlays-light.png" alt="Overlays, light theme"></td>
+<td><img src="docs/images/blueprint/inputs-dark.png" alt="Inputs, dark theme"></td>
+<td><img src="docs/images/blueprint/overlays-light.png" alt="Overlays, light theme"></td>
 </tr>
 <tr>
-<td><img src="docs/images/components-light.png" alt="Components, light theme"></td>
-<td><img src="docs/images/data-dark.png" alt="Data views, dark theme"></td>
+<td><img src="docs/images/blueprint/components-light.png" alt="Components, light theme"></td>
+<td><img src="docs/images/blueprint/data-dark.png" alt="Data views, dark theme"></td>
 </tr>
 </table>
 
@@ -346,8 +346,8 @@ tools/update-screenshots.sh        # regenerates every image in docs/images
 
 | | |
 |---|---|
-| ![Selection](docs/images/selection-light.png) | ![Navigation](docs/images/navigation-dark.png) |
-| ![Groups](docs/images/groups-light.png) | ![Icons](docs/images/icons-dark.png) |
+| ![Selection](docs/images/blueprint/selection-light.png) | ![Navigation](docs/images/blueprint/navigation-dark.png) |
+| ![Groups](docs/images/blueprint/groups-light.png) | ![Icons](docs/images/blueprint/icons-dark.png) |
 
 ## How it is built (and why)
 
