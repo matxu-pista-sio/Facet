@@ -15,3 +15,8 @@ compile_commands.json
 
 # Claude Code local state (agent worktrees, settings)
 /.claude/
+
+# Ant icon generator inputs (see tools/ant-icons/gen_ant_icons.py)
+/tools/ant-icons/package/
+/tools/ant-icons/*.tgz
+/tools/ant-icons/icons.json

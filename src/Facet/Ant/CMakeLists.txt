@@ -56,6 +56,7 @@ qt_add_qml_module(FacetAnt
     SOURCES
         ant.h ant.cpp
         anttoken.h anttoken.cpp
+        anticons.h anticons.cpp anticons_table.inc
     QML_FILES
         ${FACET_ANT_SINGLETONS}
         ${FACET_ANT_CONTROLS_BASE}
@@ -67,6 +68,9 @@ qt_add_qml_module(FacetAnt
         ${FACET_ANT_COMPONENTS_FEEDBACK}
         ${FACET_ANT_INTERNAL}
         ${FACET_ANT_INTERNAL_MORE}
+    RESOURCES
+        fonts/facet-ant-icons.ttf
+        fonts/facet-ant-icons-secondary.ttf
 )
 add_library(Facet::Ant ALIAS FacetAnt)
 add_library(Facet::AntPlugin ALIAS FacetAntplugin)
