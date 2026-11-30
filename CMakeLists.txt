@@ -32,6 +32,7 @@ if(PROJECT_IS_TOP_LEVEL)
 endif()
 
 add_subdirectory(src/Facet/Blueprint)
+add_subdirectory(src/Facet/Ant)
 
 if(FACET_BUILD_EXAMPLES)
     add_subdirectory(examples/gallery)

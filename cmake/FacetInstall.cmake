@@ -1,11 +1,11 @@
 # Install rules: `cmake --install build --prefix <prefix>` produces
 #
-#   <prefix>/lib/libFacetBlueprint.so                 backing library
-#   <prefix>/lib/cmake/Facet/FacetConfig.cmake        find_package(Facet)
-#   <prefix>/qml/Facet/Blueprint/qmldir               QML module (plugin,
-#   <prefix>/qml/Facet/Blueprint/*.qmltypes           qmldir, type info)
+#   <prefix>/lib/libFacetBlueprint.so, libFacetAnt.so  backing libraries
+#   <prefix>/lib/cmake/Facet/FacetConfig.cmake         find_package(Facet)
+#   <prefix>/qml/Facet/{Blueprint,Ant}/qmldir          QML modules (plugin,
+#   <prefix>/qml/Facet/{Blueprint,Ant}/*.qmltypes      qmldir, type info)
 #
-# Apps either link Facet::Blueprint (no import path needed: the QML files
+# Apps either link Facet::Blueprint / Facet::Ant (no import path needed: the QML files
 # are compiled into the library's resources) or add <prefix>/qml to their
 # QML import path and let the engine load the plugin.
 
@@ -15,34 +15,37 @@ include(CMakePackageConfigHelpers)
 set(FACET_INSTALL_QMLDIR "qml" CACHE STRING "QML module install directory, relative to the prefix")
 set(FACET_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/Facet")
 
-qt_query_qml_module(FacetBlueprint
-    TARGET_PATH facet_blueprint_target_path
-    PLUGIN_TARGET facet_blueprint_plugin
-    QMLDIR facet_blueprint_qmldir
-    TYPEINFO facet_blueprint_typeinfo
-)
-set(facet_blueprint_module_dir "${FACET_INSTALL_QMLDIR}/${facet_blueprint_target_path}")
+# Installs one Facet QML module: backing library, plugin, qmldir, type info.
+function(facet_install_qml_module target)
+    qt_query_qml_module(${target}
+        TARGET_PATH target_path
+        PLUGIN_TARGET plugin_target
+        QMLDIR module_qmldir
+        TYPEINFO module_typeinfo
+    )
+    set(module_dir "${FACET_INSTALL_QMLDIR}/${target_path}")
 
-# The plugin lives next to its qmldir and finds the backing library in lib/.
-file(RELATIVE_PATH facet_plugin_to_lib
-    "/prefix/${facet_blueprint_module_dir}" "/prefix/${CMAKE_INSTALL_LIBDIR}")
-set_target_properties(${facet_blueprint_plugin} PROPERTIES
-    INSTALL_RPATH "$ORIGIN/${facet_plugin_to_lib}")
+    # The plugin lives next to its qmldir and finds the backing library in lib/.
+    file(RELATIVE_PATH plugin_to_lib "/prefix/${module_dir}" "/prefix/${CMAKE_INSTALL_LIBDIR}")
+    set_target_properties(${plugin_target} PROPERTIES INSTALL_RPATH "$ORIGIN/${plugin_to_lib}")
 
-install(TARGETS FacetBlueprint
-    EXPORT FacetTargets
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
-install(TARGETS ${facet_blueprint_plugin}
-    EXPORT FacetTargets
-    LIBRARY DESTINATION "${facet_blueprint_module_dir}"
-    ARCHIVE DESTINATION "${facet_blueprint_module_dir}"
-    RUNTIME DESTINATION "${facet_blueprint_module_dir}"
-)
-install(FILES "${facet_blueprint_qmldir}" "${facet_blueprint_typeinfo}"
-    DESTINATION "${facet_blueprint_module_dir}")
+    install(TARGETS ${target}
+        EXPORT FacetTargets
+        LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    )
+    install(TARGETS ${plugin_target}
+        EXPORT FacetTargets
+        LIBRARY DESTINATION "${module_dir}"
+        ARCHIVE DESTINATION "${module_dir}"
+        RUNTIME DESTINATION "${module_dir}"
+    )
+    install(FILES "${module_qmldir}" "${module_typeinfo}" DESTINATION "${module_dir}")
+endfunction()
+
+facet_install_qml_module(FacetBlueprint)
+facet_install_qml_module(FacetAnt)
 
 install(EXPORT FacetTargets
     NAMESPACE Facet::
