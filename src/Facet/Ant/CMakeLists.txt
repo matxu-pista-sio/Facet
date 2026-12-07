@@ -85,14 +85,25 @@ set(FACET_ANT_DATA_CONTROLS
     VerticalHeaderViewDelegate.qml
 )
 set(FACET_ANT_DATA_COMPONENTS
+    Collapse.qml
+    CollapsePanel.qml
     Descriptions.qml
     DescriptionsItem.qml
+    List.qml
+    ListItem.qml
+    ListItemMeta.qml
+    Skeleton.qml
+    SkeletonAvatar.qml
+    SkeletonButton.qml
+    SkeletonInput.qml
     Table.qml
+    Timeline.qml
 )
 set(FACET_ANT_DATA_INTERNAL
     DataCell.qml
     DataDescriptionsCell.qml
     DataEmpty.qml
+    DataSkeletonBlock.qml
 )
 
 # Feedback: Alert, messages, notifications, FloatButton, Layout

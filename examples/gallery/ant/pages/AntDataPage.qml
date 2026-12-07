@@ -195,4 +195,188 @@ AntGalleryPage {
             }
         }
     }
+
+    AntExample {
+        title: "Timeline"
+        description: "items take title, content, color (\"blue\", \"green\", \"red\", \"gray\" or any color), icon "
+                   + "and loading; mode is \"left\", \"right\" or \"alternate\"; pending adds a loading item."
+
+        RowLayout {
+            width: page.boxWidth
+            spacing: 32
+            Timeline {
+                Layout.preferredWidth: 300
+                Layout.alignment: Qt.AlignTop
+                items: [
+                    { content: "Create a services site 2015-09-01" },
+                    { content: "Solve initial network problems 2015-09-01", color: "green" },
+                    { content: "Technical testing 2015-09-01", color: "red" },
+                    { content: "Network problems being solved", color: "gray" },
+                    { content: "Custom icon dot", icon: "ClockCircleOutlined" }
+                ]
+                pending: "Recording..."
+            }
+            Timeline {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                mode: "alternate"
+                items: [
+                    { title: "2015-09-01", content: "Create a services site" },
+                    { title: "2015-09-01", content: "Solve initial network problems", color: "green" },
+                    { title: "2015-09-01", content: "Technical testing", color: "red" },
+                    { title: "2015-09-01", content: "Network problems being solved", icon: "ClockCircleOutlined" }
+                ]
+            }
+        }
+    }
+
+    AntExample {
+        title: "Collapse"
+        description: "Collapse holds CollapsePanels: bordered (default), borderless or ghost; accordion keeps one "
+                   + "panel open; collapsible: \"disabled\" locks a panel. Ant.size sets small and large headers."
+
+        RowLayout {
+            width: page.boxWidth
+            spacing: 32
+            Collapse {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                CollapsePanel {
+                    title: "This is panel header 1"
+                    expanded: true
+                    Label { width: parent.width; wrapMode: Text.Wrap; text: "A dog is a type of domesticated animal." }
+                }
+                CollapsePanel {
+                    title: "This is panel header 2"
+                    Label { text: "Known for its loyalty and faithfulness." }
+                }
+                CollapsePanel {
+                    title: "This is panel header 3"
+                    collapsible: "disabled"
+                    Label { text: "Disabled" }
+                }
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                spacing: 12
+                Collapse {
+                    Layout.fillWidth: true
+                    bordered: false
+                    accordion: true
+                    CollapsePanel {
+                        title: "Borderless panel"
+                        expanded: true
+                        extra: Icon { name: "SettingOutlined" }
+                        Label { text: "Content of the borderless panel." }
+                    }
+                    CollapsePanel { title: "Second panel"; Label { text: "Second" } }
+                }
+                Collapse {
+                    Layout.fillWidth: true
+                    ghost: true
+                    CollapsePanel { title: "Ghost panel"; Label { text: "Ghost" } }
+                    CollapsePanel { title: "Second ghost"; Label { text: "Ghost" } }
+                }
+                Collapse {
+                    Layout.fillWidth: true
+                    Ant.size: Ant.Small
+                    expandIconPosition: "end"
+                    CollapsePanel { title: "Small panel, arrow at the end"; Label { text: "Small" } }
+                }
+            }
+        }
+    }
+
+    AntExample {
+        title: "List"
+        description: "List with a header, footer and bordered rows, from a model and delegate; ListItem takes "
+                   + "actions and an extra item, and ListItemMeta lays out an avatar, title and description."
+
+        RowLayout {
+            width: page.boxWidth
+            spacing: 32
+            List {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                header: "Header"
+                footer: "Footer"
+                bordered: true
+                model: ["Racing car sprays burning fuel into crowd.", "Japanese princess to wed commoner.",
+                        "Australian walks 100km after outback crash."]
+                delegate: ListItem {
+                    required property string modelData
+                    text: modelData
+                }
+            }
+            List {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                model: ["Ant Design Title 1", "Ant Design Title 2", "Ant Design Title 3"]
+                delegate: ListItem {
+                    id: metaItem
+                    required property string modelData
+                    actions: [
+                        Label { text: "edit"; color: metaItem.Ant.token.colorLink },
+                        Label { text: "more"; color: metaItem.Ant.token.colorLink }
+                    ]
+                    ListItemMeta {
+                        title: metaItem.modelData
+                        description: "Ant Design, a design language for background applications"
+                        avatar: Rectangle {
+                            implicitWidth: 32
+                            implicitHeight: 32
+                            radius: 16
+                            color: metaItem.Ant.token.colorTextPlaceholder
+                            Icon {
+                                anchors.centerIn: parent
+                                name: "UserOutlined"
+                                size: 18
+                                color: metaItem.Ant.token.colorTextLightSolid
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    AntExample {
+        title: "Skeleton"
+        description: "Skeleton draws a title and paragraph lines, optionally with an avatar; active adds the "
+                   + "shimmer. SkeletonButton, SkeletonInput and SkeletonAvatar mimic single controls."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            RowLayout {
+                spacing: 48
+                Skeleton {
+                    Layout.preferredWidth: 420
+                    Layout.alignment: Qt.AlignTop
+                }
+                Skeleton {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
+                    avatar: true
+                    rows: 4
+                    active: true
+                }
+            }
+            Skeleton {
+                Layout.preferredWidth: 420
+                round: true
+                active: true
+            }
+            RowLayout {
+                spacing: 8
+                SkeletonButton { active: true }
+                SkeletonButton { shape: "round"; active: true }
+                SkeletonButton { shape: "circle"; active: true }
+                SkeletonInput { active: true }
+                SkeletonAvatar { active: true }
+                SkeletonAvatar { shape: "square"; active: true }
+            }
+        }
+    }
 }
