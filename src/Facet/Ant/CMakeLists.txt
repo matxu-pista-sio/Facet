@@ -53,6 +53,9 @@ set(FACET_ANT_SELECTION_INTERNAL
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
 set(FACET_ANT_OVERLAYS_CONTROLS
+    Dialog.qml
+    DialogButtonBox.qml
+    Drawer.qml
     Menu.qml
     MenuBar.qml
     MenuBarItem.qml
@@ -62,9 +65,11 @@ set(FACET_ANT_OVERLAYS_CONTROLS
     ToolTip.qml
 )
 set(FACET_ANT_OVERLAYS_COMPONENTS
+    ModalConfirm.qml
 )
 set(FACET_ANT_OVERLAYS_INTERNAL
     OverlayArrow.qml
+    OverlayCloseButton.qml
     OverlaySurface.qml
 )
 
