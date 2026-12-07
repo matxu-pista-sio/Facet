@@ -86,10 +86,12 @@ T.Control {
     clip: __shown < 1
     opacity: __shown
 
-    // antd: 8px 12px, or 20px 24px with a description.
-    topPadding: __hasDescription ? __t.paddingMD : __t.paddingContentVerticalSM
+    // antd: 8px 12px, or 20px 24px with a description, inside a 1px border
+    // (CSS border-box: the border adds to the padding).
+    readonly property real __borderWidth: __border.a > 0 ? __t.lineWidth : 0
+    topPadding: (__hasDescription ? __t.paddingMD : __t.paddingContentVerticalSM) + __borderWidth
     bottomPadding: topPadding
-    leftPadding: __hasDescription ? __t.paddingContentHorizontalLG : 12
+    leftPadding: (__hasDescription ? __t.paddingContentHorizontalLG : 12) + __borderWidth
     rightPadding: leftPadding
 
     font.pixelSize: __t.fontSize
@@ -108,7 +110,7 @@ T.Control {
     background: Rectangle {
         radius: control.banner ? 0 : control.__t.borderRadiusLG
         color: control.__background
-        border.width: control.__border.a > 0 ? control.__t.lineWidth : 0
+        border.width: control.__borderWidth
         border.color: control.__border
     }
 

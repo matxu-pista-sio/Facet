@@ -51,8 +51,9 @@ T.Button {
     display: T.AbstractButton.TextUnderIcon
     icon.name: text.length === 0 ? "FileTextOutlined" : ""
     // Icon-only buttons use 1.5 x fontSizeIcon (18px).
-    icon.width: __iconOnly ? Math.round(__t.fontSizeIcon * 1.5) : __t.fontSize
-    icon.height: icon.width
+    readonly property real __iconSize: __iconOnly ? Math.round(__t.fontSizeIcon * 1.5) : __t.fontSize
+    icon.width: __iconSize
+    icon.height: __iconSize
     icon.color: __colors.text
     font.pixelSize: __t.fontSizeSM
 

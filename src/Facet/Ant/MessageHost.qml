@@ -70,23 +70,25 @@ Item {
     }
     // Like antd, each shortcut takes (content, duration, onClose) or a config
     // object, and a function in place of the duration is the onClose callback.
-    function info(content: var, duration: var, onClose: var): string {
+    // These functions are untyped on purpose: a typed QML function called
+    // with fewer arguments than it declares does not run.
+    function info(content, duration, onClose) {
         return __typed("info", content, duration, onClose)
     }
-    function success(content: var, duration: var, onClose: var): string {
+    function success(content, duration, onClose) {
         return __typed("success", content, duration, onClose)
     }
-    function warning(content: var, duration: var, onClose: var): string {
+    function warning(content, duration, onClose) {
         return __typed("warning", content, duration, onClose)
     }
-    function error(content: var, duration: var, onClose: var): string {
+    function error(content, duration, onClose) {
         return __typed("error", content, duration, onClose)
     }
-    function loading(content: var, duration: var, onClose: var): string {
+    function loading(content, duration, onClose) {
         return __typed("loading", content, duration, onClose)
     }
     // Closes the message with `key`, or every message without a key.
-    function destroy(key: var) {
+    function destroy(key) {
         if (key === undefined)
             list.dismissAll()
         else

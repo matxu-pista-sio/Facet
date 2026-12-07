@@ -101,7 +101,8 @@ Item {
     function warning(config: var): string { return open(Object.assign({}, config, { type: "warning" })) }
     function error(config: var): string { return open(Object.assign({}, config, { type: "error" })) }
     // Closes the notification with `key`, or every notification without a key.
-    function destroy(key: var) {
+    // Untyped on purpose so that destroy() without an argument runs.
+    function destroy(key) {
         if (key === undefined) {
             for (let i = 0; i < corners.count; ++i)
                 (corners.itemAt(i) as FeedbackNoticeList).dismissAll()
