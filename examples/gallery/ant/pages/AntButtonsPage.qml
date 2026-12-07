@@ -65,18 +65,20 @@ AntGalleryPage {
     AntExample {
         title: "Size"
         description: "Ant.size: Small (24px), Middle (32px, default) and Large (40px). Set it on a container to size every button inside it."
-        Repeater {
-            model: [Ant.Large, Ant.Middle, Ant.Small]
-            delegate: RowLayout {
-                id: sizeRow
-                required property int modelData
-                spacing: 8
-                Ant.size: modelData
-                Button { text: "Primary"; Ant.type: Ant.Primary }
-                Button { text: "Default" }
-                Button { text: "Dashed"; Ant.type: Ant.Dashed }
-                Button { icon.name: "DownloadOutlined"; Ant.type: Ant.Primary; Ant.shape: Ant.Circle }
-                Button { text: "Download"; icon.name: "DownloadOutlined"; Ant.type: Ant.Primary; Ant.shape: Ant.Round }
+        ColumnLayout {
+            spacing: 12
+            Repeater {
+                model: [Ant.Large, Ant.Middle, Ant.Small]
+                delegate: RowLayout {
+                    required property int modelData
+                    spacing: 8
+                    Ant.size: modelData
+                    Button { text: "Primary"; Ant.type: Ant.Primary }
+                    Button { text: "Default" }
+                    Button { text: "Dashed"; Ant.type: Ant.Dashed }
+                    Button { icon.name: "DownloadOutlined"; Ant.type: Ant.Primary; Ant.shape: Ant.Circle }
+                    Button { text: "Download"; icon.name: "DownloadOutlined"; Ant.type: Ant.Primary; Ant.shape: Ant.Round }
+                }
             }
         }
     }
