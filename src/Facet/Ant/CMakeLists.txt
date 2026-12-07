@@ -85,9 +85,14 @@ set(FACET_ANT_DATA_CONTROLS
     VerticalHeaderViewDelegate.qml
 )
 set(FACET_ANT_DATA_COMPONENTS
+    Descriptions.qml
+    DescriptionsItem.qml
+    Table.qml
 )
 set(FACET_ANT_DATA_INTERNAL
     DataCell.qml
+    DataDescriptionsCell.qml
+    DataEmpty.qml
 )
 
 # Feedback: Alert, messages, notifications, FloatButton, Layout

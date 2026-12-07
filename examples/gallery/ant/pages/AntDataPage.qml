@@ -14,6 +14,103 @@ AntGalleryPage {
 
     readonly property real boxWidth: Math.max(320, page.width - 64 - 48)
 
+    readonly property var userColumns: [
+        { title: "Name", key: "name", width: 180 },
+        { title: "Age", key: "age", width: 100 },
+        { title: "Address", key: "address" }
+    ]
+    readonly property var userRows: [
+        { name: "John Brown", age: 32, address: "New York No. 1 Lake Park" },
+        { name: "Jim Green", age: 42, address: "London No. 1 Lake Park" },
+        { name: "Joe Black", age: 32, address: "Sydney No. 1 Lake Park" }
+    ]
+
+    AntExample {
+        title: "Table"
+        description: "Table takes columns and plain JS rows. bordered, size (\"large\", \"middle\", \"small\"), "
+                   + "title, footer and rowSelection match antd's props; rows highlight on hover."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.userColumns
+                rows: page.userRows
+            }
+            Table {
+                Layout.fillWidth: true
+                columns: page.userColumns
+                rows: page.userRows
+                bordered: true
+                size: "small"
+                title: "Header"
+                footer: "Footer"
+            }
+            Table {
+                Layout.fillWidth: true
+                columns: page.userColumns
+                rows: page.userRows
+                size: "middle"
+                rowSelection: true
+                selectedRows: [1]
+            }
+            Table {
+                Layout.fillWidth: true
+                columns: page.userColumns
+                rows: []
+                size: "middle"
+            }
+        }
+    }
+
+    AntExample {
+        title: "Descriptions"
+        description: "Label / content pairs in a grid of `column` columns: DescriptionsItem children or an items "
+                   + "array. bordered, layout (\"horizontal\", \"vertical\") and size match antd's props."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 32
+            Descriptions {
+                Layout.fillWidth: true
+                title: "User Info"
+                extra: Button { text: "Edit"; Ant.type: Ant.Primary }
+                DescriptionsItem { label: "UserName"; text: "Zhou Maomao" }
+                DescriptionsItem { label: "Telephone"; text: "1810000000" }
+                DescriptionsItem { label: "Live"; text: "Hangzhou, Zhejiang" }
+                DescriptionsItem { label: "Remark"; text: "empty" }
+                DescriptionsItem { label: "Address"; span: 2; text: "No. 18, Wantang Road, Xihu District, Hangzhou, Zhejiang, China" }
+            }
+            Descriptions {
+                Layout.fillWidth: true
+                title: "User Info"
+                bordered: true
+                items: [
+                    { label: "Product", text: "Cloud Database" },
+                    { label: "Billing Mode", text: "Prepaid" },
+                    { label: "Automatic Renewal", text: "YES" },
+                    { label: "Order time", text: "2018-04-24 18:00:00" },
+                    { label: "Usage Time", span: 2, text: "2019-04-24 18:00:00" },
+                    { label: "Config Info", span: 3, text: "Data disk type: MongoDB; Database version: 3.4; Package: dds.mongo.mid; "
+                                                         + "Storage space: 10 GB; Replication factor: 3; Region: East China 1" }
+                ]
+            }
+            Descriptions {
+                Layout.fillWidth: true
+                title: "Vertical, small"
+                layout: "vertical"
+                bordered: true
+                size: "small"
+                items: [
+                    { label: "UserName", text: "Zhou Maomao" },
+                    { label: "Telephone", text: "1810000000" },
+                    { label: "Live", text: "Hangzhou, Zhejiang" }
+                ]
+            }
+        }
+    }
+
     AntExample {
         title: "Tree"
         description: "TreeView with the style's TreeViewDelegate. The model's decoration role takes an Ant icon "

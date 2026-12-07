@@ -20,10 +20,15 @@ Item {
     property bool hovered
     property bool selected
     property bool striped
+    // The header split line after this cell (antd omits it after the
+    // selection column).
+    property bool split: true
+    // Rounded outer header corners (square when a title sits above).
+    property bool rounded: true
 
     readonly property bool __first: column === 0
     readonly property bool __last: column === columns - 1
-    readonly property real __radius: header ? token.borderRadiusLG : 0
+    readonly property real __radius: header && rounded ? token.borderRadiusLG : 0
     readonly property color __lineColor: token.colorBorderSecondary
 
     // Background: header bg / selected / hovered / container.
@@ -58,7 +63,7 @@ Item {
 
     // Header split line between columns (not in bordered tables).
     Rectangle {
-        visible: root.header && !root.bordered && !root.__last
+        visible: root.header && !root.bordered && !root.__last && root.split
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         width: root.token.lineWidth
