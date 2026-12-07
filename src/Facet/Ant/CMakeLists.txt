@@ -53,6 +53,11 @@ set(FACET_ANT_SELECTION_INTERNAL
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
 set(FACET_ANT_OVERLAYS_CONTROLS
+    Menu.qml
+    MenuBar.qml
+    MenuBarItem.qml
+    MenuItem.qml
+    MenuSeparator.qml
     Popup.qml
     ToolTip.qml
 )
