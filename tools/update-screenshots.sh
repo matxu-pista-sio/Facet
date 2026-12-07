@@ -32,9 +32,10 @@ fi
 
 if [[ $which == all || $which == ant ]]; then
     for theme in light dark; do
-        for page in Buttons Inputs Selection Navigation Overlays Display Feedback Data Theme; do
+        for page in Buttons Inputs Selection Navigation Overlays Display Feedback Data; do
             shot ant $page $theme 1200x900
         done
+        shot ant Theme $theme 1280x900      # wide enough for the three seed cards
         shot ant Icons $theme 1200x700
     done
 fi

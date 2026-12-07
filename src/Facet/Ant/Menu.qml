@@ -34,6 +34,12 @@ T.Menu {
     Ant.compact: parent ? parent.Ant.compact : false
     Ant.primaryColor: parent ? parent.Ant.primaryColor : Colors.blue[5]
     Ant.borderRadius: parent ? parent.Ant.borderRadius : 6
+    Ant.infoColor: parent ? parent.Ant.infoColor : "#1677ff"
+    Ant.successColor: parent ? parent.Ant.successColor : "#52c41a"
+    Ant.warningColor: parent ? parent.Ant.warningColor : "#faad14"
+    Ant.errorColor: parent ? parent.Ant.errorColor : "#ff4d4f"
+    Ant.fontSize: parent ? parent.Ant.fontSize : 14
+    Ant.controlHeight: parent ? parent.Ant.controlHeight : 32
     Ant.size: parent ? parent.Ant.size : Ant.Middle
     Ant.wave: parent ? parent.Ant.wave : true
 

@@ -11,7 +11,9 @@ Q_MOC_INCLUDE("anttoken.h")
 // The `Ant` attached type: Ant Design's ConfigProvider and per-component props.
 //
 // Propagated down the item / popup / window tree, like antd's ConfigProvider:
-//   theme, compact, primaryColor, borderRadius   (the theme seed and algorithms)
+//   theme, compact                               (antd's dark / compact algorithms)
+//   primaryColor, infoColor, successColor, warningColor, errorColor,
+//   borderRadius, fontSize, controlHeight        (the theme seed tokens)
 //   size                                          (componentSize)
 //   wave                                          (the click wave effect)
 // Local to the item they are set on:
@@ -29,6 +31,12 @@ class Ant : public QQuickAttachedPropertyPropagator
     Q_PROPERTY(bool compact READ compact WRITE setCompact RESET resetCompact NOTIFY compactChanged FINAL)
     Q_PROPERTY(QColor primaryColor READ primaryColor WRITE setPrimaryColor RESET resetPrimaryColor NOTIFY primaryColorChanged FINAL)
     Q_PROPERTY(int borderRadius READ borderRadius WRITE setBorderRadius RESET resetBorderRadius NOTIFY borderRadiusChanged FINAL)
+    Q_PROPERTY(QColor infoColor READ infoColor WRITE setInfoColor RESET resetInfoColor NOTIFY infoColorChanged FINAL)
+    Q_PROPERTY(QColor successColor READ successColor WRITE setSuccessColor RESET resetSuccessColor NOTIFY successColorChanged FINAL)
+    Q_PROPERTY(QColor warningColor READ warningColor WRITE setWarningColor RESET resetWarningColor NOTIFY warningColorChanged FINAL)
+    Q_PROPERTY(QColor errorColor READ errorColor WRITE setErrorColor RESET resetErrorColor NOTIFY errorColorChanged FINAL)
+    Q_PROPERTY(int fontSize READ fontSize WRITE setFontSize RESET resetFontSize NOTIFY fontSizeChanged FINAL)
+    Q_PROPERTY(int controlHeight READ controlHeight WRITE setControlHeight RESET resetControlHeight NOTIFY controlHeightChanged FINAL)
     Q_PROPERTY(Size size READ size WRITE setSize RESET resetSize NOTIFY sizeChanged FINAL)
     Q_PROPERTY(bool wave READ wave WRITE setWave RESET resetWave NOTIFY waveChanged FINAL)
     Q_PROPERTY(AntToken *token READ token NOTIFY tokenChanged FINAL)
@@ -81,6 +89,30 @@ public:
     void setBorderRadius(int radius);
     void resetBorderRadius();
 
+    QColor infoColor() const { return m_infoColor; }
+    void setInfoColor(const QColor & value);
+    void resetInfoColor();
+
+    QColor successColor() const { return m_successColor; }
+    void setSuccessColor(const QColor & value);
+    void resetSuccessColor();
+
+    QColor warningColor() const { return m_warningColor; }
+    void setWarningColor(const QColor & value);
+    void resetWarningColor();
+
+    QColor errorColor() const { return m_errorColor; }
+    void setErrorColor(const QColor & value);
+    void resetErrorColor();
+
+    int fontSize() const { return m_fontSize; }
+    void setFontSize(int value);
+    void resetFontSize();
+
+    int controlHeight() const { return m_controlHeight; }
+    void setControlHeight(int value);
+    void resetControlHeight();
+
     Size size() const { return m_size; }
     void setSize(Size size);
     void resetSize();
@@ -112,6 +144,12 @@ Q_SIGNALS:
     void compactChanged();
     void primaryColorChanged();
     void borderRadiusChanged();
+    void infoColorChanged();
+    void successColorChanged();
+    void warningColorChanged();
+    void errorColorChanged();
+    void fontSizeChanged();
+    void controlHeightChanged();
     void sizeChanged();
     void waveChanged();
     void tokenChanged();
@@ -133,6 +171,12 @@ private:
     void inheritCompact(bool compact);
     void inheritPrimaryColor(const QColor &color);
     void inheritBorderRadius(int radius);
+    void inheritInfoColor(const QColor & value);
+    void inheritSuccessColor(const QColor & value);
+    void inheritWarningColor(const QColor & value);
+    void inheritErrorColor(const QColor & value);
+    void inheritFontSize(int value);
+    void inheritControlHeight(int value);
     void inheritSize(Size size);
     void inheritWave(bool wave);
 
@@ -140,12 +184,24 @@ private:
     bool m_compact = false;
     QColor m_primaryColor;
     int m_borderRadius = 6;
+    QColor m_infoColor = QColor(0x16, 0x77, 0xff);
+    QColor m_successColor = QColor(0x52, 0xc4, 0x1a);
+    QColor m_warningColor = QColor(0xfa, 0xad, 0x14);
+    QColor m_errorColor = QColor(0xff, 0x4d, 0x4f);
+    int m_fontSize = 14;
+    int m_controlHeight = 32;
     Size m_size = Middle;
     bool m_wave = true;
     bool m_explicitTheme = false;
     bool m_explicitCompact = false;
     bool m_explicitPrimaryColor = false;
     bool m_explicitBorderRadius = false;
+    bool m_explicitInfoColor = false;
+    bool m_explicitSuccessColor = false;
+    bool m_explicitWarningColor = false;
+    bool m_explicitErrorColor = false;
+    bool m_explicitFontSize = false;
+    bool m_explicitControlHeight = false;
     bool m_explicitSize = false;
     bool m_explicitWave = false;
 

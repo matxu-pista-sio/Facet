@@ -16,8 +16,85 @@ AntGalleryPage {
                + "Ant.compact or Ant.theme on any item (usually the ApplicationWindow) and everything below it "
                + "is re-themed, like antd's ConfigProvider. Ant.token exposes the result, like theme.useToken()."
 
-    readonly property var presets: ["blue", "purple", "cyan", "green", "magenta", "pink", "red",
+    readonly property var presets: ["blue", "purple", "cyan", "green", "magenta", "red",
                                     "orange", "gold", "lime", "volcano", "geekblue"]
+
+    // The same QML under three seeds (the README screenshot).
+    readonly property var seeds: [
+        { name: "Default", color: "#1677ff", radius: 6, compact: false, dark: false },
+        { name: "#00b96b, radius 2, compact", color: "#00b96b", radius: 2, compact: true, dark: false },
+        { name: "#722ed1, radius 12, dark", color: "#722ed1", radius: 12, compact: false, dark: true }
+    ]
+
+    component SeedPreview: Rectangle {
+        id: preview
+        required property var modelData
+
+        Ant.primaryColor: modelData.color
+        // antd keeps colorInfo (progress, links, "processing") separate from
+        // colorPrimary; set both, like theme.token { colorPrimary, colorInfo }.
+        Ant.infoColor: modelData.color
+        Ant.borderRadius: modelData.radius
+        Ant.compact: modelData.compact
+        Ant.theme: modelData.dark ? Ant.Dark : Ant.Light
+
+        implicitWidth: Math.max(272, previewColumn.implicitWidth + 2 * Ant.token.paddingLG)
+        implicitHeight: previewColumn.implicitHeight + 2 * Ant.token.paddingLG
+        radius: Ant.token.borderRadiusLG
+        color: Ant.token.colorBgContainer
+        border.width: Ant.token.lineWidth
+        border.color: Ant.token.colorBorderSecondary
+
+        ColumnLayout {
+            id: previewColumn
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.top: parent.top
+            anchors.margins: preview.Ant.token.paddingLG
+            spacing: preview.Ant.token.marginSM
+
+            Label {
+                text: preview.modelData.name
+                font.weight: Font.DemiBold
+            }
+            RowLayout {
+                spacing: preview.Ant.token.marginXS
+                Button { text: "Primary"; Ant.type: Ant.Primary }
+                Button { text: "Default" }
+                Button { text: "Link"; Ant.type: Ant.Link }
+            }
+            TextField {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 200
+                placeholderText: "Input"
+            }
+            RowLayout {
+                spacing: preview.Ant.token.marginSM
+                CheckBox { text: "Checkbox"; checked: true }
+                RadioButton { text: "Radio"; checked: true }
+                Switch { checked: true }
+            }
+            Slider { Layout.fillWidth: true; Layout.preferredWidth: 200; value: 0.5 }
+            ProgressBar { Layout.fillWidth: true; Layout.preferredWidth: 200; value: 0.7 }
+            RowLayout {
+                spacing: preview.Ant.token.marginXS
+                Tag { text: "Tag" }
+                Tag { text: "processing"; color: "processing" }
+                Badge { count: 5; Avatar { icon: "UserOutlined"; shape: "square" } }
+            }
+        }
+    }
+
+    AntExample {
+        title: "Same QML, three seeds"
+        description: "Each card sets only Ant.primaryColor and Ant.infoColor, Ant.borderRadius, Ant.compact and "
+                   + "Ant.theme; every color, size and radius in it is derived from that seed. (Like antd, progress, "
+                   + "links and processing tags follow infoColor, not primaryColor.)"
+        Repeater {
+            model: page.seeds
+            delegate: SeedPreview { }
+        }
+    }
 
     AntExample {
         title: "Seed"

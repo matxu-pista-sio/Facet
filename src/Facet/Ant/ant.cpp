@@ -68,6 +68,12 @@ AntToken *Ant::token() const
     AntSeed seed;
     seed.colorPrimary = m_primaryColor;
     seed.borderRadius = m_borderRadius;
+    seed.colorInfo = m_infoColor;
+    seed.colorSuccess = m_successColor;
+    seed.colorWarning = m_warningColor;
+    seed.colorError = m_errorColor;
+    seed.fontSize = m_fontSize;
+    seed.controlHeight = m_controlHeight;
     seed.dark = dark();
     seed.compact = m_compact;
     return AntToken::get(seed);
@@ -127,6 +133,12 @@ FACET_ANT_PROPAGATED(Theme, Theme, theme, Theme, defaultTheme(), FACET_ANT_THEME
 FACET_ANT_PROPAGATED(bool, bool, compact, Compact, false, FACET_ANT_TOKEN_SIGNALS)
 FACET_ANT_PROPAGATED(QColor, const QColor &, primaryColor, PrimaryColor, defaultPrimaryColor(), FACET_ANT_TOKEN_SIGNALS)
 FACET_ANT_PROPAGATED(int, int, borderRadius, BorderRadius, 6, FACET_ANT_TOKEN_SIGNALS)
+FACET_ANT_PROPAGATED(QColor, const QColor &, infoColor, InfoColor, QColor(0x16, 0x77, 0xff), FACET_ANT_TOKEN_SIGNALS)
+FACET_ANT_PROPAGATED(QColor, const QColor &, successColor, SuccessColor, QColor(0x52, 0xc4, 0x1a), FACET_ANT_TOKEN_SIGNALS)
+FACET_ANT_PROPAGATED(QColor, const QColor &, warningColor, WarningColor, QColor(0xfa, 0xad, 0x14), FACET_ANT_TOKEN_SIGNALS)
+FACET_ANT_PROPAGATED(QColor, const QColor &, errorColor, ErrorColor, QColor(0xff, 0x4d, 0x4f), FACET_ANT_TOKEN_SIGNALS)
+FACET_ANT_PROPAGATED(int, int, fontSize, FontSize, 14, FACET_ANT_TOKEN_SIGNALS)
+FACET_ANT_PROPAGATED(int, int, controlHeight, ControlHeight, 32, FACET_ANT_TOKEN_SIGNALS)
 FACET_ANT_PROPAGATED(Size, Size, size, Size, Middle, FACET_ANT_NO_SIGNALS)
 FACET_ANT_PROPAGATED(bool, bool, wave, Wave, true, FACET_ANT_NO_SIGNALS)
 
@@ -160,6 +172,12 @@ void Ant::attachedParentChange(QQuickAttachedPropertyPropagator *newParent,
         inheritCompact(p->compact());
         inheritPrimaryColor(p->primaryColor());
         inheritBorderRadius(p->borderRadius());
+        inheritInfoColor(p->infoColor());
+        inheritSuccessColor(p->successColor());
+        inheritWarningColor(p->warningColor());
+        inheritErrorColor(p->errorColor());
+        inheritFontSize(p->fontSize());
+        inheritControlHeight(p->controlHeight());
         inheritSize(p->size());
         inheritWave(p->wave());
     }
