@@ -123,10 +123,31 @@ set(FACET_ANT_OVERLAYS_INTERNAL
 
 # Navigation: TabBar, ToolBar, ScrollBar, ItemDelegate, NavMenu, Breadcrumb, Pagination, Steps
 set(FACET_ANT_NAVIGATION_CONTROLS
+    ItemDelegate.qml
+    ScrollBar.qml
+    ScrollIndicator.qml
+    ScrollView.qml
+    SplitView.qml
+    TabBar.qml
+    TabButton.qml
+    ToolBar.qml
+    ToolSeparator.qml
 )
 set(FACET_ANT_NAVIGATION_COMPONENTS
+    Breadcrumb.qml
+    NavMenu.qml
+    Pagination.qml
+    Steps.qml
 )
 set(FACET_ANT_NAVIGATION_INTERNAL
+    NavMenuArrow.qml
+    NavMenuController.qml
+    NavMenuItemRow.qml
+    NavMenuPopup.qml
+    NavMenuPopupHost.qml
+    NavPagerItem.qml
+    NavRowContent.qml
+    NavStepItem.qml
 )
 
 # Display: Typography, Divider, Tag, Badge, Avatar, Card, Statistic, Empty, Result
