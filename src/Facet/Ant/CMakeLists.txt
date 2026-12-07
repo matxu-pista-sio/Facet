@@ -87,8 +87,20 @@ set(FACET_ANT_DATA_INTERNAL
 set(FACET_ANT_FEEDBACK_CONTROLS
 )
 set(FACET_ANT_FEEDBACK_COMPONENTS
+    Alert.qml
+    BackTop.qml
+    FloatButton.qml
+    FloatButtonGroup.qml
+    LayoutContent.qml
+    LayoutFooter.qml
+    LayoutHeader.qml
+    LayoutSider.qml
+    MessageHost.qml
+    NotificationHost.qml
 )
 set(FACET_ANT_FEEDBACK_INTERNAL
+    FeedbackNotice.qml
+    FeedbackNoticeList.qml
 )
 
 set(FACET_ANT_AREAS BASE INPUTS SELECTION OVERLAYS NAVIGATION DISPLAY DATA FEEDBACK)
