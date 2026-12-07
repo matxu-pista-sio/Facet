@@ -4,25 +4,17 @@
 Controls look and behave like a well-known web design system, and adds that
 system's components that Qt does not have.
 
-| Module | Design system | Status |
-|---|---|---|
-| `Facet.Blueprint` | [Blueprint](https://blueprintjs.com) by Palantir (v6) | available |
-| `Facet.Ant` | [Ant Design](https://ant.design) | planned |
+| Module | Design system | Controls styled | Extra components |
+|---|---|---|---|
+| [`Facet.Blueprint`](#facetblueprint) | [Blueprint](https://blueprintjs.com) 6 by Palantir | 49 | 29 |
+| [`Facet.Ant`](#facetant) | [Ant Design](https://ant.design) 6 (antd 6.7) | 50 | 56 |
 
 Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
 
-![Buttons, light theme](docs/images/blueprint/buttons-light.png)
-
-<table>
-<tr>
-<td><img src="docs/images/blueprint/inputs-dark.png" alt="Inputs, dark theme"></td>
-<td><img src="docs/images/blueprint/overlays-light.png" alt="Overlays, light theme"></td>
-</tr>
-<tr>
-<td><img src="docs/images/blueprint/components-light.png" alt="Components, light theme"></td>
-<td><img src="docs/images/blueprint/data-dark.png" alt="Data views, dark theme"></td>
-</tr>
-</table>
+| Blueprint | Ant Design |
+|---|---|
+| ![Blueprint buttons, light theme](docs/images/blueprint/buttons-light.png) | ![Ant Design themed from three seeds](docs/images/ant/theme-light.png) |
+| ![Blueprint inputs, dark theme](docs/images/blueprint/inputs-dark.png) | ![Ant Design navigation, dark theme](docs/images/ant/navigation-dark.png) |
 
 ---
 
@@ -30,20 +22,22 @@ Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
 
 - [Quick start](#quick-start)
 - [Adding Facet to your project](#adding-facet-to-your-project)
-- [Two ways to use the style](#two-ways-to-use-the-style)
-- [The `Blueprint` attached properties](#the-blueprint-attached-properties)
-- [Themes: light, dark, system](#themes-light-dark-system)
-- [Icons](#icons)
-- [Controls and components](#controls-and-components)
-- [Design tokens for your own components](#design-tokens-for-your-own-components)
+- [Two ways to use a style](#two-ways-to-use-a-style)
+- [Facet.Blueprint](#facetblueprint): [properties](#the-blueprint-attached-properties) ·
+  [themes](#blueprint-themes) · [icons](#blueprint-icons) ·
+  [controls and components](#blueprint-controls-and-components) · [tokens](#blueprint-design-tokens)
+- [Facet.Ant](#facetant): [theming from a seed](#theming-from-a-seed) ·
+  [properties](#the-ant-attached-properties) · [icons](#ant-icons) ·
+  [controls and components](#ant-controls-and-components) · [tokens](#ant-design-tokens)
 - [Gallery and screenshots](#gallery-and-screenshots)
 - [How it is built (and why)](#how-it-is-built-and-why)
 - [License](#license)
 
 ## Quick start
 
+Pick a design system once, in `main.cpp`, before any QML is loaded:
+
 ```cpp
-// main.cpp
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
@@ -51,47 +45,47 @@ Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    QQuickStyle::setStyle("Facet.Blueprint");   // before loading any QML
+    QQuickStyle::setStyle("Facet.Ant");        // or "Facet.Blueprint"
     QQmlApplicationEngine engine;
     engine.loadFromModule("Hello", "Main");
     return app.exec();
 }
 ```
 
+Then write ordinary Qt Quick code. The design system's attached properties add
+what Qt has no words for:
+
 ```qml
-// Main.qml
-import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
-import Facet.Blueprint   // for Blueprint.* properties, icons and extra components
+// Blueprint                                    // Ant Design
+import QtQuick                                  import QtQuick
+import QtQuick.Controls                         import QtQuick.Controls
+import Facet.Blueprint                          import Facet.Ant
 
-ApplicationWindow {
-    visible: true
-    Blueprint.theme: Blueprint.System        // follow the OS light/dark setting
-
-    RowLayout {
-        anchors.centerIn: parent
-        TextField { placeholderText: "Your name" }
-        Button {
-            text: "Say hello"
-            icon.name: "hand"                // any of the 706 Blueprint icons
-            Blueprint.intent: Blueprint.Primary
-        }
-    }
-}
+ApplicationWindow {                             ApplicationWindow {
+    visible: true                                   visible: true
+    Blueprint.theme: Blueprint.System               Ant.theme: Ant.System
+                                                    Ant.primaryColor: "#00b96b"
+    Row {                                           Row {
+        TextField { placeholderText: "Name" }          TextField { placeholderText: "Name" }
+        Button {                                        Button {
+            text: "Save"                                    text: "Save"
+            icon.name: "floppy-disk"                        icon.name: "SaveOutlined"
+            Blueprint.intent: Blueprint.Primary             Ant.type: Ant.Primary
+        }                                               }
+    }                                               }
+}                                               }
 ```
 
 ```cmake
-target_link_libraries(myapp PRIVATE Qt6::Quick Qt6::QuickControls2 Facet::Blueprint)
+target_link_libraries(myapp PRIVATE Qt6::Quick Qt6::QuickControls2 Facet::Ant)   # or Facet::Blueprint
 ```
 
 Existing `QtQuick.Controls` code needs no changes: every `Button`, `TextField`,
-`Menu`, `Dialog`, `TreeView` delegate and so on is drawn as its Blueprint
-counterpart. The complete app is in [`examples/hello`](examples/hello).
+`Menu`, `Dialog`, `TreeView` delegate and so on is drawn by the chosen design
+system. Complete apps: [`examples/hello`](examples/hello) (Blueprint) and
+[`examples/hello-ant`](examples/hello-ant) (Ant Design).
 
 ## Adding Facet to your project
-
-Pick whichever fits your build.
 
 **As a subdirectory or with FetchContent** (simplest):
 
@@ -102,34 +96,33 @@ FetchContent_Declare(Facet
     GIT_TAG        main)
 FetchContent_MakeAvailable(Facet)      # or: add_subdirectory(third_party/facet)
 
-target_link_libraries(myapp PRIVATE Facet::Blueprint)
+target_link_libraries(myapp PRIVATE Facet::Ant)   # and/or Facet::Blueprint
 ```
 
-When Facet is a subproject, it does not build its gallery or examples and does
-not add install rules.
+When Facet is a subproject, it does not build its gallery, examples or tests and
+does not add install rules.
 
 **Installed, with `find_package`:**
 
 ```sh
-cmake --preset release -DCMAKE_PREFIX_PATH=/path/to/Qt/6.12.0/gcc_64
+cmake --preset release -DCMAKE_PREFIX_PATH=/path/to/Qt/6.12.1/gcc_64
 cmake --build build/release
 cmake --install build/release --prefix /opt/facet
 ```
 
 ```cmake
 find_package(Facet REQUIRED)                 # CMAKE_PREFIX_PATH includes /opt/facet
-target_link_libraries(myapp PRIVATE Facet::Blueprint)
+target_link_libraries(myapp PRIVATE Facet::Ant)
 ```
 
-Linking `Facet::Blueprint` is enough, because the QML files are compiled into
-the library. Apps that cannot link it (Python, or plain `qml` tooling) can add
-`/opt/facet/qml` to the QML import path instead (`QML_IMPORT_PATH`,
-`QQmlEngine::addImportPath`), and the engine loads the plugin.
+Linking `Facet::Blueprint` or `Facet::Ant` is enough, because the QML files are
+compiled into the libraries. Apps that cannot link them (Python, or plain `qml`
+tooling) can add `/opt/facet/qml` to the QML import path instead
+(`QML_IMPORT_PATH`, `QQmlEngine::addImportPath`), and the engine loads the
+plugins. For static Qt builds, link `Facet::BlueprintPlugin` / `Facet::AntPlugin`
+and import the module in a QML file, so `qmlimportscanner` finds it.
 
-For static Qt builds, link `Facet::BlueprintPlugin` and add
-`import Facet.Blueprint` to a QML file, so `qmlimportscanner` finds it.
-
-## Two ways to use the style
+## Two ways to use a style
 
 ### 1. As the application style (recommended)
 
@@ -138,32 +131,52 @@ these:
 
 | How | Example |
 |---|---|
-| C++, before the engine loads QML | `QQuickStyle::setStyle("Facet.Blueprint");` |
-| `qtquickcontrols2.conf` in the app's resources | `[Controls]`<br>`Style=Facet.Blueprint` |
-| Environment variable | `QT_QUICK_CONTROLS_STYLE=Facet.Blueprint ./myapp` |
-| Command-line argument | `./myapp -style Facet.Blueprint` |
+| C++, before the engine loads QML | `QQuickStyle::setStyle("Facet.Ant");` |
+| `qtquickcontrols2.conf` in the app's resources | `[Controls]`<br>`Style=Facet.Ant` |
+| Environment variable | `QT_QUICK_CONTROLS_STYLE=Facet.Ant ./myapp` |
+| Command-line argument | `./myapp -style Facet.Ant` |
 
-Then write normal Qt Quick code with `import QtQuick.Controls`. Also add
-`import Facet.Blueprint` wherever you use `Blueprint.*` attached properties,
-`Colors`/`Tokens` or the extra components (`Tag`, `Card`, `Callout`, ...).
-Controls Facet does not style fall back to Qt's Basic style, colored by the
-Blueprint palette.
+Write normal Qt Quick code with `import QtQuick.Controls`, and add
+`import Facet.Ant` (or `Facet.Blueprint`) wherever you use its attached
+properties, tokens or extra components. Controls a module does not style fall
+back to Qt's Basic style, colored by the design system's palette.
 
 ### 2. By importing the module directly
 
 ```qml
 import QtQuick
-import Facet.Blueprint     // instead of QtQuick.Controls
+import Facet.Ant           // instead of QtQuick.Controls
 
 ApplicationWindow { Button { text: "OK" } }
 ```
 
-`Facet.Blueprint` re-exports the full Controls API, so no `setStyle()` call is
-needed. The QML compiler (qmlsc) then knows the exact types and can compile
-more bindings to C++, and `qmllint`/`qmlls` see the Facet-only properties such
-as `Dialog.iconName`. Don't mix two different styles in one application.
+Each module re-exports the full Controls API, so no `setStyle()` call is needed.
+The QML compiler (qmlsc) then knows the exact types and can compile more
+bindings to C++, and `qmllint`/`qmlls` see the Facet-only properties such as
+`TabBar.card` or `Dialog.closable`.
 
-## The `Blueprint` attached properties
+A style is fixed for the life of a process: use one design system per
+application.
+
+---
+
+## Facet.Blueprint
+
+[Blueprint](https://blueprintjs.com) is Palantir's dense, desktop-oriented
+toolkit for complex data-heavy apps.
+
+<table>
+<tr>
+<td><img src="docs/images/blueprint/overlays-light.png" alt="Overlays, light theme"></td>
+<td><img src="docs/images/blueprint/components-light.png" alt="Components, light theme"></td>
+</tr>
+<tr>
+<td><img src="docs/images/blueprint/selection-light.png" alt="Selection controls, light theme"></td>
+<td><img src="docs/images/blueprint/data-dark.png" alt="Data views, dark theme"></td>
+</tr>
+</table>
+
+### The `Blueprint` attached properties
 
 Every item can carry Blueprint's props as attached properties. They work on
 the standard controls and on Facet's own components:
@@ -199,7 +212,7 @@ The usual Qt idioms map onto Blueprint too:
 - `checked` gives Blueprint's active look;
 - `visualFocus` draws Blueprint's keyboard-only focus outline.
 
-## Themes: light, dark, system
+### Blueprint themes
 
 ```qml
 ApplicationWindow {
@@ -218,9 +231,9 @@ Pane {
   are declared in. A popup parented to `Overlay.overlay` takes the window's,
   so set the theme on your `ApplicationWindow`.
 
-## Icons
+### Blueprint icons
 
-All **706 Blueprint icons** are bundled as the official icon font. Use them:
+All **706 Blueprint icons** are bundled as the official icon font:
 
 ```qml
 Button { icon.name: "refresh"; text: "Reload" }      // on any button-like control
@@ -235,9 +248,9 @@ Text { font.family: BlueprintIcons.family16; text: BlueprintIcons.glyph("tick") 
 - `BlueprintIcons.names`, `groups`, `namesInGroup()` and `contains()` let you
   browse the set. The gallery's **Icons** page is a searchable list.
 
-## Controls and components
+### Blueprint controls and components
 
-### Qt Quick Controls drawn as Blueprint
+**Qt Quick Controls drawn as Blueprint**
 
 | Qt Quick Controls | Drawn as Blueprint… |
 |---|---|
@@ -245,7 +258,7 @@ Text { font.family: BlueprintIcons.family16; text: BlueprintIcons.glyph("tick") 
 | `TextField`, `TextArea` | InputGroup / TextArea (intents, sizes, focus ring) |
 | `SpinBox` | NumericInput |
 | `ComboBox` | HTMLSelect, with a menu popover |
-| `SearchField` (Qt ≥ 6.10) | InputGroup with search icon and clear button |
+| `SearchField` | InputGroup with search icon and clear button |
 | `CheckBox`, `RadioButton`, `Switch` | Checkbox, Radio, Switch (indeterminate, large) |
 | `CheckDelegate`, `RadioDelegate`, `SwitchDelegate`, `ItemDelegate` | Menu-item rows |
 | `Slider`, `RangeSlider` | Slider, RangeSlider (value label while dragging) |
@@ -264,7 +277,7 @@ Text { font.family: BlueprintIcons.family16; text: BlueprintIcons.glyph("tick") 
 | `Label`, `Pane`, `Frame`, `Page`, `ApplicationWindow` | Text, surfaces and app background |
 | `PageIndicator`, `Dial` | Simple Blueprint-colored versions |
 
-### Blueprint components added by Facet
+**Blueprint components added by Facet**
 
 | Facet component | Blueprint | Example |
 |---|---|---|
@@ -295,13 +308,10 @@ Text { font.family: BlueprintIcons.family16; text: BlueprintIcons.glyph("tick") 
 ¹ Named `ButtonStrip` because `QtQuick.Controls` already has a non-visual
 `ButtonGroup`.
 
-Each component file in [`src/Facet/Blueprint`](src/Facet/Blueprint) starts
-with a short usage comment. The gallery shows every one of them in both themes.
+### Blueprint design tokens
 
-## Design tokens for your own components
-
-The exact values the style draws with are public. Custom components can match
-Blueprint without copying colors:
+The exact values the style draws with are public, so custom components can
+match Blueprint without copying colors:
 
 ```qml
 import Facet.Blueprint
@@ -318,93 +328,332 @@ Rectangle {
 - `Colors` is the raw Blueprint palette (`Colors.blue3`, `Colors.darkGray1`, ...).
 - `Tokens` has the metrics (`radius`, `fontSize`, `controlHeight(size)`), the
   intent colors and the two `ThemeTokens` sets.
-- All values come from [`docs/blueprint-spec.md`](docs/blueprint-spec.md). They
-  were computed by a browser from Blueprint's real CSS, including hover,
-  pressed and focus states. That file is the reference every control was
-  checked against.
+- All values come from [`docs/blueprint-spec.md`](docs/blueprint-spec.md),
+  computed by a browser from Blueprint's real CSS, including hover, pressed and
+  focus states.
+
+---
+
+## Facet.Ant
+
+[Ant Design](https://ant.design) is the enterprise design system behind
+antd, the React library. Facet.Ant follows antd 6.7.
+
+<table>
+<tr>
+<td><img src="docs/images/ant/buttons-light.png" alt="Ant buttons, light theme"></td>
+<td><img src="docs/images/ant/overlays-dark.png" alt="Ant overlays, dark theme"></td>
+</tr>
+<tr>
+<td><img src="docs/images/ant/inputs-light.png" alt="Ant inputs, light theme"></td>
+<td><img src="docs/images/ant/display-light.png" alt="Ant data display, light theme"></td>
+</tr>
+<tr>
+<td><img src="docs/images/ant/selection-dark.png" alt="Ant selection controls, dark theme"></td>
+<td><img src="docs/images/ant/feedback-light.png" alt="Ant feedback components, light theme"></td>
+</tr>
+</table>
+
+### Theming from a seed
+
+Ant Design derives every color, size and radius from a few **seed tokens** and
+an algorithm (default, dark, compact). Facet.Ant ports antd's derivation to C++,
+so seeds work exactly as with antd's `ConfigProvider`:
+
+```qml
+ApplicationWindow {
+    Ant.theme: Ant.Dark              // darkAlgorithm (Ant.Light, Ant.System = follow the OS)
+    Ant.compact: true                // compactAlgorithm
+    Ant.primaryColor: "#00b96b"      // theme.token.colorPrimary
+    Ant.infoColor: "#00b96b"         // colorInfo: progress bars, links, "processing" tags
+    Ant.borderRadius: 2
+}
+```
+
+- **Seeds:** `primaryColor`, `infoColor`, `successColor`, `warningColor`,
+  `errorColor`, `borderRadius`, `fontSize` and `controlHeight`, plus the
+  `theme` and `compact` algorithms. Set them on any item; everything below it,
+  including its menus, dialogs and tooltips, is re-themed, like a nested
+  `ConfigProvider`.
+- **Like antd,** progress bars, links and "processing" tags follow `infoColor`,
+  not `primaryColor`; set both to recolor everything.
+- **Without code:** `FACET_ANT_THEME=Light|Dark|System` and
+  `FACET_ANT_PRIMARY_COLOR=#00b96b` change the defaults.
+- **Exact match:** the C++ engine is tested against `theme.getDesignToken()` for
+  11 seed sets, light, dark and compact. All 406 tokens match, colors within
+  1/255 per channel.
+
+The gallery's **Theme** page (top right of the first screenshot) renders the
+same QML under three seeds.
+
+### The `Ant` attached properties
+
+| Property | Values | Propagates | antd equivalent |
+|---|---|---|---|
+| `Ant.theme` | `Ant.Light`, `Dark`, `System` | ✔ | `theme.algorithm` (default / dark) |
+| `Ant.compact` | `bool` | ✔ | `theme.compactAlgorithm` |
+| `Ant.primaryColor`, `infoColor`, `successColor`, `warningColor`, `errorColor` | color | ✔ | `theme.token.colorPrimary`, … |
+| `Ant.borderRadius`, `fontSize`, `controlHeight` | int | ✔ | `theme.token.borderRadius`, … |
+| `Ant.size` | `Small`, `Middle`, `Large` | ✔ | `size` / `componentSize` |
+| `Ant.wave` | `bool` | ✔ | `wave={{ disabled }}` |
+| `Ant.token` | read-only: all 406 tokens of the resolved seed | — | `theme.useToken()` |
+| `Ant.dark` | read-only `bool` | — | — |
+| `Ant.type` | `Default`, `Primary`, `Dashed`, `Text`, `Link` | ✘ | Button `type` |
+| `Ant.danger`, `Ant.ghost`, `Ant.loading` | `bool` | ✘ | `danger`, `ghost`, `loading` |
+| `Ant.shape` | `DefaultShape`, `Circle`, `Round` | ✘ | `shape` |
+| `Ant.variant` | `Outlined`, `Filled`, `Borderless`, `Underlined`, `Solid` | ✘ | `variant` |
+| `Ant.status` | `NoStatus`, `Success`, `Warning`, `Error`, `Validating` | ✘ | `status` / `validateStatus` |
+
+```qml
+Button { text: "Primary"; Ant.type: Ant.Primary }
+Button { text: "Delete"; Ant.danger: true }
+Button { icon.name: "SearchOutlined"; Ant.shape: Ant.Circle }
+TextField { placeholderText: "Filled"; Ant.variant: Ant.Filled; Ant.status: Ant.Error }
+
+RowLayout {
+    Ant.size: Ant.Large                          // every control below is large
+    Button { text: "Large" }
+    TextField { placeholderText: "Large" }
+}
+```
+
+The Qt idioms map onto antd: `highlighted: true` is the primary type,
+`flat: true` the text type, and `visualFocus` draws antd's keyboard-only focus
+outline. Clicking a button, checkbox, radio or switch plays antd's "wave".
+
+### Ant icons
+
+All **848 Ant Design icons** (outlined, filled and two-tone) are bundled as
+fonts, named like the React components:
+
+```qml
+Button { icon.name: "DownloadOutlined"; text: "Download" }
+Icon { name: "HeartFilled"; color: "#eb2f96"; size: 20 }
+Icon { name: "CheckCircleTwoTone"; twoToneColor: "#52c41a" }   // second tone derived like antd
+Icon { name: "LoadingOutlined"; spin: true }
+```
+
+`AntIcons.names`, `contains()`, `isTwoTone()` and `glyph()` let you browse the
+set. The gallery's **Icons** page is a searchable list.
+
+### Ant controls and components
+
+**Qt Quick Controls drawn as Ant Design**
+
+| Qt Quick Controls | Drawn as antd… |
+|---|---|
+| `Button`, `ToolButton`, `RoundButton` | Button (types, danger, ghost, shapes, sizes, loading, wave) |
+| `TextField`, `TextArea` | Input, TextArea (outlined/filled/borderless/underlined, status, sizes) |
+| `SpinBox` | InputNumber (hover handlers) |
+| `ComboBox` | Select, with its dropdown |
+| `SearchField` | Input.Search |
+| `CheckBox`, `RadioButton`, `Switch` | Checkbox (indeterminate), Radio, Switch (small, loading) |
+| `CheckDelegate`, `RadioDelegate`, `SwitchDelegate`, `ItemDelegate` | List / menu rows |
+| `Slider`, `RangeSlider` | Slider (value tooltip while dragging) |
+| `ProgressBar` | Progress `line` (status, active shine) |
+| `BusyIndicator` | Spin (the four dots) |
+| `Menu`, `MenuItem`, `MenuSeparator`, `MenuBar`, `MenuBarItem` | Dropdown menu |
+| `Popup` | Popover surface |
+| `ToolTip` | Tooltip (with arrow) |
+| `Dialog`, `DialogButtonBox` | Modal |
+| `Drawer` | Drawer |
+| `TabBar`, `TabButton` | Tabs (line; `TabBar { card: true }` for card tabs) |
+| `ToolBar`, `ToolSeparator` | A light Layout header, Divider |
+| `ScrollBar`, `ScrollIndicator`, `ScrollView`, `SplitView` | Thin overlay scrollbars, Splitter |
+| `TreeViewDelegate` | Tree |
+| `TableViewDelegate`, `HorizontalHeaderView`, `VerticalHeaderView` | Table |
+| `Label`, `Pane`, `Frame`, `Page`, `ApplicationWindow` | Text, containers and layout background |
+| `PageIndicator`, `Dial` | Carousel dots, a simple antd-colored dial |
+
+**Ant Design components added by Facet**
+
+Names follow antd. A few differ because QML already uses the name or because
+QML has no dotted type names; those are marked ¹.
+
+| Facet component | antd | Example |
+|---|---|---|
+| `Icon` | `@ant-design/icons` | `Icon { name: "SettingOutlined" }` |
+| `Input` | Input (affixes, addons, clear, count, password) | `Input { placeholderText: "Username"; prefixIcon: "UserOutlined"; allowClear: true }` |
+| `FormItem` ¹ | Form.Item | `FormItem { label: "Email"; required: true; Input { Layout.fillWidth: true } }` |
+| `SpaceCompact` ¹ | Space.Compact | `SpaceCompact { Input {} Button { text: "Submit"; Ant.type: Ant.Primary } }` |
+| `RadioGroup` ¹ | Radio.Group (incl. button style) | `RadioGroup { model: ["A", "B"]; optionType: "button" }` |
+| `Segmented` | Segmented | `Segmented { model: ["Daily", "Weekly", "Monthly"] }` |
+| `Rate` | Rate | `Rate { value: 3; allowHalf: true }` |
+| `Spin` | Spin (nested) | `Spin { spinning: true; tip: "Loading…"; Table { … } }` |
+| `ProgressCircle`, `ProgressSteps` ¹ | Progress `circle` / `dashboard`, `steps` | `ProgressCircle { percent: 75 }` |
+| `Popover` | Popover | `Button { text: "Hover"; Popover { title: "Title"; Label { text: "Content" } } }` |
+| `Popconfirm` | Popconfirm | `Button { text: "Delete"; Popconfirm { title: "Delete the task?"; onConfirmed: … } }` |
+| `ModalConfirm` ¹ | Modal.confirm | `ModalConfirm { type: "confirm"; title: "Delete these items?" }` |
+| `NavMenu` ¹ | Menu (inline, vertical, horizontal; light/dark) | `NavMenu { items: [ { key: "1", label: "Home", icon: "HomeOutlined" } ] }` |
+| `Breadcrumb` | Breadcrumb | `Breadcrumb { items: ["Home", "Settings"] }` |
+| `Pagination` | Pagination | `Pagination { total: 500; current: 6 }` |
+| `Steps` | Steps | `Steps { current: 1; items: [ { title: "Done" }, { title: "Now" }, { title: "Next" } ] }` |
+| `Title`, `Typography` ¹, `Paragraph`, `Link` | Typography.Title / Text / Paragraph / Link | `Typography { text: "Done"; type: Typography.Success }` |
+| `Divider` | Divider | `Divider { Layout.fillWidth: true; text: "Section" }` |
+| `Tag`, `CheckableTag` | Tag, Tag.CheckableTag | `Tag { text: "magenta"; color: "magenta" }` |
+| `Badge`, `BadgeRibbon` | Badge, Badge.Ribbon | `Badge { count: 5; Avatar { icon: "UserOutlined" } }` |
+| `Avatar`, `AvatarGroup` | Avatar, Avatar.Group | `Avatar { icon: "UserOutlined"; shape: "square" }` |
+| `Card`, `CardMeta` | Card, Card.Meta | `Card { title: "Card"; extra: Link { text: "More" } Label { text: "Content" } }` |
+| `Statistic` | Statistic | `Statistic { title: "Active Users"; value: 112893 }` |
+| `Empty`, `Result` | Empty, Result | `Result { status: "success"; title: "Purchased!" }` |
+| `Table` | Table | `Table { columns: [ { title: "Name", key: "name" } ]; rows: [ { name: "John" } ] }` |
+| `Descriptions`, `DescriptionsItem` | Descriptions | `Descriptions { bordered: true; DescriptionsItem { label: "Name"; text: "Zhou Maomao" } }` |
+| `Timeline` | Timeline | `Timeline { items: [ { content: "Created" }, { content: "Shipped" } ] }` |
+| `Collapse`, `CollapsePanel` | Collapse | `Collapse { CollapsePanel { title: "Panel"; Label { text: "…" } } }` |
+| `List`, `ListItem`, `ListItemMeta` | List, List.Item, List.Item.Meta | `List { ListItem { ListItemMeta { title: "Ant Design" } } }` |
+| `Skeleton` (+ `SkeletonAvatar`, `SkeletonButton`, `SkeletonInput`) | Skeleton | `Skeleton { active: true; avatar: true }` |
+| `Alert` | Alert | `Alert { title: "Saved."; type: "success"; showIcon: true }` |
+| `MessageHost` ¹ | `message` | `MessageHost { id: message; anchors.fill: parent }` then `message.success("Saved")` |
+| `NotificationHost` ¹ | `notification` | `notification.open({ title: "Done", description: "…" })` |
+| `FloatButton`, `FloatButtonGroup`, `BackTop` | FloatButton | `FloatButton { icon.name: "QuestionCircleOutlined" }` |
+| `LayoutHeader`, `LayoutSider`, `LayoutContent`, `LayoutFooter` ¹ | Layout.Header / Sider / Content / Footer | `LayoutSider { collapsible: true; NavMenu { menuTheme: "dark"; … } }` |
+
+¹ `Typography` is antd's `Typography.Text`, because QtQuick already has a
+`Text` type. Qt's own `Menu` is the popup menu (antd's Dropdown), so antd's
+navigation Menu is `NavMenu`. antd's `message` and `notification` APIs need a
+host item in the window (`MessageHost`, `NotificationHost`). Dotted antd names
+become one word (`Form.Item` → `FormItem`, `Space.Compact` → `SpaceCompact`).
+Layout pieces are positioned with Qt's layouts.
+
+Each file in [`src/Facet/Ant`](src/Facet/Ant) starts with a usage comment, and
+the gallery shows every component in both themes.
+
+### Ant design tokens
+
+`Ant.token` is antd's `theme.useToken()`: every alias token of the resolved
+seed, typed. Colors are `color`, sizes `int`/`real`, durations milliseconds,
+easings `easing.bezierCurve` lists, and shadows lists of layers:
+
+```qml
+import Facet.Ant
+
+Rectangle {
+    color: Ant.token.colorPrimaryBg
+    radius: Ant.token.borderRadiusLG
+    border.color: Ant.token.colorPrimaryBorder
+    Behavior on color { ColorAnimation { duration: Ant.token.motionDurationMid } }
+    Label { color: Ant.token.colorTextSecondary; font.pixelSize: Ant.token.fontSizeSM }
+}
+```
+
+- `Colors` has antd's 13 preset palettes (`Colors.blue[5]`, `Colors.goldDark[3]`)
+  and `Colors.generate(color, dark)`, antd's 10-step palette generator.
+- All component metrics come from antd 6.7.2's own style code and
+  [`docs/ant-spec.md`](docs/ant-spec.md), computed by Chrome from
+  server-rendered antd pages in both themes, including hover, pressed and
+  focus states.
+
+---
 
 ## Gallery and screenshots
 
 ```sh
-cmake --preset default -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.0/gcc_64
+cmake --preset default -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.1/gcc_64
 cmake --build build/default
-./build/default/examples/gallery/facet-gallery           # interactive
+./build/default/examples/gallery/facet-gallery --design ant        # or --design blueprint
 ```
 
-The gallery has a page per area (Buttons, Inputs, Selection, Overlays,
-Navigation, Components, Groups, Data, Icons) and a dark-theme switch.
+The gallery has a page per area for each design system, a dark-theme switch,
+and a button that relaunches it with the other design system.
 
 It also renders pages **headless** into PNGs. No window is shown: Qt Quick
 renders through `QQuickRenderControl` with OpenGL, so shadows and shapes look
 exactly as on screen.
 
 ```sh
-./build/default/examples/gallery/facet-gallery --page Overlays --theme dark \
-    --size 1200x900 --grab overlays-dark.png
-tools/update-screenshots.sh        # regenerates every image in docs/images
+./build/default/examples/gallery/facet-gallery --design ant --page Overlays --theme dark \
+    --size 1200x1000 --grab overlays-dark.png
+tools/update-screenshots.sh build/default        # regenerates every image in docs/images
 ```
 
-| | |
-|---|---|
-| ![Selection](docs/images/blueprint/selection-light.png) | ![Navigation](docs/images/blueprint/navigation-dark.png) |
-| ![Groups](docs/images/blueprint/groups-light.png) | ![Icons](docs/images/blueprint/icons-dark.png) |
+**Tests and checks:**
+
+```sh
+ctest --test-dir build/default                                   # token engine vs antd, overlay tests
+cmake --build build/default --target all_qmllint                 # zero warnings
+```
+
+<table>
+<tr>
+<td><img src="docs/images/ant/data-light.png" alt="Ant data views"></td>
+<td><img src="docs/images/blueprint/navigation-dark.png" alt="Blueprint navigation, dark"></td>
+</tr>
+<tr>
+<td><img src="docs/images/ant/icons-light.png" alt="Ant icons"></td>
+<td><img src="docs/images/blueprint/groups-light.png" alt="Blueprint groups"></td>
+</tr>
+</table>
 
 ## How it is built (and why)
 
 Facet follows the same architecture as Qt's own Material and Universal styles,
 chosen after comparing the options available in Qt 6.12:
 
-- **One QML module per design system** (`Facet.Blueprint`), built with
-  `qt_add_qml_module`. Each control file derives from `QtQuick.Templates`.
-  Facet sets the module up as a Controls style: anything it does not implement
-  comes from `QtQuick.Controls.Basic` (`IMPORTS QtQuick.Controls.Basic`).
-  Because of this, the same module works both through `QQuickStyle` and
-  through a direct import.
-- **A C++ attached type**, `Blueprint`, based on Qt's public
-  `QQuickAttachedPropertyPropagator`. It provides `theme`, `variant` and
-  `size`, which propagate through items, popups and windows like
-  `Material.theme`, and `intent`, which stays local. It follows the system
-  color scheme.
-- **QML token singletons** (`Colors`, `Tokens`, `ThemeTokens`). Every color
-  and metric lives in one place, so a control file only decides *which* token
-  to use.
-- **Internal helpers** such as `ButtonBackground`, `SurfaceBackground` and
-  `FocusRing` are marked `QT_QML_INTERNAL_TYPE`, so they don't pollute your
-  namespace.
+- **One QML module per design system** (`Facet.Blueprint`, `Facet.Ant`), built
+  with `qt_add_qml_module`. Each control file derives from `QtQuick.Templates`.
+  A module is set up as a Controls style: anything it does not implement comes
+  from `QtQuick.Controls.Basic` (`IMPORTS QtQuick.Controls.Basic`). Because of
+  this, the same module works both through `QQuickStyle` and through a direct
+  import.
+- **A C++ attached type per design system** (`Blueprint`, `Ant`), based on Qt's
+  public `QQuickAttachedPropertyPropagator`. Theme-like properties propagate
+  through items, popups and windows like `Material.theme`; per-control props
+  (`intent`, `type`, `danger`, ...) stay local. Both follow the system color
+  scheme.
+- **Tokens** live in one place per design system. Blueprint's are fixed values
+  in QML singletons (`Colors`, `Tokens`, `ThemeTokens`). Ant's are computed at
+  run time by a C++ port of antd's theme derivation (`AntToken`, cached per
+  seed) and tested against antd itself.
+- **Reference specs** (`docs/*-spec.md`) were computed by a browser from each
+  library's real CSS, with hover, pressed and focus states forced, and every
+  control was compared with browser renders of the original.
+  `tools/ant-reference/` rebuilds the Ant reference.
+- **Icons** are fonts: Blueprint ships one; Ant's SVG icons are converted by
+  `tools/ant-icons/gen_ant_icons.py`, with two-tone icons split into two layers.
+- **Internal helpers** (`ButtonBackground`, `FocusOutline`, `BoxShadow`, ...)
+  are marked `QT_QML_INTERNAL_TYPE`, so they don't pollute your namespace.
 - **Shadows** use `RectangularShadow` (Qt 6.9+), which mirrors CSS
-  `box-shadow`. Blueprint's elevation layers are reproduced layer by layer.
+  `box-shadow`, layer by layer.
 
 **Why not Qt Labs StyleKit?** Qt 6.10 introduced StyleKit, a declarative way to
 write styles. In Qt 6.12 it is still a *Technology Preview* `Qt.labs` module,
 with private C++ headers and no compatibility promise between minor versions.
 Its per-control hook is untyped string "variations" rather than typed
-properties like `intent`. Facet will revisit it once it leaves the preview.
+properties like `intent` or `type`. Facet will revisit it once it leaves the
+preview.
 
 ### Project layout
 
 ```
 src/Facet/Blueprint/     the Facet.Blueprint module (C++ attached type, QML controls, fonts)
-examples/hello/          the smallest app
-examples/gallery/        the gallery and headless screenshot tool
-docs/blueprint-spec.md   Blueprint 6 values every control is checked against
+src/Facet/Ant/           the Facet.Ant module (attached type, token engine, QML controls, icon fonts)
+examples/hello/          the smallest Blueprint app
+examples/hello-ant/      the smallest Ant Design app
+examples/gallery/        the gallery (--design blueprint|ant) and headless screenshot tool
+tests/                   token engine tests against antd, overlay QuickTests
+docs/*-spec.md           the values every control is checked against
 docs/images/             README screenshots (tools/update-screenshots.sh)
-tools/                   icon table generator, screenshot script
+tools/                   icon generators, token generator, Ant reference harness, screenshot script
 cmake/                   install rules and the FacetConfig.cmake package
 ```
 
 ### Adding another design system
 
-A future `Facet.Ant` module follows the same recipe. It goes in
-`src/Facet/Ant/` with its own attached type (`Ant.theme`, `Ant.type`, ...),
-tokens and control files, and it gets selected with
-`QQuickStyle::setStyle("Facet.Ant")`.
+A new design system follows the same recipe: a module in `src/Facet/<Name>/`
+with its own attached type, tokens, control files and gallery pages under
+`examples/gallery/<name>/`, selected with `QQuickStyle::setStyle("Facet.<Name>")`.
 
 ## License
 
 Facet is Copyright 2026 Yasser Grimes and licensed under the
 [Apache License 2.0](LICENSE).
 
-It bundles the Blueprint icon fonts and derives its design tokens from
-Blueprint (Copyright Palantir Technologies, Apache-2.0). See [NOTICE](NOTICE)
-and [`3rdparty/blueprintjs/LICENSE`](3rdparty/blueprintjs/LICENSE). Facet is
-not affiliated with or endorsed by Palantir.
+It bundles icon fonts and derives design tokens from:
+
+- **Blueprint** (Copyright Palantir Technologies, Apache-2.0), see
+  [`3rdparty/blueprintjs/LICENSE`](3rdparty/blueprintjs/LICENSE);
+- **Ant Design** (Copyright Ant UED, MIT), see
+  [`3rdparty/ant-design/LICENSE`](3rdparty/ant-design/LICENSE).
+
+Details are in [NOTICE](NOTICE). Facet is not affiliated with or endorsed by
+Palantir or the Ant Design team.
