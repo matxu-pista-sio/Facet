@@ -278,7 +278,7 @@ AntGalleryPage {
     AntExample {
         title: "Layout"
         description: "LayoutHeader, LayoutSider, LayoutContent and LayoutFooter, arranged with RowLayout and "
-                   + "ColumnLayout. The sider collapses with its trigger bar."
+                   + "ColumnLayout, with dark NavMenus in the header and the sider. The sider collapses with its trigger bar."
         Rectangle {
             width: parent.width
             implicitHeight: 420
@@ -300,24 +300,16 @@ AntGalleryPage {
                             radius: page.Ant.token.borderRadius
                             color: Qt.rgba(1, 1, 1, 0.2)
                         }
-                        Repeater {
-                            model: ["nav 1", "nav 2", "nav 3"]
-                            delegate: Rectangle {
-                                id: navItem
-                                required property string modelData
-                                required property int index
-                                implicitWidth: navLabel.implicitWidth + 32
-                                implicitHeight: 64
-                                color: index === 1 ? page.Ant.token.colorPrimary : "transparent"
-                                Label {
-                                    id: navLabel
-                                    anchors.centerIn: parent
-                                    text: navItem.modelData
-                                    color: navItem.index === 1 ? "white" : Qt.rgba(1, 1, 1, 0.65)
-                                }
-                            }
+                        NavMenu {
+                            Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignVCenter
+                            mode: NavMenu.Horizontal
+                            menuTheme: "dark"
+                            selectedKeys: ["2"]
+                            items: [ { key: "1", label: "nav 1" },
+                                     { key: "2", label: "nav 2" },
+                                     { key: "3", label: "nav 3" } ]
                         }
-                        Item { Layout.fillWidth: true }
                     }
                 }
 
@@ -327,45 +319,20 @@ AntGalleryPage {
                     spacing: 0
 
                     LayoutSider {
+                        id: sider
                         Layout.fillHeight: true
                         collapsible: true
-                        ColumnLayout {
+                        NavMenu {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.top: parent.top
                             anchors.topMargin: 4
-                            spacing: 4
-                            Repeater {
-                                model: [ { icon: "UserOutlined", label: "User" },
-                                         { icon: "VideoCameraOutlined", label: "Videos" },
-                                         { icon: "UploadOutlined", label: "Uploads" } ]
-                                delegate: Rectangle {
-                                    id: siderItem
-                                    required property var modelData
-                                    required property int index
-                                    Layout.fillWidth: true
-                                    Layout.leftMargin: 4
-                                    Layout.rightMargin: 4
-                                    implicitHeight: 40
-                                    radius: page.Ant.token.borderRadiusLG
-                                    color: index === 0 ? page.Ant.token.colorPrimary : "transparent"
-                                    RowLayout {
-                                        anchors.fill: parent
-                                        anchors.leftMargin: 24
-                                        spacing: 10
-                                        Icon {
-                                            name: siderItem.modelData.icon
-                                            color: siderItem.index === 0 ? "white" : Qt.rgba(1, 1, 1, 0.65)
-                                        }
-                                        Label {
-                                            Layout.fillWidth: true
-                                            text: siderItem.modelData.label
-                                            elide: Text.ElideRight
-                                            color: siderItem.index === 0 ? "white" : Qt.rgba(1, 1, 1, 0.65)
-                                        }
-                                    }
-                                }
-                            }
+                            menuTheme: "dark"
+                            inlineCollapsed: sider.collapsed
+                            selectedKeys: ["user"]
+                            items: [ { key: "user", label: "User", icon: "UserOutlined" },
+                                     { key: "videos", label: "Videos", icon: "VideoCameraOutlined" },
+                                     { key: "uploads", label: "Uploads", icon: "UploadOutlined" } ]
                         }
                     }
 
