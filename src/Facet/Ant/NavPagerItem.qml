@@ -86,10 +86,11 @@ T.AbstractButton {
             ColorAnimation { duration: control.__t.motionDurationMid }
         }
 
+        // Pagination's lineWidthFocus component token is 1 (not the global 3).
         FocusOutline {
             visible: control.visualFocus
             targetRadius: control.__t.borderRadius
-            lineWidth: control.__t.lineWidthFocus
+            lineWidth: control.__t.lineWidth
             border.color: control.__t.colorPrimaryBorder
         }
     }
