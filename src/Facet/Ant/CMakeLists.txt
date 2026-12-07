@@ -47,6 +47,9 @@ if(Qt6_VERSION VERSION_GREATER_EQUAL 6.12)
     list(APPEND FACET_ANT_INPUTS_CONTROLS SearchField.qml)
 endif()
 set(FACET_ANT_INPUTS_COMPONENTS
+    FormItem.qml
+    Input.qml
+    SpaceCompact.qml
 )
 set(FACET_ANT_INPUTS_INTERNAL
     InputBackground.qml
