@@ -14,8 +14,8 @@ T.RoundButton {
     readonly property AntToken __t: Ant.token
     readonly property int __type: Ant.type !== Ant.Default ? Ant.type
                                 : highlighted ? Ant.Primary : flat ? Ant.Text : Ant.Default
-    readonly property int __height: Ant.size === Ant.Small ? __t.controlHeightSM
-                                  : Ant.size === Ant.Large ? __t.controlHeightLG : __t.controlHeight
+    readonly property real __height: Ant.size === Ant.Small ? __t.controlHeightSM
+                                   : Ant.size === Ant.Large ? __t.controlHeightLG : __t.controlHeight
     readonly property bool __iconOnly: (display === T.AbstractButton.IconOnly || text.length === 0)
                                        && (icon.name.length > 0 || icon.source.toString().length > 0 || Ant.loading)
     readonly property real __radius: __height / 2
@@ -50,11 +50,6 @@ T.RoundButton {
     icon.color: __colors.text
     opacity: Ant.loading ? __t.opacityLoading : 1
 
-    onClicked: {
-        if (Ant.wave && __colors.waves)
-            wave.trigger(__colors.waveColor)
-    }
-
     contentItem: ButtonContent {
         text: control.text
         font: control.font
@@ -72,52 +67,12 @@ T.RoundButton {
         }
     }
 
-    background: Item {
+    background: ButtonBackground {
         implicitWidth: control.__height
         implicitHeight: control.__height
-
-        Wave {
-            id: wave
-            radius: control.__radius
-        }
-
-        // 0 2px 0 <shadow>
-        Rectangle {
-            visible: control.__colors.shadow.a > 0
-            width: parent.width
-            height: parent.height
-            y: control.__t.controlOutlineWidth
-            radius: control.__radius
-            color: control.__colors.shadow
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: control.__radius
-            color: control.__colors.background
-            border.width: control.__type === Ant.Dashed ? 0 : control.__t.lineWidth
-            border.color: control.__colors.border
-
-            Behavior on color {
-                ColorAnimation { duration: control.__t.motionDurationMid; easing.type: Easing.Bezier; easing.bezierCurve: control.__t.motionEaseInOut }
-            }
-            Behavior on border.color {
-                ColorAnimation { duration: control.__t.motionDurationMid; easing.type: Easing.Bezier; easing.bezierCurve: control.__t.motionEaseInOut }
-            }
-        }
-
-        DashedBorder {
-            visible: control.__type === Ant.Dashed
-            color: control.__colors.border
-            lineWidth: control.__t.lineWidth
-            radius: control.__radius
-        }
-
-        FocusOutline {
-            visible: control.visualFocus
-            targetRadius: control.__radius
-            lineWidth: control.__t.lineWidthFocus
-            border.color: control.__t.colorPrimaryBorder
-        }
+        button: control
+        colors: control.__colors
+        radius: control.__radius
+        dashed: control.__type === Ant.Dashed
     }
 }

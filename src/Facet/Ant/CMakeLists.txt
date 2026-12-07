@@ -5,9 +5,14 @@
 # light/dark/compact algorithms) by a C++ port of antd's theme derivation, so
 # `Ant.primaryColor: "#00b96b"` re-themes everything below it.
 
-# Style files: one per Qt Quick Controls type (QtQuick.Templates based, never
-# importing QtQuick.Controls). Anything not listed falls back to Basic.
-set(FACET_ANT_CONTROLS_BASE
+# Files are grouped by area. Per area:
+#   *_CONTROLS    style files, one per Qt Quick Controls type (QtQuick.Templates
+#                 based, never importing QtQuick.Controls); anything not listed
+#                 falls back to Basic
+#   *_COMPONENTS  public Ant Design components Qt Quick Controls does not have
+#   *_INTERNAL    building blocks, visible only inside this module
+
+set(FACET_ANT_BASE_CONTROLS
     ApplicationWindow.qml
     Button.qml
     Frame.qml
@@ -17,29 +22,12 @@ set(FACET_ANT_CONTROLS_BASE
     RoundButton.qml
     ToolButton.qml
 )
-
-set(FACET_ANT_CONTROLS_INPUTS
-)
-
-set(FACET_ANT_CONTROLS_SELECTION
-)
-
-set(FACET_ANT_CONTROLS_OVERLAYS
-)
-
-# Ant Design components that Qt Quick Controls does not have.
-set(FACET_ANT_COMPONENTS
+set(FACET_ANT_BASE_COMPONENTS
     Icon.qml
 )
-
-set(FACET_ANT_COMPONENTS_DISPLAY
-)
-
-set(FACET_ANT_COMPONENTS_FEEDBACK
-)
-
-# Building blocks shared by the controls; visible only inside this module.
-set(FACET_ANT_INTERNAL
+set(FACET_ANT_BASE_INTERNAL
+    BoxShadow.qml
+    ButtonBackground.qml
     ButtonColors.qml
     ButtonContent.qml
     DashedBorder.qml
@@ -47,13 +35,73 @@ set(FACET_ANT_INTERNAL
     Wave.qml
 )
 
-set(FACET_ANT_INTERNAL_MORE
+# Inputs: TextField, TextArea, SpinBox, ComboBox, SearchField, Input, FormItem, SpaceCompact
+set(FACET_ANT_INPUTS_CONTROLS
+)
+set(FACET_ANT_INPUTS_COMPONENTS
+)
+set(FACET_ANT_INPUTS_INTERNAL
 )
 
-set_source_files_properties(${FACET_ANT_INTERNAL} ${FACET_ANT_INTERNAL_MORE}
-    PROPERTIES QT_QML_INTERNAL_TYPE TRUE)
+# Selection: CheckBox, RadioButton, Switch, Slider, ProgressBar, BusyIndicator, Rate, Segmented, ...
+set(FACET_ANT_SELECTION_CONTROLS
+)
+set(FACET_ANT_SELECTION_COMPONENTS
+)
+set(FACET_ANT_SELECTION_INTERNAL
+)
 
-# Singletons.
+# Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
+set(FACET_ANT_OVERLAYS_CONTROLS
+)
+set(FACET_ANT_OVERLAYS_COMPONENTS
+)
+set(FACET_ANT_OVERLAYS_INTERNAL
+)
+
+# Navigation: TabBar, ToolBar, ScrollBar, ItemDelegate, NavMenu, Breadcrumb, Pagination, Steps
+set(FACET_ANT_NAVIGATION_CONTROLS
+)
+set(FACET_ANT_NAVIGATION_COMPONENTS
+)
+set(FACET_ANT_NAVIGATION_INTERNAL
+)
+
+# Display: Typography, Divider, Tag, Badge, Avatar, Card, Statistic, Empty, Result
+set(FACET_ANT_DISPLAY_CONTROLS
+)
+set(FACET_ANT_DISPLAY_COMPONENTS
+)
+set(FACET_ANT_DISPLAY_INTERNAL
+)
+
+# Data: Tree / Table delegates, Table, Descriptions, Timeline, Collapse, List, Skeleton
+set(FACET_ANT_DATA_CONTROLS
+)
+set(FACET_ANT_DATA_COMPONENTS
+)
+set(FACET_ANT_DATA_INTERNAL
+)
+
+# Feedback: Alert, messages, notifications, FloatButton, Layout
+set(FACET_ANT_FEEDBACK_CONTROLS
+)
+set(FACET_ANT_FEEDBACK_COMPONENTS
+)
+set(FACET_ANT_FEEDBACK_INTERNAL
+)
+
+set(FACET_ANT_AREAS BASE INPUTS SELECTION OVERLAYS NAVIGATION DISPLAY DATA FEEDBACK)
+set(FACET_ANT_QML_FILES)
+foreach(area IN LISTS FACET_ANT_AREAS)
+    list(APPEND FACET_ANT_QML_FILES
+        ${FACET_ANT_${area}_CONTROLS} ${FACET_ANT_${area}_COMPONENTS} ${FACET_ANT_${area}_INTERNAL})
+    if(FACET_ANT_${area}_INTERNAL)
+        set_source_files_properties(${FACET_ANT_${area}_INTERNAL} PROPERTIES QT_QML_INTERNAL_TYPE TRUE)
+    endif()
+endforeach()
+
+# Singletons (the C++ ones register themselves).
 set(FACET_ANT_SINGLETONS
 )
 if(FACET_ANT_SINGLETONS)
@@ -75,15 +123,7 @@ qt_add_qml_module(FacetAnt
         antcolors.h antcolors.cpp
     QML_FILES
         ${FACET_ANT_SINGLETONS}
-        ${FACET_ANT_CONTROLS_BASE}
-        ${FACET_ANT_CONTROLS_INPUTS}
-        ${FACET_ANT_CONTROLS_SELECTION}
-        ${FACET_ANT_CONTROLS_OVERLAYS}
-        ${FACET_ANT_COMPONENTS}
-        ${FACET_ANT_COMPONENTS_DISPLAY}
-        ${FACET_ANT_COMPONENTS_FEEDBACK}
-        ${FACET_ANT_INTERNAL}
-        ${FACET_ANT_INTERNAL_MORE}
+        ${FACET_ANT_QML_FILES}
     RESOURCES
         fonts/facet-ant-icons.ttf
         fonts/facet-ant-icons-secondary.ttf

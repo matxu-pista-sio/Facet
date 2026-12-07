@@ -9,6 +9,10 @@ Shape {
     property color color: "black"
     property real lineWidth: 1
     property real radius: 6
+    property real topLeftRadius: radius
+    property real topRightRadius: radius
+    property real bottomLeftRadius: radius
+    property real bottomRightRadius: radius
 
     anchors.fill: parent
     preferredRendererType: Shape.CurveRenderer
@@ -24,7 +28,10 @@ Shape {
             y: root.lineWidth / 2
             width: root.width - root.lineWidth
             height: root.height - root.lineWidth
-            radius: Math.max(0, root.radius - root.lineWidth / 2)
+            topLeftRadius: Math.max(0, root.topLeftRadius - root.lineWidth / 2)
+            topRightRadius: Math.max(0, root.topRightRadius - root.lineWidth / 2)
+            bottomLeftRadius: Math.max(0, root.bottomLeftRadius - root.lineWidth / 2)
+            bottomRightRadius: Math.max(0, root.bottomRightRadius - root.lineWidth / 2)
         }
     }
 }
