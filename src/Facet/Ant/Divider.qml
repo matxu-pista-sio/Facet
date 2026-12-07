@@ -13,6 +13,7 @@
 // vertical one (`spacing` overrides it). titlePlacement is Qt.AlignLeft,
 // Qt.AlignHCenter (default) or Qt.AlignRight; the title sits 5% of the free
 // width from that edge (`titleMargin` overrides it, in pixels).
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import Facet.Ant

@@ -161,4 +161,234 @@ AntGalleryPage {
             }
         }
     }
+
+    AntExample {
+        title: "Badge"
+        description: "Counts and dots on the corner of a child, standalone counts, overflow, small size, colors, and status dots."
+
+        ColumnLayout {
+            spacing: 24
+            RowLayout {
+                spacing: 28
+                Badge { count: 5; Avatar { shape: "square"; Ant.size: Ant.Large } }
+                Badge { count: 0; showZero: true; Avatar { shape: "square"; Ant.size: Ant.Large } }
+                Badge { count: 100; Avatar { shape: "square"; Ant.size: Ant.Large } }
+                Badge { count: 1000; overflowCount: 999; Avatar { shape: "square"; Ant.size: Ant.Large } }
+                Badge { dot: true; Avatar { shape: "square"; Ant.size: Ant.Large } }
+                Badge { count: 5; Ant.size: Ant.Small; Avatar { shape: "square"; Ant.size: Ant.Large } }
+                Badge { dot: true; Icon { name: "NotificationOutlined"; size: 16 } }
+                Badge { count: 25 }
+                Badge { count: 4; color: "#faad14" }
+                Badge { count: 109; color: "#52c41a" }
+                Badge { countText: "hot"; color: "volcano" }
+            }
+            RowLayout {
+                spacing: 20
+                Badge { status: "success"; text: "Success" }
+                Badge { status: "error"; text: "Error" }
+                Badge { status: "default"; text: "Default" }
+                Badge { status: "processing"; text: "Processing" }
+                Badge { status: "warning"; text: "Warning" }
+                Badge { color: "magenta"; text: "magenta" }
+                Badge { color: "#87d068"; text: "#87d068" }
+            }
+            RowLayout {
+                spacing: 32
+                BadgeRibbon {
+                    text: "Hippies"
+                    Card {
+                        width: 260
+                        title: "Pushes open the window"
+                        Ant.size: Ant.Small
+                        Typography { text: "and raises the spyglass." }
+                    }
+                }
+                BadgeRibbon {
+                    text: "Volcano"
+                    color: "volcano"
+                    placement: "start"
+                    Card {
+                        width: 260
+                        title: "Ribbon at the start"
+                        Ant.size: Ant.Small
+                        Typography { text: "placement: \"start\"" }
+                    }
+                }
+            }
+        }
+    }
+
+    AntExample {
+        title: "Avatar"
+        description: "Sizes (Ant.size or pixels), circle and square shapes, icons, scaled text and groups with a \"+N\" overflow."
+
+        ColumnLayout {
+            spacing: 16
+            RowLayout {
+                spacing: 16
+                Avatar { icon: "UserOutlined"; size: 64 }
+                Avatar { icon: "UserOutlined"; Ant.size: Ant.Large }
+                Avatar { icon: "UserOutlined" }
+                Avatar { icon: "UserOutlined"; Ant.size: Ant.Small }
+                Avatar { icon: "UserOutlined"; shape: "square"; size: 64 }
+                Avatar { icon: "UserOutlined"; shape: "square"; Ant.size: Ant.Large }
+                Avatar { icon: "UserOutlined"; shape: "square" }
+                Avatar { icon: "UserOutlined"; shape: "square"; Ant.size: Ant.Small }
+            }
+            RowLayout {
+                spacing: 16
+                Avatar { text: "U"; color: "#fde3cf"; textColor: "#f56a00" }
+                Avatar { text: "USER" }
+                Avatar { text: "Kevin"; color: "#f56a00" }
+                Avatar { text: "Lucy"; color: "#7265e6"; Ant.size: Ant.Large }
+                Avatar { icon: "UserOutlined"; color: "#87d068" }
+                Avatar { icon: "AntDesignOutlined"; color: "#1677ff" }
+                Item { implicitWidth: 16 }
+                AvatarGroup {
+                    maxCount: 2
+                    maxColor: "#fde3cf"
+                    maxTextColor: "#f56a00"
+                    Avatar { text: "A"; color: "#fde3cf"; textColor: "#f56a00" }
+                    Avatar { text: "K"; color: "#87d068" }
+                    Avatar { icon: "UserOutlined"; color: "#1677ff" }
+                    Avatar { icon: "AntDesignOutlined" }
+                }
+                AvatarGroup {
+                    Ant.size: Ant.Large
+                    Avatar { text: "A"; color: "#fde3cf"; textColor: "#f56a00" }
+                    Avatar { text: "K"; color: "#f56a00" }
+                    Avatar { icon: "UserOutlined"; color: "#87d068" }
+                    Avatar { icon: "AntDesignOutlined"; color: "#1677ff" }
+                }
+            }
+        }
+    }
+
+    AntExample {
+        title: "Card"
+        description: "Header with title and extra, small size, borderless, hoverable with actions and Card.Meta, and a loading card."
+
+        Card {
+            width: 300
+            title: "Default size card"
+            extra: Link { text: "More" }
+            Typography { text: "Card content" }
+            Typography { text: "Card content" }
+            Typography { text: "Card content" }
+        }
+        Card {
+            width: 300
+            title: "Small size card"
+            extra: Link { text: "More" }
+            Ant.size: Ant.Small
+            Typography { text: "Card content" }
+            Typography { text: "Card content" }
+        }
+        Rectangle {
+            width: 340
+            height: borderless.implicitHeight + 40
+            radius: page.Ant.token.borderRadiusLG
+            color: page.Ant.token.colorBgLayout
+            Card {
+                id: borderless
+                x: 20
+                y: 20
+                width: 300
+                title: "Borderless card"
+                Ant.variant: Ant.Borderless
+                Typography { text: "Card content" }
+                Typography { text: "Card content" }
+            }
+        }
+        Card {
+            width: 300
+            hoverable: true
+            actions: [
+                Icon { name: "SettingOutlined" },
+                Icon { name: "EditOutlined" },
+                Icon { name: "EllipsisOutlined" }
+            ]
+            CardMeta {
+                Layout.fillWidth: true
+                avatar: Avatar { text: "U"; color: "#1677ff" }
+                title: "Card title"
+                description: "This is the description"
+            }
+        }
+        Card {
+            width: 300
+            title: "Loading card"
+            loading: true
+        }
+    }
+
+    AntExample {
+        title: "Statistic"
+        description: "Group separators, precision, prefix and suffix, and a value color."
+
+        RowLayout {
+            spacing: 48
+            Statistic { title: "Active Users"; value: 112893 }
+            Statistic { title: "Account Balance (CNY)"; value: 112893; precision: 2 }
+            Statistic {
+                title: "Active"
+                value: 11.28
+                precision: 2
+                valueColor: "#3f8600"
+                prefixIcon: "ArrowUpOutlined"
+                suffix: "%"
+            }
+            Statistic {
+                title: "Idle"
+                value: 9.3
+                precision: 2
+                valueColor: "#cf1322"
+                prefixIcon: "ArrowDownOutlined"
+                suffix: "%"
+            }
+            Statistic { title: "Feedback"; value: 1128; prefixIcon: "LikeOutlined" }
+            Statistic { title: "Unmerged"; value: 93; suffix: "/ 100" }
+        }
+    }
+
+    AntExample {
+        title: "Empty and Result"
+        description: "The default and simple Empty images (theme-aware), and Result with the success and error statuses."
+
+        RowLayout {
+            spacing: 48
+            Empty { }
+            Empty { image: "simple" }
+            Empty {
+                description: "Customize Description"
+                Button { text: "Create Now"; Ant.type: Ant.Primary }
+            }
+        }
+        RowLayout {
+            width: page.width - 112
+            spacing: 24
+            Result {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.alignment: Qt.AlignTop
+                status: "success"
+                title: "Successfully Purchased Cloud Server ECS!"
+                subTitle: "Order number: 2017182818828182881 Cloud server configuration takes 1-5 minutes, please wait."
+                extra: [
+                    Button { text: "Go Console"; Ant.type: Ant.Primary },
+                    Button { text: "Buy Again" }
+                ]
+            }
+            Result {
+                Layout.fillWidth: true
+                Layout.preferredWidth: 1
+                Layout.alignment: Qt.AlignTop
+                status: "error"
+                title: "Submission Failed"
+                subTitle: "Please check and modify the following information before resubmitting."
+                Typography { text: "The content you submitted has the following error:"; strong: true }
+                Typography { text: "Your account has been frozen."; type: Typography.Danger }
+            }
+        }
+    }
 }

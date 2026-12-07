@@ -126,8 +126,13 @@ Item {
             font.strikeout: root.deleted
             // antd's web font stack starts with platform fonts; use the
             // application font like the other controls, monospace for code.
-            font.family: root.__boxed ? "monospace" : Qt.application.font.family
+            font.family: root.__boxed ? "monospace" : defaultFont.font.family
         }
+    }
+
+    // Reads the application's default font family.
+    TextMetrics {
+        id: defaultFont
     }
 
     // copyable: CopyOutlined (colorLink) turns into CheckOutlined (colorSuccess).
