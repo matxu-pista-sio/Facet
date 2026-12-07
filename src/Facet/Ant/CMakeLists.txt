@@ -45,10 +45,18 @@ set(FACET_ANT_INPUTS_INTERNAL
 
 # Selection: CheckBox, RadioButton, Switch, Slider, ProgressBar, BusyIndicator, Rate, Segmented, ...
 set(FACET_ANT_SELECTION_CONTROLS
+    CheckBox.qml
+    RadioButton.qml
+    Switch.qml
 )
 set(FACET_ANT_SELECTION_COMPONENTS
 )
 set(FACET_ANT_SELECTION_INTERNAL
+    SelectionCheckIndicator.qml
+    SelectionLabel.qml
+    SelectionRadioIndicator.qml
+    SelectionSwitchIndicator.qml
+    SelectionWave.qml
 )
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
