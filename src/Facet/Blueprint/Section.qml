@@ -45,7 +45,7 @@ T.Control {
             id: header
             width: parent.width
             height: control.compact ? 40 : 50
-            implicitWidth: (control.compact ? 32 : 40) + left.implicitWidth + rightRow.implicitWidth + 20
+            implicitWidth: (control.compact ? 32 : 40) + headerLeft.implicitWidth + rightRow.implicitWidth + 20
             topLeftRadius: Tokens.radius
             topRightRadius: Tokens.radius
             bottomLeftRadius: control.collapsed ? Tokens.radius : 0
@@ -64,7 +64,7 @@ T.Control {
             }
 
             Row {
-                id: left
+                id: headerLeft
                 x: control.compact ? 16 : 20
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(implicitWidth, parent.width - x - rightRow.width - 2 * x)

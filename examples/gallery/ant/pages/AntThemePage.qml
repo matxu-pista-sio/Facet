@@ -52,14 +52,14 @@ AntGalleryPage {
                 spacing: 8
                 Label { text: "Border radius"; Layout.preferredWidth: 120 }
                 Slider {
-                    id: radius
+                    id: radiusSlider
                     Layout.preferredWidth: 240
                     from: 0
                     to: 16
                     stepSize: 1
                     value: 6
                 }
-                Label { text: radius.value + "px" }
+                Label { text: radiusSlider.value + "px" }
             }
             RowLayout {
                 spacing: 24
@@ -73,7 +73,7 @@ AntGalleryPage {
         id: preview
         Layout.fillWidth: true
         implicitHeight: previewLayout.implicitHeight + 48
-        Ant.borderRadius: radius.value
+        Ant.borderRadius: radiusSlider.value
         Ant.compact: compact.checked
         Ant.theme: dark.checked ? Ant.Dark : Ant.Light
         radius: Ant.token.borderRadiusLG

@@ -22,10 +22,10 @@ GalleryPage {
         readonly property bool inView: {
             if (!laidOut || !pinned.checked)
                 return false
-            page.contentY // re-evaluate while scrolling
-            page.height
+            // Reading contentY makes this re-evaluate while scrolling.
+            const scrolled = page.contentY >= 0
             const p = mapToItem(page, 0, 0)
-            return p.y > -20 && p.y + height < page.height + 20
+            return scrolled && p.y > -20 && p.y + height < page.height + 20
         }
         Timer {
             interval: 50
