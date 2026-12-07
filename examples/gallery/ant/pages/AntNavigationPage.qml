@@ -60,6 +60,224 @@ AntGalleryPage {
         }
     }
 
+    readonly property var menuItems: [
+        { key: "sub1", label: "Navigation One", icon: "MailOutlined", children: [
+            { key: "g1", label: "Item 1", type: "group", children: [
+                { key: "1", label: "Option 1" },
+                { key: "2", label: "Option 2" } ] },
+            { key: "g2", label: "Item 2", type: "group", children: [
+                { key: "3", label: "Option 3" },
+                { key: "4", label: "Option 4" } ] } ] },
+        { key: "sub2", label: "Navigation Two", icon: "AppstoreOutlined", children: [
+            { key: "5", label: "Option 5" },
+            { key: "6", label: "Option 6" },
+            { key: "sub3", label: "Submenu", children: [
+                { key: "7", label: "Option 7" },
+                { key: "8", label: "Option 8" } ] } ] },
+        { type: "divider" },
+        { key: "sub4", label: "Navigation Three", icon: "SettingOutlined", children: [
+            { key: "9", label: "Option 9" },
+            { key: "10", label: "Option 10" } ] },
+        { key: "grp", label: "Group", type: "group", children: [
+            { key: "13", label: "Option 13" },
+            { key: "14", label: "Option 14", danger: true } ] }
+    ]
+
+    AntExample {
+        title: "NavMenu: inline"
+        description: "antd Menu for sidebars. Submenus expand in place (openKeys); the selected item has the "
+                   + "colorPrimary text on controlItemBgActive. menuTheme: \"dark\" gives the #001529 dark menu."
+
+        NavMenu {
+            width: 256
+            items: page.menuItems
+            selectedKeys: ["1"]
+            openKeys: ["sub1"]
+        }
+        NavMenu {
+            width: 256
+            menuTheme: "dark"
+            items: page.menuItems
+            selectedKeys: ["5"]
+            openKeys: ["sub2", "sub3"]
+        }
+        Column {
+            spacing: 12
+            Button {
+                text: collapsedMenu.inlineCollapsed ? "Expand" : "Collapse"
+                icon.name: collapsedMenu.inlineCollapsed ? "MenuUnfoldOutlined" : "MenuFoldOutlined"
+                Ant.type: Ant.Primary
+                onClicked: collapsedMenu.inlineCollapsed = !collapsedMenu.inlineCollapsed
+            }
+            NavMenu {
+                id: collapsedMenu
+                width: implicitWidth
+                inlineCollapsed: true
+                menuTheme: "dark"
+                selectedKeys: ["1"]
+                items: [
+                    { key: "1", label: "Option 1", icon: "PieChartOutlined" },
+                    { key: "2", label: "Option 2", icon: "DesktopOutlined" },
+                    { key: "3", label: "Option 3", icon: "ContainerOutlined" },
+                    { key: "sub1", label: "Navigation One", icon: "MailOutlined", children: [
+                        { key: "5", label: "Option 5" },
+                        { key: "6", label: "Option 6" } ] },
+                    { key: "sub2", label: "Navigation Two", icon: "AppstoreOutlined", children: [
+                        { key: "9", label: "Option 9" },
+                        { key: "10", label: "Option 10" } ] }
+                ]
+            }
+        }
+    }
+
+    AntExample {
+        id: horizontalExample
+        title: "NavMenu: horizontal and vertical"
+        description: "Header menus underline the selected item; hover a submenu to open its popup. "
+                   + "mode: NavMenu.Vertical opens submenus to the right."
+
+        ColumnLayout {
+            width: horizontalExample.flow.width
+            spacing: 24
+            NavMenu {
+                Layout.fillWidth: true
+                mode: NavMenu.Horizontal
+                selectedKeys: ["mail"]
+                items: [
+                    { key: "mail", label: "Navigation One", icon: "MailOutlined" },
+                    { key: "app", label: "Navigation Two", icon: "AppstoreOutlined", disabled: true },
+                    { key: "sub", label: "Navigation Three - Submenu", icon: "SettingOutlined", children: page.menuItems[0].children },
+                    { key: "alipay", label: "Navigation Four - Link" }
+                ]
+            }
+            NavMenu {
+                Layout.fillWidth: true
+                mode: NavMenu.Horizontal
+                menuTheme: "dark"
+                selectedKeys: ["2"]
+                items: [
+                    { key: "1", label: "nav 1" },
+                    { key: "2", label: "nav 2" },
+                    { key: "3", label: "nav 3" }
+                ]
+            }
+            NavMenu {
+                Layout.preferredWidth: 256
+                mode: NavMenu.Vertical
+                items: page.menuItems
+                selectedKeys: ["9"]
+            }
+        }
+    }
+
+    AntExample {
+        title: "Breadcrumb"
+        description: "Items are links on hover; the last item is the current page."
+
+        Column {
+            spacing: 16
+            Breadcrumb {
+                items: ["Home", "Application Center", "Application List", "An Application"]
+            }
+            Breadcrumb {
+                items: [ { title: "", icon: "HomeOutlined" }, { title: "Application List", icon: "UserOutlined" }, "Application" ]
+            }
+            Breadcrumb {
+                separator: ">"
+                items: ["Location", "Application Center", "Application List"]
+            }
+        }
+    }
+
+    AntExample {
+        title: "Pagination"
+        description: "Jumpers turn into double arrows on hover. simple: true, Ant.size: Ant.Small and enabled: false "
+                   + "give the other looks."
+
+        Column {
+            spacing: 20
+            Pagination { total: 50 }
+            Pagination { total: 500; current: 6 }
+            Pagination { total: 500; current: 6; Ant.size: Ant.Small }
+            Pagination { total: 50; current: 2; simple: true }
+            Pagination { total: 500; current: 6; enabled: false }
+        }
+    }
+
+    AntExample {
+        id: stepsExample
+        title: "Steps"
+        description: "Finished steps show a check, the current one is solid colorPrimary. Vertical, small, "
+                   + "dot and error variants."
+
+        ColumnLayout {
+            width: stepsExample.flow.width
+            spacing: 32
+
+            Steps {
+                Layout.fillWidth: true
+                current: 1
+                items: [
+                    { title: "Finished", description: "This is a description." },
+                    { title: "In Progress", subTitle: "Left 00:00:08", description: "This is a description." },
+                    { title: "Waiting", description: "This is a description." }
+                ]
+            }
+            Steps {
+                Layout.fillWidth: true
+                Ant.size: Ant.Small
+                current: 1
+                items: [ { title: "Finished" }, { title: "In Progress" }, { title: "Waiting" } ]
+            }
+            Steps {
+                Layout.fillWidth: true
+                current: 1
+                status: "error"
+                items: [
+                    { title: "Finished", description: "This is a description." },
+                    { title: "In Process", description: "This is a description." },
+                    { title: "Waiting", description: "This is a description." }
+                ]
+            }
+            Steps {
+                Layout.fillWidth: true
+                progressDot: true
+                current: 1
+                items: [
+                    { title: "Finished", description: "This is a description." },
+                    { title: "In Progress", description: "This is a description." },
+                    { title: "Waiting", description: "This is a description." }
+                ]
+            }
+            RowLayout {
+                spacing: 48
+                Steps {
+                    Layout.preferredWidth: 280
+                    orientation: Qt.Vertical
+                    current: 1
+                    clickable: true
+                    items: [
+                        { title: "Finished", description: "This is a description." },
+                        { title: "In Progress", description: "This is a description." },
+                        { title: "Waiting", description: "This is a description." }
+                    ]
+                }
+                Steps {
+                    Layout.preferredWidth: 280
+                    orientation: Qt.Vertical
+                    Ant.size: Ant.Small
+                    current: 2
+                    items: [
+                        { title: "Login", icon: "UserOutlined" },
+                        { title: "Verification", icon: "SolutionOutlined" },
+                        { title: "Pay", icon: "LoadingOutlined" },
+                        { title: "Done", icon: "SmileOutlined" }
+                    ]
+                }
+            }
+        }
+    }
+
     AntExample {
         id: toolbarExample
         title: "ToolBar"

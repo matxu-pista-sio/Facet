@@ -4,6 +4,7 @@
 // (splitBarSize) line in controlItemBgHover, controlItemBgActive when hovered
 // and controlItemBgActiveHover while dragged, with a 2x20 colorFill grip in
 // the middle. The grab area is splitTriggerSize (6px) wide.
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Ant
