@@ -38,6 +38,7 @@ add_subdirectory(src/Facet/Ant)
 if(FACET_BUILD_EXAMPLES)
     add_subdirectory(examples/gallery)
     add_subdirectory(examples/hello)
+    add_subdirectory(examples/hello-ant)
 endif()
 
 if(FACET_BUILD_TESTS)
