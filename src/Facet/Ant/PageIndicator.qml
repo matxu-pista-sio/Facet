@@ -23,6 +23,10 @@ T.PageIndicator {
     padding: __t.marginXXS
     spacing: __t.marginXXS * 2
 
+    // QQuickPageIndicator sets a `pressed` context property on every dot,
+    // which `pragma ComponentBehavior: Bound` contexts reject at run time,
+    // so the dots reach `control` through the unbound context instead.
+    // qmllint disable unqualified
     delegate: Rectangle {
         id: dot
 
@@ -43,6 +47,7 @@ T.PageIndicator {
         Behavior on implicitWidth { NumberAnimation { duration: control.__t.motionDurationSlow } }
         Behavior on opacity { NumberAnimation { duration: control.__t.motionDurationSlow } }
     }
+    // qmllint enable unqualified
 
     contentItem: Row {
         spacing: control.spacing

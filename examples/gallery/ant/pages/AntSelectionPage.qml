@@ -47,6 +47,60 @@ AntGalleryPage {
     }
 
     AntExample {
+        title: "RadioGroup"
+        description: "antd Radio.Group: radios, or joined buttons with optionType: \"button\" in the outline or "
+                   + "solid buttonStyle, sized by Ant.size."
+        ColumnLayout {
+            spacing: 16
+            RadioGroup { model: ["Apple", "Pear", "Orange"]; currentIndex: 1 }
+            RadioGroup { model: ["Apple", "Pear", "Orange"]; currentIndex: 1; optionType: "button" }
+            RadioGroup {
+                model: [ { label: "Apple" }, { label: "Pear" }, { label: "Kiwi", disabled: true } ]
+                currentIndex: 1
+                optionType: "button"
+                buttonStyle: "solid"
+            }
+            RowLayout {
+                spacing: 12
+                RadioGroup { model: ["Small", "B", "C"]; currentIndex: 0; optionType: "button"; Ant.size: Ant.Small }
+                RadioGroup { model: ["Large", "B", "C"]; currentIndex: 0; optionType: "button"; Ant.size: Ant.Large }
+                RadioGroup { model: ["Disabled", "B"]; currentIndex: 0; optionType: "button"; enabled: false }
+            }
+        }
+        RadioGroup { model: ["Vertical", "Radio", "Group"]; currentIndex: 2; vertical: true }
+        RadioGroup { model: ["Top", "Middle", "Bottom"]; currentIndex: 0; vertical: true; optionType: "button" }
+    }
+
+    AntExample {
+        title: "Rate and Segmented"
+        description: "Rate supports half stars, other icons and characters; Segmented slides its thumb to the "
+                   + "selected option."
+        ColumnLayout {
+            spacing: 16
+            Rate { value: 2.5; allowHalf: true }
+            RowLayout {
+                spacing: 24
+                Rate { value: 3; Ant.size: Ant.Small }
+                Rate { value: 3; iconName: "HeartOutlined" }
+                Rate { value: 2; character: "A"; Ant.size: Ant.Large }
+                Rate { value: 4; enabled: false }
+            }
+            Segmented { model: ["Daily", "Weekly", "Monthly", { label: "Disabled", disabled: true }]; currentIndex: 1 }
+            RowLayout {
+                spacing: 12
+                Segmented {
+                    model: [ { label: "List", icon: "BarsOutlined" }, { label: "Kanban", icon: "AppstoreOutlined" } ]
+                    currentIndex: 0
+                }
+                Segmented { model: [ { icon: "BarsOutlined" }, { icon: "AppstoreOutlined" } ]; currentIndex: 1; Ant.shape: Ant.Round }
+                Segmented { model: ["Small", "B", "C"]; Ant.size: Ant.Small }
+                Segmented { model: ["Large", "B"]; Ant.size: Ant.Large }
+            }
+            Segmented { Layout.preferredWidth: 360; model: ["Block", "Segmented"]; block: true }
+        }
+    }
+
+    AntExample {
         title: "Delegates"
         description: "CheckDelegate, RadioDelegate and SwitchDelegate are rows in the antd dropdown-menu look, "
                    + "with the indicator on the right."
@@ -92,6 +146,51 @@ AntGalleryPage {
             ProgressBar { Layout.fillWidth: true; value: 0.5; showInfo: false }
             ProgressBar { Layout.fillWidth: true; value: 0.3; Ant.size: Ant.Small }
             ProgressBar { Layout.fillWidth: true; indeterminate: true }
+        }
+    }
+
+    AntExample {
+        title: "ProgressCircle and ProgressSteps"
+        description: "Progress types circle and dashboard, with statuses and a success segment; steps blocks."
+        ProgressCircle { percent: 75 }
+        ProgressCircle { percent: 70; Ant.status: Ant.Error }
+        ProgressCircle { percent: 100 }
+        ProgressCircle { percent: 75; type: "dashboard" }
+        ProgressCircle { percent: 60; successPercent: 30; Ant.size: Ant.Small }
+        ProgressCircle { percent: 30; size: 20 }
+        ColumnLayout {
+            spacing: 12
+            ProgressSteps { steps: 5; percent: 60 }
+            ProgressSteps { steps: 5; percent: 100; Ant.size: Ant.Small }
+            ProgressSteps { steps: 3; percent: 50; Ant.status: Ant.Error }
+        }
+    }
+
+    AntExample {
+        title: "Spin"
+        description: "Spin around content dims it under a veil while `spinning`; alone it is the indicator with an "
+                   + "optional tip."
+        Spin { Ant.size: Ant.Small }
+        Spin { }
+        Spin { Ant.size: Ant.Large }
+        Spin { tip: "Loading" }
+        Spin {
+            tip: "Loading..."
+            width: 360
+            height: 96
+            Rectangle {
+                anchors.fill: parent
+                radius: page.Ant.token.borderRadiusLG
+                color: page.Ant.token.colorInfoBg
+                border.color: page.Ant.token.colorInfoBorder
+                Column {
+                    x: 24
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 4
+                    Label { text: "Alert message title"; font.pixelSize: page.Ant.token.fontSizeLG }
+                    Label { text: "Further details about the context of this alert."; color: page.Ant.token.colorTextSecondary }
+                }
+            }
         }
     }
 

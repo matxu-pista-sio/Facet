@@ -59,12 +59,19 @@ set(FACET_ANT_SELECTION_CONTROLS
     SwitchDelegate.qml
 )
 set(FACET_ANT_SELECTION_COMPONENTS
+    ProgressCircle.qml
+    ProgressSteps.qml
+    RadioGroup.qml
+    Rate.qml
+    Segmented.qml
+    Spin.qml
 )
 set(FACET_ANT_SELECTION_INTERNAL
     SelectionCheckIndicator.qml
     SelectionDelegateBackground.qml
     SelectionDelegateLabel.qml
     SelectionLabel.qml
+    SelectionRadioButtonItem.qml
     SelectionRadioIndicator.qml
     SelectionSliderHandle.qml
     SelectionSpinDots.qml
