@@ -53,10 +53,14 @@ set(FACET_ANT_SELECTION_INTERNAL
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
 set(FACET_ANT_OVERLAYS_CONTROLS
+    Popup.qml
+    ToolTip.qml
 )
 set(FACET_ANT_OVERLAYS_COMPONENTS
 )
 set(FACET_ANT_OVERLAYS_INTERNAL
+    OverlayArrow.qml
+    OverlaySurface.qml
 )
 
 # Navigation: TabBar, ToolBar, ScrollBar, ItemDelegate, NavMenu, Breadcrumb, Pagination, Steps
