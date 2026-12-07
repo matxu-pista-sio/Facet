@@ -37,10 +37,24 @@ set(FACET_ANT_BASE_INTERNAL
 
 # Inputs: TextField, TextArea, SpinBox, ComboBox, SearchField, Input, FormItem, SpaceCompact
 set(FACET_ANT_INPUTS_CONTROLS
+    ComboBox.qml
+    SpinBox.qml
+    TextArea.qml
+    TextField.qml
 )
+# T.SearchField's placeholderText / selectTextByMouse are new in Qt 6.12.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.12)
+    list(APPEND FACET_ANT_INPUTS_CONTROLS SearchField.qml)
+endif()
 set(FACET_ANT_INPUTS_COMPONENTS
 )
 set(FACET_ANT_INPUTS_INTERNAL
+    InputBackground.qml
+    InputContextMenu.qml
+    InputColors.qml
+    InputDropdown.qml
+    InputNumberHandler.qml
+    InputOption.qml
 )
 
 # Selection: CheckBox, RadioButton, Switch, Slider, ProgressBar, BusyIndicator, Rate, Segmented, ...
