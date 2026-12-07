@@ -66,6 +66,8 @@ set(FACET_ANT_OVERLAYS_CONTROLS
 )
 set(FACET_ANT_OVERLAYS_COMPONENTS
     ModalConfirm.qml
+    Popconfirm.qml
+    Popover.qml
 )
 set(FACET_ANT_OVERLAYS_INTERNAL
     OverlayArrow.qml
