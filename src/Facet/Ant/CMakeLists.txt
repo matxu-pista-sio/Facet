@@ -99,10 +99,26 @@ set(FACET_ANT_SELECTION_INTERNAL
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
 set(FACET_ANT_OVERLAYS_CONTROLS
+    Dialog.qml
+    DialogButtonBox.qml
+    Drawer.qml
+    Menu.qml
+    MenuBar.qml
+    MenuBarItem.qml
+    MenuItem.qml
+    MenuSeparator.qml
+    Popup.qml
+    ToolTip.qml
 )
 set(FACET_ANT_OVERLAYS_COMPONENTS
+    ModalConfirm.qml
+    Popconfirm.qml
+    Popover.qml
 )
 set(FACET_ANT_OVERLAYS_INTERNAL
+    OverlayArrow.qml
+    OverlayCloseButton.qml
+    OverlaySurface.qml
 )
 
 # Navigation: TabBar, ToolBar, ScrollBar, ItemDelegate, NavMenu, Breadcrumb, Pagination, Steps
