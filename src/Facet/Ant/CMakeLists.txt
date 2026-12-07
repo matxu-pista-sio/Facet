@@ -71,8 +71,16 @@ set(FACET_ANT_NAVIGATION_INTERNAL
 set(FACET_ANT_DISPLAY_CONTROLS
 )
 set(FACET_ANT_DISPLAY_COMPONENTS
+    CheckableTag.qml
+    Divider.qml
+    Link.qml
+    Paragraph.qml
+    Tag.qml
+    Title.qml
+    Typography.qml
 )
 set(FACET_ANT_DISPLAY_INTERNAL
+    DisplayColors.qml
 )
 
 # Data: Tree / Table delegates, Table, Descriptions, Timeline, Collapse, List, Skeleton
