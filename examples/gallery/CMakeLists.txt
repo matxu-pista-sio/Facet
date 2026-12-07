@@ -37,6 +37,7 @@ qt_add_qml_module(facet-gallery
     SOURCES
         galleryapp.h galleryapp.cpp
         blueprint/gallerytreemodel.h blueprint/gallerytreemodel.cpp
+        ant/antgallerytreemodel.h ant/antgallerytreemodel.cpp
 )
 
 target_link_libraries(facet-gallery PRIVATE
@@ -48,4 +49,6 @@ target_link_libraries(facet-gallery PRIVATE
 )
 
 # The generated QML type registrations include headers by file name.
-target_include_directories(facet-gallery PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/blueprint)
+target_include_directories(facet-gallery PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/blueprint
+    ${CMAKE_CURRENT_SOURCE_DIR}/ant)

@@ -77,10 +77,17 @@ set(FACET_ANT_DISPLAY_INTERNAL
 
 # Data: Tree / Table delegates, Table, Descriptions, Timeline, Collapse, List, Skeleton
 set(FACET_ANT_DATA_CONTROLS
+    HorizontalHeaderView.qml
+    HorizontalHeaderViewDelegate.qml
+    TableViewDelegate.qml
+    TreeViewDelegate.qml
+    VerticalHeaderView.qml
+    VerticalHeaderViewDelegate.qml
 )
 set(FACET_ANT_DATA_COMPONENTS
 )
 set(FACET_ANT_DATA_INTERNAL
+    DataCell.qml
 )
 
 # Feedback: Alert, messages, notifications, FloatButton, Layout
