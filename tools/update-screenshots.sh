@@ -23,7 +23,7 @@ shot() { # design page theme size
 
 if [[ $which == all || $which == blueprint ]]; then
     for theme in light dark; do
-        for page in Buttons Inputs Selection Overlays Navigation Components Groups Data; do
+        for page in Buttons Inputs Select Dates Selection Overlays Navigation Components Groups Data; do
             shot blueprint $page $theme 1200x900
         done
         shot blueprint Icons $theme 1200x700
@@ -32,7 +32,7 @@ fi
 
 if [[ $which == all || $which == ant ]]; then
     for theme in light dark; do
-        for page in Buttons Inputs Selection Navigation Display Feedback Data; do
+        for page in Buttons Inputs Select Dates Color Selection Navigation Display Feedback Data; do
             shot ant $page $theme 1200x900
         done
         shot ant Overlays $theme 1200x1000   # tall enough for the pinned popovers

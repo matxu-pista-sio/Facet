@@ -13,6 +13,8 @@ qt_add_qml_module(facet-gallery
         blueprint/Example.qml
         blueprint/pages/ButtonsPage.qml
         blueprint/pages/InputsPage.qml
+        blueprint/pages/SelectPage.qml
+        blueprint/pages/DatesPage.qml
         blueprint/pages/SelectionPage.qml
         blueprint/pages/OverlaysPage.qml
         blueprint/pages/NavigationPage.qml
@@ -27,6 +29,9 @@ qt_add_qml_module(facet-gallery
         ant/pages/AntThemePage.qml
         ant/pages/AntButtonsPage.qml
         ant/pages/AntInputsPage.qml
+        ant/pages/AntSelectPage.qml
+        ant/pages/AntDatesPage.qml
+        ant/pages/AntColorPage.qml
         ant/pages/AntSelectionPage.qml
         ant/pages/AntNavigationPage.qml
         ant/pages/AntOverlaysPage.qml

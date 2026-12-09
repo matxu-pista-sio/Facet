@@ -822,3 +822,19 @@ Tokens: splitBarSize 2, splitTriggerSize 6, splitBarDraggableSize 20.
 Virtual lists (Select popup, Tree with height, virtual Table) draw an 8 px overlay scrollbar: thumb
 `rgba(0,0,0,.5)` radius 99 (rc-virtual-list inline style), track hover colorFillQuaternary; sticky Table
 scrollbar thumb #000/25% radius 100. QML: thin overlay thumb #000/45% (D #fff/45%), 6–8 px, radius 99.
+
+## 11. Date & time pickers (DatePicker, RangePicker, TimePicker, Calendar)
+
+_Section 11: to be measured._
+
+## 12. Select modes, AutoComplete, Cascader; Switch and Slider extras
+
+_Section 12: to be measured._
+
+## 13. Table sorting and pagination, Pagination extras, editable Tabs, checkable Tree
+
+_Section 13: to be measured._
+
+## 14. ColorPicker and the remaining Qt Quick Controls
+
+_Section 14: to be measured._

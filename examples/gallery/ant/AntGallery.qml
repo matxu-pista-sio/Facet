@@ -19,6 +19,9 @@ Page {
     readonly property var pages: [
         { name: "Buttons", icon: "AppstoreOutlined" },
         { name: "Inputs", icon: "EditOutlined" },
+        { name: "Select", icon: "DownSquareOutlined" },
+        { name: "Dates", icon: "CalendarOutlined" },
+        { name: "Color", icon: "FormatPainterOutlined" },
         { name: "Selection", icon: "CheckSquareOutlined" },
         { name: "Navigation", icon: "CompassOutlined" },
         { name: "Overlays", icon: "BlockOutlined" },

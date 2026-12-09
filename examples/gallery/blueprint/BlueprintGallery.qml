@@ -18,6 +18,8 @@ Page {
     readonly property var pages: [
         { name: "Buttons", icon: "widget-button" },
         { name: "Inputs", icon: "text-highlight" },
+        { name: "Select", icon: "properties" },
+        { name: "Dates", icon: "calendar" },
         { name: "Selection", icon: "segmented-control" },
         { name: "Overlays", icon: "applications" },
         { name: "Navigation", icon: "menu" },

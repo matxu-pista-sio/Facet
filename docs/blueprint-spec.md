@@ -515,3 +515,15 @@ Solid tags are identical in dark. Minimal tag icons stay at the rest color on ho
 | spinner rotation | 500 ms/turn | linear |
 | progress stripes | 300 ms per 30 px, reverse | linear |
 | skeleton | 1000 ms alternate | linear |
+
+## 38. Date & time (@blueprintjs/datetime 6.3.6)
+
+_Section 38: to be measured._
+
+## 39. Select, Suggest, MultiSelect, Omnibar (@blueprintjs/select 6.4.6) and TagInput
+
+_Section 39: to be measured._
+
+## 40. More core components and the remaining Qt Quick Controls
+
+_Section 40: to be measured._
