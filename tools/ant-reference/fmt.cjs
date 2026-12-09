@@ -12,9 +12,35 @@ const showAll = flags.includes('--all');
 const themes = (flags.find((f) => f.startsWith('--themes=')) || '--themes=light,dark').slice(9).split(',');
 
 const hex = (n) => Math.round(+n).toString(16).padStart(2, '0');
+// Chrome reports colors from color-mix() / relative color syntax (used by Blueprint 6) as
+// oklch(L C H / A) or color(srgb R G B / A); turn them into rgba() first.
+function oklchToRgb(L, C, H) {
+  const h = (H * Math.PI) / 180;
+  const a = C * Math.cos(h), b = C * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const lin = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  return lin.map((x) => {
+    x = Math.min(1, Math.max(0, x));
+    return 255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055);
+  });
+}
+const rgba = (rgb, a) => `rgba(${rgb.map((x) => Math.round(x)).join(', ')}, ${a === undefined ? 1 : +a})`;
+function modernColors(v) {
+  return v
+    .replace(/color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+))?\)/g,
+      (m, r, g, b, a) => rgba([r * 255, g * 255, b * 255], a))
+    .replace(/oklch\(([\d.e-]+)(%?)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+))?\)/g,
+      (m, L, pct, C, H, a) => rgba(oklchToRgb(pct ? L / 100 : +L, +C, +H), a));
+}
 function color(v) {
   if (!v) return v;
-  return v.replace(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/g, (m, r, g, b, a) => {
+  return modernColors(v).replace(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/g, (m, r, g, b, a) => {
     if (a !== undefined && +a === 0) return '—';
     const h = '#' + hex(r) + hex(g) + hex(b);
     return a === undefined || +a === 1 ? h : `${h}/${+(a * 100).toFixed(1)}%`;
