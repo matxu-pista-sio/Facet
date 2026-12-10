@@ -73,6 +73,7 @@ set(FACET_BLUEPRINT_SELECTION_CONTROLS
     Slider.qml
     Switch.qml
     SwitchDelegate.qml
+    Tumbler.qml
 )
 set(FACET_BLUEPRINT_SELECTION_COMPONENTS
 )
@@ -113,6 +114,8 @@ set(FACET_BLUEPRINT_NAVIGATION_CONTROLS
     ScrollIndicator.qml
     ScrollView.qml
     SplitView.qml
+    StackView.qml
+    SwipeDelegate.qml
     TabBar.qml
     TabButton.qml
     ToolBar.qml
@@ -157,6 +160,7 @@ set(FACET_BLUEPRINT_DISPLAY_INTERNAL
 set(FACET_BLUEPRINT_DATA_CONTROLS
     HorizontalHeaderView.qml
     HorizontalHeaderViewDelegate.qml
+    SelectionRectangle.qml
     TableViewDelegate.qml
     TreeViewDelegate.qml
     VerticalHeaderView.qml

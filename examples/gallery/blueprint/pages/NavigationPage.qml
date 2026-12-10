@@ -1,4 +1,5 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -9,7 +10,8 @@ GalleryPage {
     id: page
     title: "Navigation"
     description: "TabBar and TabButton as Blueprint Tabs, ToolBar as a Blueprint Navbar, MenuBar, "
-               + "ItemDelegate rows, ScrollView with the quiet overlay scrollbar, and SplitView."
+               + "ItemDelegate and SwipeDelegate rows, StackView with PanelStack motion, ScrollView with the quiet "
+               + "overlay scrollbar, and SplitView."
 
     Example {
         title: "Tabs"
@@ -104,6 +106,81 @@ GalleryPage {
                 ItemDelegate { width: parent.width; text: "Layers"; icon.name: "layers" }
                 ItemDelegate { width: parent.width; text: "Starred"; icon.name: "star"; enabled: false }
                 ItemDelegate { width: parent.width; text: "Trash"; icon.name: "trash"; Blueprint.intent: Blueprint.Danger }
+            }
+        }
+    }
+
+    Example {
+        title: "SwipeDelegate"
+        description: "Opaque menu-item rows; swipe one to the left to reveal its action."
+        flow.width: page.width - 104
+
+        Frame {
+            width: 300
+            padding: 4
+            Column {
+                width: parent.width
+                Repeater {
+                    model: [
+                        { text: "Inbox", icon: "inbox" },
+                        { text: "Drafts", icon: "document" },
+                        { text: "Archive", icon: "archive" }
+                    ]
+                    delegate: SwipeDelegate {
+                        id: swipeRow
+                        required property var modelData
+                        width: parent.width
+                        text: modelData.text
+                        icon.name: modelData.icon
+                        swipe.right: Rectangle {
+                            width: 80
+                            height: parent.height
+                            anchors.right: parent.right
+                            color: Colors.red3
+                            Label {
+                                anchors.centerIn: parent
+                                text: "Delete"
+                                color: "white"
+                            }
+                            TapHandler { onTapped: swipeRow.swipe.close() }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Example {
+        title: "StackView"
+        description: "Pages slide and fade like Blueprint's PanelStack: 400 ms, the page below moves half a width."
+        flow.width: page.width - 104
+
+        Frame {
+            width: 320
+            height: 160
+            padding: 0
+            StackView {
+                id: stack
+                anchors.fill: parent
+                clip: true
+                initialItem: stackPage
+            }
+        }
+
+        Component {
+            id: stackPage
+            Pane {
+                id: stackPane
+                padding: 16
+                ColumnLayout {
+                    spacing: 8
+                    Label { text: "Page " + (stackPane.StackView.index + 1) }
+                    RowLayout {
+                        spacing: 8
+                        Button { text: "Push"; icon.name: "arrow-right"; onClicked: stack.push(stackPage) }
+                        Button { text: "Pop"; enabled: stack.depth > 1; onClicked: stack.pop() }
+                    }
+                }
             }
         }
     }
