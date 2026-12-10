@@ -22,19 +22,9 @@ Item {
     property var shadow: null
 
     readonly property color __shadowColor: shadow ? shadow.color : "transparent"
-
-    layer.enabled: shadow !== null
-    layer.effect: MultiEffect {
-        shadowEnabled: true
-        // Opaque color plus shadowOpacity: a translucent shadowColor is not
-        // premultiplied by MultiEffect and turns into a bright halo.
-        shadowColor: Qt.rgba(root.__shadowColor.r, root.__shadowColor.g, root.__shadowColor.b, 1)
-        shadowOpacity: root.__shadowColor.a
-        shadowHorizontalOffset: root.shadow ? root.shadow.x : 0
-        shadowVerticalOffset: root.shadow ? root.shadow.y : 0
-        blurMax: 32
-        shadowBlur: root.shadow ? Math.min(1, root.shadow.blur / 32) : 0
-    }
+    // Room for the shadow on every side of the arrow but its base.
+    readonly property real __shadowMargin: shadow
+        ? Math.ceil(shadow.blur + Math.max(Math.abs(shadow.x), Math.abs(shadow.y))) : 0
 
     readonly property bool vertical: edge === Qt.TopEdge || edge === Qt.BottomEdge
     // The arrow's own box, before rotation: arrowSize wide, arrowSize / 2 tall.
@@ -53,18 +43,53 @@ Item {
     implicitWidth: vertical ? __w : __h
     implicitHeight: vertical ? __h : __w
 
-    Shape {
-        width: root.__w
-        height: root.__h
-        anchors.centerIn: parent
-        rotation: root.edge === Qt.BottomEdge ? 180 : root.edge === Qt.LeftEdge ? -90
-                : root.edge === Qt.RightEdge ? 90 : 0
-        preferredRendererType: Shape.CurveRenderer
-        ShapePath {
-            fillColor: root.color
-            strokeColor: "transparent"
-            strokeWidth: 0
-            PathSvg { path: root.__path }
+    // The shadow stops at the base line, like antd's arrow box with
+    // `overflow: hidden`; otherwise its offset spills onto the surface just
+    // below the tip.
+    Item {
+        id: shadowClip
+
+        readonly property real margin: root.__shadowMargin
+
+        x: root.edge === Qt.RightEdge ? 0 : -margin
+        y: root.edge === Qt.BottomEdge ? 0 : -margin
+        width: root.width + (root.vertical ? 2 * margin : margin)
+        height: root.height + (root.vertical ? margin : 2 * margin)
+        clip: root.shadow !== null
+
+        Item {
+            x: -shadowClip.x
+            y: -shadowClip.y
+            width: root.width
+            height: root.height
+
+            layer.enabled: root.shadow !== null
+            layer.effect: MultiEffect {
+                shadowEnabled: true
+                // Opaque color plus shadowOpacity: a translucent shadowColor is not
+                // premultiplied by MultiEffect and turns into a bright halo.
+                shadowColor: Qt.rgba(root.__shadowColor.r, root.__shadowColor.g, root.__shadowColor.b, 1)
+                shadowOpacity: root.__shadowColor.a
+                shadowHorizontalOffset: root.shadow ? root.shadow.x : 0
+                shadowVerticalOffset: root.shadow ? root.shadow.y : 0
+                blurMax: 32
+                shadowBlur: root.shadow ? Math.min(1, root.shadow.blur / 32) : 0
+            }
+
+            Shape {
+                width: root.__w
+                height: root.__h
+                anchors.centerIn: parent
+                rotation: root.edge === Qt.BottomEdge ? 180 : root.edge === Qt.LeftEdge ? -90
+                        : root.edge === Qt.RightEdge ? 90 : 0
+                preferredRendererType: Shape.CurveRenderer
+                ShapePath {
+                    fillColor: root.color
+                    strokeColor: "transparent"
+                    strokeWidth: 0
+                    PathSvg { path: root.__path }
+                }
+            }
         }
     }
 }
