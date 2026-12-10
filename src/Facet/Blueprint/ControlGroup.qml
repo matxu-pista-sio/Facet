@@ -13,7 +13,6 @@
 // Spec section 3.
 import QtQuick
 import QtQuick.Layouts
-import Facet.Blueprint
 
 Item {
     id: root

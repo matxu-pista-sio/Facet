@@ -34,7 +34,6 @@
 // select(key) is emitted. menuTheme is independent of Ant.theme, as in antd.
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Templates as T
 import Facet.Ant
 
 Item {

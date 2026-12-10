@@ -4,7 +4,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Facet.Blueprint
-import Facet.Gallery
 
 Item {
     id: page

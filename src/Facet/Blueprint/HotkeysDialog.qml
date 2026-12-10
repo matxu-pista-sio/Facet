@@ -21,7 +21,6 @@
 // Dialog: 500px wide, titled "Keyboard shortcuts", modal by default.
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Templates as T
 import Facet.Blueprint
 
 Dialog {

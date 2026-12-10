@@ -15,7 +15,6 @@
 // opening with the slide-up motion 4px below the select.
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Controls.impl
 import QtQuick.Templates as T
 import Facet.Ant
 

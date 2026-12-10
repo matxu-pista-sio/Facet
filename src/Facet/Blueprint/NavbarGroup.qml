@@ -4,7 +4,6 @@
 // the right edge. See Navbar for an example. Spec section 22.
 import QtQuick
 import QtQuick.Layouts
-import Facet.Blueprint
 
 Item {
     id: root

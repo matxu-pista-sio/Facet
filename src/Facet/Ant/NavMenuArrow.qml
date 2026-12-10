@@ -5,7 +5,6 @@
 // it turns over motionDurationSlow.
 pragma ComponentBehavior: Bound
 import QtQuick
-import Facet.Ant
 
 Item {
     id: root
