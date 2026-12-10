@@ -192,7 +192,7 @@ AntGalleryPage {
     AntExample {
         title: "Pagination"
         description: "Jumpers turn into double arrows on hover. simple: true, Ant.size: Ant.Small and enabled: false "
-                   + "give the other looks."
+                   + "give the other looks. Above 50 items the \"10 / page\" size changer shows by default."
 
         Column {
             spacing: 20
@@ -201,6 +201,45 @@ AntGalleryPage {
             Pagination { total: 500; current: 6; Ant.size: Ant.Small }
             Pagination { total: 50; current: 2; simple: true }
             Pagination { total: 500; current: 6; enabled: false }
+        }
+    }
+
+    AntExample {
+        id: pagerExtras
+        title: "Pagination: size changer, quick jumper and total"
+        description: "showSizeChanger, showQuickJumper and showTotal (a function of the total and the page's item "
+                   + "range) add antd's options; align places the pager in a wider row."
+
+        Column {
+            width: pagerExtras.flow.width
+            spacing: 20
+            Pagination {
+                total: 85
+                showSizeChanger: true
+                showQuickJumper: true
+                showTotal: total => `Total ${total} items`
+            }
+            Pagination {
+                total: 85
+                pageSize: 20
+                showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`
+            }
+            Pagination {
+                total: 50
+                Ant.size: Ant.Small
+                showSizeChanger: true
+                showQuickJumper: true
+                showTotal: total => `Total ${total} items`
+            }
+            Pagination {
+                total: 50
+                Ant.size: Ant.Large
+                showSizeChanger: true
+                showQuickJumper: true
+            }
+            Pagination { total: 50; enabled: false; showSizeChanger: true; showQuickJumper: true }
+            Pagination { width: parent.width; total: 50; align: "center" }
+            Pagination { width: parent.width; total: 50; align: "end" }
         }
     }
 
