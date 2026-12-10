@@ -11,6 +11,10 @@
 //
 // elevation goes from 0 to 4. An interactive card rises to elevation 3 on
 // hover and drops to 1 while pressed. Spec section 14.
+//
+// Inside a CardList a card becomes a flat row: at least 47px high with its
+// content centered, 8px 20px padding (16px when the list is compact), and
+// hover / selected fills instead of shadows (spec section 40).
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Blueprint
@@ -25,6 +29,9 @@ T.Frame {
     readonly property bool pressed: tap.pressed
     signal clicked()
 
+    // Set by CardList.
+    property CardList __list: null
+    readonly property bool __inList: __list !== null
     readonly property bool __dark: Blueprint.dark
 
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
@@ -33,10 +40,25 @@ T.Frame {
                              contentHeight + topPadding + bottomPadding)
 
     padding: compact ? 16 : 20
+    // CardList rows: 8px vertical padding, content centered in a 47px minimum.
+    topPadding: __inList ? Math.max(8, (47 - contentHeight) / 2) : padding
+    bottomPadding: topPadding
+    leftPadding: __inList ? (__list.compact ? 16 : 20) : padding
+    rightPadding: leftPadding
     hoverEnabled: interactive
     font.pixelSize: Tokens.fontSize
 
-    background: Item {
+    background: CardBackground {
+        dark: control.__dark
+        elevation: control.elevation
+        interactive: control.interactive
+        hovered: control.hovered
+        pressed: control.pressed
+        selected: control.selected
+        list: control.__list
+        first: control.Positioner.isFirstItem
+        last: control.Positioner.isLastItem
+
         TapHandler {
             id: tap
             enabled: control.interactive
@@ -45,33 +67,6 @@ T.Frame {
         HoverHandler {
             enabled: control.interactive
             cursorShape: Qt.PointingHandCursor
-        }
-
-        // Selected: 3px soft ring plus a 1px solid ring.
-        Rectangle {
-            visible: control.selected
-            anchors.fill: parent
-            anchors.margins: -3
-            radius: Tokens.radius + 3
-            color: control.__dark ? Tokens.alpha("#8cbbff", 0.4) : Tokens.alpha(Colors.blue4, 0.2)
-        }
-        SurfaceBackground {
-            anchors.fill: parent
-            dark: control.__dark
-            color: Tokens.of(control.__dark).surface
-            radius: Tokens.radius
-            elevation: !control.interactive ? control.elevation
-                     : control.pressed ? 1
-                     : control.hovered ? 3 : control.elevation
-        }
-        Rectangle {
-            visible: control.selected
-            anchors.fill: parent
-            anchors.margins: -1
-            radius: Tokens.radius + 1
-            color: "transparent"
-            border.width: 1
-            border.color: control.__dark ? "#8cbbff" : Colors.blue4
         }
     }
 }

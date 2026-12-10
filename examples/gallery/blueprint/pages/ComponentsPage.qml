@@ -9,8 +9,9 @@ import Facet.Gallery
 GalleryPage {
     id: page
     title: "Components"
-    description: "Blueprint components that Qt Quick Controls does not have: Tag, Callout, Card, Section, "
-               + "NonIdealState, EntityTitle, Skeleton, KeyCombo, Heading, Code and Divider."
+    description: "Blueprint components that Qt Quick Controls does not have: Tag, CompoundTag, Callout, Card, "
+               + "CardList, control cards, Section, NonIdealState, EntityTitle, Skeleton, KeyCombo, Heading, Code "
+               + "and Divider."
 
     readonly property var intents: [
         { name: "Default", value: Blueprint.NoIntent },
@@ -53,6 +54,49 @@ GalleryPage {
                 Tag { text: "Right icon"; Blueprint.rightIcon: "caret-down"; Blueprint.variant: Blueprint.Minimal }
                 Tag { text: "Large"; Blueprint.size: Blueprint.Large; icon.name: "geolocation"; removable: true }
                 Tag { text: "Large minimal"; Blueprint.size: Blueprint.Large; Blueprint.variant: Blueprint.Minimal; Blueprint.intent: Blueprint.Danger }
+            }
+        }
+    }
+
+    Example {
+        title: "CompoundTag"
+        description: "A tag in two parts: a darker left part and the value on the right."
+        flow.width: page.width - 104
+        ColumnLayout {
+            spacing: 12
+            Row {
+                spacing: 8
+                Repeater {
+                    model: page.intents
+                    delegate: CompoundTag {
+                        required property var modelData
+                        leftText: "Intent"
+                        text: modelData.name
+                        Blueprint.intent: modelData.value
+                    }
+                }
+            }
+            Row {
+                spacing: 8
+                Repeater {
+                    model: page.intents
+                    delegate: CompoundTag {
+                        required property var modelData
+                        leftText: "Minimal"
+                        text: modelData.name
+                        Blueprint.intent: modelData.value
+                        Blueprint.variant: Blueprint.Minimal
+                        interactive: true
+                    }
+                }
+            }
+            Row {
+                spacing: 8
+                CompoundTag { leftText: "Owner"; text: "Jane"; icon.name: "person"; round: true }
+                CompoundTag { leftText: "Env"; text: "prod"; removable: true; Blueprint.intent: Blueprint.Danger }
+                CompoundTag { leftText: "Sort"; text: "Name"; Blueprint.rightIcon: "caret-down"; interactive: true }
+                CompoundTag { leftText: "Large"; text: "Tag"; icon.name: "tag"; Blueprint.size: Blueprint.Large; removable: true }
+                CompoundTag { leftText: "Large"; text: "Round"; round: true; Blueprint.size: Blueprint.Large; Blueprint.intent: Blueprint.Primary }
             }
         }
     }
@@ -109,6 +153,67 @@ GalleryPage {
             height: 90
             selected: true
             Label { text: "Selected" }
+        }
+    }
+
+    Example {
+        title: "CardList"
+        description: "Cards stacked as the rows of one card, with muted dividers; interactive rows tint on hover."
+        CardList {
+            width: 300
+            Card { interactive: true; Label { text: "Dataset A" } }
+            Card { interactive: true; selected: true; Label { text: "Dataset B (selected)" } }
+            Card {
+                interactive: true
+                RowLayout {
+                    width: parent.width
+                    Label { text: "Dataset C"; Layout.fillWidth: true }
+                    Icon { name: "chevron-right"; color: Tokens.of(Blueprint.dark).icon }
+                }
+            }
+        }
+        CardList {
+            width: 260
+            compact: true
+            Card { Label { text: "Compact row" } }
+            Card { Label { text: "Another row" } }
+        }
+        CardList {
+            width: 260
+            bordered: false
+            Card { Label { text: "Unbordered row" } }
+            Card { Label { text: "Another row" } }
+        }
+    }
+
+    Example {
+        title: "Control cards"
+        description: "CheckboxCard, RadioCard and SwitchCard: the whole card toggles, and a checked card is "
+                   + "drawn selected. They also work as CardList rows."
+        flow.width: page.width - 104
+        ColumnLayout {
+            spacing: 16
+            Row {
+                spacing: 12
+                CheckboxCard { text: "Weekly summary"; checked: true }
+                CheckboxCard { text: "Product news" }
+                CheckboxCard { text: "Right aligned"; alignIndicator: Qt.AlignRight }
+                CheckboxCard { text: "Disabled"; enabled: false }
+            }
+            Row {
+                spacing: 12
+                RadioCard { text: "Monthly"; checked: true }
+                RadioCard { text: "Yearly" }
+                SwitchCard { text: "Dark mode"; checked: true }
+                SwitchCard { text: "Compact"; compact: true }
+                SwitchCard { text: "Not selected"; checked: true; showAsSelectedWhenChecked: false }
+            }
+            CardList {
+                Layout.preferredWidth: 320
+                SwitchCard { text: "Wi-Fi"; checked: true }
+                SwitchCard { text: "Bluetooth" }
+                SwitchCard { text: "Airplane mode" }
+            }
         }
     }
 

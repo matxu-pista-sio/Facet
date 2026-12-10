@@ -68,7 +68,8 @@ GalleryPage {
     Example {
         title: "TableView with HorizontalHeaderView"
         description: "Any TableView gets Blueprint cells. alternatingRows gives stripes; bordered, compact and "
-                   + "interactiveRows are optional properties declared on the TableView."
+                   + "interactiveRows are optional properties declared on the TableView. Drag across cells to "
+                   + "select them: SelectionRectangle shows primary-colored handles."
 
         ColumnLayout {
             spacing: 0
@@ -87,6 +88,7 @@ GalleryPage {
                 alternatingRows: true
                 clip: true
                 columnWidthProvider: column => [140, 220, 160][column]
+                selectionModel: ItemSelectionModel { }
                 model: TableModel {
                     TableModelColumn { display: "name" }
                     TableModelColumn { display: "role" }
@@ -99,6 +101,10 @@ GalleryPage {
                     ]
                 }
                 delegate: TableViewDelegate { }
+            }
+            SelectionRectangle {
+                target: table
+                Layout.preferredHeight: 0
             }
         }
     }

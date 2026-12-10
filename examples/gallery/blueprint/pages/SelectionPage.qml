@@ -210,6 +210,36 @@ GalleryPage {
     }
 
     Example {
+        title: "Tumbler"
+        description: "The current item is a Blueprint active row; the others fade with their distance."
+        Frame {
+            padding: 8
+            Row {
+                spacing: 4
+                Tumbler { model: 12; currentIndex: 9; delegate: tumblerText }
+                Tumbler { model: 60; currentIndex: 30; delegate: tumblerText }
+                Tumbler { model: ["AM", "PM"] }
+            }
+        }
+        Tumbler { model: ["Low", "Medium", "High"]; currentIndex: 1; enabled: false }
+    }
+
+    Component {
+        id: tumblerText
+        Text {
+            required property var modelData
+            required property int index
+            readonly property real distance: Math.abs(Tumbler.displacement)
+            text: String(modelData).padStart(2, "0")
+            font.pixelSize: 14
+            color: distance < 0.5 ? Tokens.of(Blueprint.dark).link : Tokens.of(Blueprint.dark).text
+            opacity: Math.max(0.25, 1 - distance / 2.5)
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
+    }
+
+    Example {
         title: "PageIndicator and Dial"
 
         PageIndicator { count: 5; currentIndex: 2; interactive: true }

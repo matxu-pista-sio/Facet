@@ -12,10 +12,12 @@
 set(FACET_BLUEPRINT_BASE_CONTROLS
     ApplicationWindow.qml
     Button.qml
+    DelayButton.qml
     Frame.qml
     Label.qml
     Page.qml
     Pane.qml
+    RoundButton.qml
     ToolButton.qml
 )
 set(FACET_BLUEPRINT_BASE_COMPONENTS
@@ -37,12 +39,17 @@ set(FACET_BLUEPRINT_INPUTS_CONTROLS
     TextArea.qml
     TextField.qml
 )
-# T.SearchField is new in Qt 6.10.
+# T.SearchField is new in Qt 6.10, T.DoubleSpinBox in Qt 6.11.
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
     list(APPEND FACET_BLUEPRINT_INPUTS_CONTROLS SearchField.qml)
 endif()
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.11)
+    list(APPEND FACET_BLUEPRINT_INPUTS_CONTROLS DoubleSpinBox.qml)
+endif()
 set(FACET_BLUEPRINT_INPUTS_COMPONENTS
     ControlGroup.qml
+    EditableText.qml
+    FileInput.qml
     FormGroup.qml
     InputGroup.qml
     SegmentedControl.qml
@@ -50,6 +57,8 @@ set(FACET_BLUEPRINT_INPUTS_COMPONENTS
 set(FACET_BLUEPRINT_INPUTS_INTERNAL
     InputBackground.qml
     InputStepper.qml
+    NumericInputBackground.qml
+    NumericInputText.qml
 )
 
 # Selection: CheckBox, RadioButton, Switch, Slider, ProgressBar, BusyIndicator, ...
@@ -66,6 +75,7 @@ set(FACET_BLUEPRINT_SELECTION_CONTROLS
     Slider.qml
     Switch.qml
     SwitchDelegate.qml
+    Tumbler.qml
 )
 set(FACET_BLUEPRINT_SELECTION_COMPONENTS
 )
@@ -91,6 +101,9 @@ set(FACET_BLUEPRINT_OVERLAYS_CONTROLS
 )
 set(FACET_BLUEPRINT_OVERLAYS_COMPONENTS
     Alert.qml
+    DialogStep.qml
+    HotkeysDialog.qml
+    MultistepDialog.qml
     Toast.qml
     Toaster.qml
 )
@@ -106,6 +119,8 @@ set(FACET_BLUEPRINT_NAVIGATION_CONTROLS
     ScrollIndicator.qml
     ScrollView.qml
     SplitView.qml
+    StackView.qml
+    SwipeDelegate.qml
     TabBar.qml
     TabButton.qml
     ToolBar.qml
@@ -117,30 +132,39 @@ set(FACET_BLUEPRINT_NAVIGATION_COMPONENTS
     NavbarDivider.qml
     NavbarGroup.qml
     NavbarHeading.qml
+    PanelStack.qml
 )
 set(FACET_BLUEPRINT_NAVIGATION_INTERNAL
+    PanelStackView.qml
 )
 
 # Display: Tag, Callout, Card, Section, NonIdealState, EntityTitle, ...
 set(FACET_BLUEPRINT_DISPLAY_CONTROLS
+    GroupBox.qml
 )
 set(FACET_BLUEPRINT_DISPLAY_COMPONENTS
     ButtonStrip.qml
     Callout.qml
     Card.qml
+    CardList.qml
+    CheckboxCard.qml
     Code.qml
     Collapse.qml
+    CompoundTag.qml
     Divider.qml
     EntityTitle.qml
     Heading.qml
     KeyCombo.qml
     NonIdealState.qml
+    RadioCard.qml
     Section.qml
     SectionCard.qml
     Skeleton.qml
+    SwitchCard.qml
     Tag.qml
 )
 set(FACET_BLUEPRINT_DISPLAY_INTERNAL
+    CardBackground.qml
     ComponentKey.qml
     ComponentSegment.qml
 )
@@ -149,6 +173,7 @@ set(FACET_BLUEPRINT_DISPLAY_INTERNAL
 set(FACET_BLUEPRINT_DATA_CONTROLS
     HorizontalHeaderView.qml
     HorizontalHeaderViewDelegate.qml
+    SelectionRectangle.qml
     TableViewDelegate.qml
     TreeViewDelegate.qml
     VerticalHeaderView.qml
@@ -226,7 +251,8 @@ qt_add_qml_module(FacetBlueprint
     VERSION 1.0
     # Controls this style does not implement come from Basic (latest version).
     IMPORTS QtQuick.Controls.Basic
-    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Controls.impl QtQuick.Shapes QtQuick.Effects
+    # QtQuick.Dialogs: FileInput opens the platform's FileDialog.
+    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Controls.impl QtQuick.Shapes QtQuick.Effects QtQuick.Dialogs
     SOURCES
         blueprint.h blueprint.cpp
         blueprinticons.h blueprinticons.cpp
