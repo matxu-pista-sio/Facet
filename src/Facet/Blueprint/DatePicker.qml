@@ -144,7 +144,9 @@ T.Control {
     }
 
     contentItem: Row {
-        layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+        // Positioners follow `mirrored` exactly once, whatever set it.
+        LayoutMirroring.enabled: control.mirrored
+        LayoutMirroring.childrenInherit: true
 
         DateShortcuts {
             id: shortcutMenu

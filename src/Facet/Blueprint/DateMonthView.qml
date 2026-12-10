@@ -63,6 +63,11 @@ Item {
     // react-day-picker: the month is at least 210px wide (240 with week numbers).
     readonly property real __monthWidth: Math.max(__tableWidth, caption.implicitWidth)
 
+    // Positioners (the weekday header, the weeks, the menus) follow `mirrored`
+    // exactly once, whether it comes from LayoutMirroring or not.
+    LayoutMirroring.enabled: mirrored
+    LayoutMirroring.childrenInherit: true
+
     // Each month has a 4px margin on both sides, like .bp6-datepicker .rdp-month.
     implicitWidth: __monthWidth + 8
     implicitHeight: caption.height + 5 + header.height + weeks.height
@@ -182,7 +187,8 @@ Item {
 
         Row {
             id: selects
-            layoutDirection: root.reverseMonthAndYearMenus !== root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+            // Mirrored along with the view (LayoutMirroring below).
+            layoutDirection: root.reverseMonthAndYearMenus ? Qt.RightToLeft : Qt.LeftToRight
             x: {
                 if (root.navigation === "both") {
                     // Menus at the start, buttons at the end.
@@ -268,7 +274,6 @@ Item {
         Row {
             id: header
 
-            layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
 
             Item {
                 visible: root.showWeekNumbers
@@ -305,7 +310,6 @@ Item {
                 delegate: Row {
                     id: week
                     required property var modelData
-                    layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
 
                     Text {
                         visible: root.showWeekNumbers

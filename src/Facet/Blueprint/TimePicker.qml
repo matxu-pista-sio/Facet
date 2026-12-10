@@ -165,6 +165,10 @@ T.Control {
     }
 
     contentItem: Column {
+        // Positioners follow `mirrored` exactly once, whatever set it.
+        LayoutMirroring.enabled: control.mirrored
+        LayoutMirroring.childrenInherit: true
+
         Row {
             visible: control.showArrowButtons
             leftPadding: 1

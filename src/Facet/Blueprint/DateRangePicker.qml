@@ -250,7 +250,9 @@ T.Control {
     }
 
     contentItem: Row {
-        layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+        // Positioners follow `mirrored` exactly once, whatever set it.
+        LayoutMirroring.enabled: control.mirrored
+        LayoutMirroring.childrenInherit: true
 
         DateShortcuts {
             visible: control.__hasShortcuts
@@ -282,7 +284,6 @@ T.Control {
 
             Row {
                 id: calendars
-                layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
 
                 DateMonthView {
                     id: leftView
