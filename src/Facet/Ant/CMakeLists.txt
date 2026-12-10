@@ -205,7 +205,9 @@ set(FACET_ANT_DATA_INTERNAL
     DataCell.qml
     DataDescriptionsCell.qml
     DataEmpty.qml
+    DataHeaderCell.qml
     DataSkeletonBlock.qml
+    DataSorter.qml
 )
 
 # Feedback: Alert, messages, notifications, FloatButton, Layout

@@ -1,27 +1,40 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
 //
-// antd Table for plain JS data: a header row, a scrolling body, and optional
-// selection column, title, footer and empty state.
+// antd Table for plain JS data: a header row with sorters, a scrolling body,
+// and optional selection column, title, footer and empty state.
 //
 //     Table {
 //         columns: [
-//             { title: "Name", key: "name", width: 160 },
-//             { title: "Age", key: "age", width: 80, align: "right" },
+//             { title: "Name", key: "name", width: 160, sorter: true, defaultSortOrder: "ascend" },
+//             { title: "Age", key: "age", width: 80, align: "right", sorter: (a, b) => a.age - b.age },
 //             { title: "Address", key: "address" },                   // shares the rest
 //             { title: "Tags", key: "tags", render: (value, row, index) => value.join(", ") }
 //         ]
 //         rows: [ { name: "John Brown", age: 32, address: "New York No. 1 Lake Park", tags: ["nice"] } ]
-//         rowSelection: true            // checkbox column; read selectedRows (row indexes)
+//         rowSelection: true            // checkbox column; read selectedRows
 //         bordered: true
 //         size: "middle"                // "large" (default), "middle" or "small"
 //         title: "Users"
 //         footer: "3 users"
 //         onRowClicked: (index, row) => console.log(row.name)
+//         onSortChanged: (key, order) => console.log(key, order)
 //     }
 //
 // Columns with a `width` keep it; the others share the remaining width.
 // Give the Table a height smaller than its content to scroll the body
 // under a fixed header. Ant.size Small sets size "small" by default.
+//
+// Sorting: a column with `sorter: true` sorts by its values (numbers
+// numerically, the rest as text); `sorter: (a, b) => ...` compares two rows
+// for the ascending order (antd's `sorter` / `sorter.compare`). Clicking a
+// sortable header cycles through `sortDirections` (column or Table,
+// ["ascend", "descend"] by default) and back to unsorted. The column's
+// `sortOrder` or `defaultSortOrder` gives the initial order; sortKey /
+// sortOrder hold the current one and can be set. Sorting works on a copy:
+// `rows` keeps its order.
+//
+// `index` arguments (render, rowClicked) and selectedRows are indexes into
+// `rows`, so the selection stays with its rows when they are sorted.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
@@ -30,20 +43,43 @@ import Facet.Ant
 Item {
     id: root
 
-    // [{ title, key (or dataIndex), width, align: "left" | "center" | "right", render(value, row, index) }]
+    // [{ title, key (or dataIndex), width, align: "left" | "center" | "right",
+    //    render(value, row, index), sorter, sortOrder, defaultSortOrder, sortDirections }]
     property var columns: []
     // The rows: an array of plain objects, read by each column's key.
     property var rows: []
     property bool bordered: false
     property string size: Ant.size === Ant.Small ? "small" : "large"
     property bool rowSelection: false
-    // Indexes of the selected rows (with rowSelection).
+    // Indexes into `rows` of the selected rows (with rowSelection).
     property var selectedRows: []
     property string title
     property string footer
     property string emptyText: qsTr("No data")
 
+    // The sorted column's key and its order: "ascend", "descend" or "" (none).
+    property string sortKey
+    property string sortOrder
+    // The orders a click cycles through (a column's sortDirections wins).
+    property var sortDirections: ["ascend", "descend"]
+    // Show "Click to sort ascending" (...) over sortable headers.
+    property bool showSorterTooltip: true
+
+    // The rows as shown, sorted: [{ row, index }] (index into `rows`).
+    readonly property var displayRows: {
+        const source = root.rows || []
+        const list = source.map((row, index) => ({ row: row, index: index }))
+        const column = root.__columnOf(root.sortKey)
+        if (column && root.sortOrder.length > 0 && root.__sortable(column)) {
+            const sign = root.sortOrder === "descend" ? -1 : 1
+            list.sort((a, b) => sign * root.__compare(column, a.row, b.row))
+        }
+        return list
+    }
+
     signal rowClicked(int index, var row)
+    // The user changed the sort order ("" when sorting was cancelled).
+    signal sortChanged(string key, string order)
 
     readonly property AntToken __t: Ant.token
     property int __hoveredRow: -1
@@ -67,10 +103,11 @@ Item {
         const share = flexible > 0 ? Math.max(0, (root.width - root.__selectionWidth - fixed) / flexible) : 0
         return cols.map(c => c.width > 0 ? c.width : share)
     }
+    // How many of the shown rows are selected (the header checkbox).
     readonly property int __selectedCount: {
         let n = 0
-        for (let i = 0; i < (root.rows ? root.rows.length : 0); ++i)
-            if (root.selectedRows.indexOf(i) >= 0)
+        for (const entry of root.displayRows)
+            if (root.selectedRows.indexOf(entry.index) >= 0)
                 ++n
         return n
     }
@@ -88,20 +125,107 @@ Item {
         next.sort((a, b) => a - b)
         root.selectedRows = next
     }
+    // Selects or clears the shown rows (antd's header checkbox).
     function selectAll(selected: bool) {
-        root.selectedRows = selected ? root.rows.map((_, i) => i) : []
+        const shown = root.displayRows.map(entry => entry.index)
+        const next = root.selectedRows.filter(i => shown.indexOf(i) < 0)
+        if (selected)
+            next.push(...shown)
+        next.sort((a, b) => a - b)
+        root.selectedRows = next
     }
     function cellText(column: var, row: var, index: int): string {
-        const key = column.key ?? column.dataIndex
-        const value = row ? row[key] : undefined
+        const value = row ? row[root.__keyOf(column)] : undefined
         if (typeof column.render === "function")
             return String(column.render(value, row, index))
         return value === undefined || value === null ? "" : String(value)
     }
+    // Sorts by the column with this key ("" order clears sorting).
+    function sort(key: string, order: string) {
+        root.sortKey = order.length > 0 ? key : ""
+        root.sortOrder = order
+    }
+
     function __alignment(column: var): int {
         return column.align === "right" ? Text.AlignRight
              : column.align === "center" ? Text.AlignHCenter : Text.AlignLeft
     }
+    function __keyOf(column: var): string {
+        if (!column)
+            return ""
+        const key = column.key ?? column.dataIndex
+        return key === undefined || key === null ? "" : String(key)
+    }
+    function __columnOf(key: string): var {
+        if (key.length === 0)
+            return null
+        for (const c of root.columns || [])
+            if (root.__keyOf(c) === key)
+                return c
+        return null
+    }
+    function __sortable(column: var): bool {
+        const s = column ? column.sorter : undefined
+        return s === true || typeof s === "function" || (!!s && typeof s.compare === "function")
+    }
+    function __compare(column: var, a: var, b: var): real {
+        const s = column.sorter
+        if (typeof s === "function")
+            return Number(s(a, b)) || 0
+        if (s && typeof s.compare === "function")
+            return Number(s.compare(a, b)) || 0
+        const key = root.__keyOf(column)
+        const va = a ? a[key] : undefined
+        const vb = b ? b[key] : undefined
+        const emptyA = va === undefined || va === null || va === ""
+        const emptyB = vb === undefined || vb === null || vb === ""
+        if (emptyA || emptyB)
+            return emptyA === emptyB ? 0 : emptyA ? -1 : 1
+        if (typeof va === "number" && typeof vb === "number")
+            return va - vb
+        return String(va).localeCompare(String(vb))
+    }
+    function __directions(column: var): var {
+        const d = column && Array.isArray(column.sortDirections) ? column.sortDirections : root.sortDirections
+        return d && d.length > 0 ? d : ["ascend", "descend"]
+    }
+    function __orderOf(column: var): string {
+        return root.__keyOf(column) === root.sortKey ? root.sortOrder : ""
+    }
+    // antd's nextSortDirection: the next direction, then back to unsorted.
+    function __nextOrder(column: var): string {
+        const directions = root.__directions(column)
+        const current = root.__orderOf(column)
+        if (current.length === 0)
+            return directions[0]
+        const i = directions.indexOf(current)
+        return i >= 0 && i + 1 < directions.length ? directions[i + 1] : ""
+    }
+    function __toggleSort(column: var) {
+        const key = root.__keyOf(column)
+        const order = root.__nextOrder(column)
+        root.sort(key, order)
+        root.sortChanged(key, order)
+    }
+    // The initial sort from the columns' sortOrder (wins) or defaultSortOrder.
+    function __initSort() {
+        let fallback = null
+        for (const c of root.columns || []) {
+            if (!root.__sortable(c))
+                continue
+            if (c.sortOrder !== undefined) {
+                root.sort(root.__keyOf(c), c.sortOrder ? String(c.sortOrder) : "")
+                return
+            }
+            if (!fallback && c.defaultSortOrder)
+                fallback = c
+        }
+        if (fallback && root.sortKey.length === 0)
+            root.sort(root.__keyOf(fallback), String(fallback.defaultSortOrder))
+    }
+
+    onColumnsChanged: __initSort()
+    Component.onCompleted: __initSort()
 
     ColumnLayout {
         id: layout
@@ -150,7 +274,7 @@ Item {
             id: headerRow
             Layout.fillWidth: true
 
-            // Selection header: select all / none.
+            // Selection header: select all / none of the shown rows.
             Item {
                 visible: root.rowSelection
                 width: root.__selectionWidth
@@ -169,43 +293,35 @@ Item {
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: -root.__t.lineWidth / 2
                     checkable: false
-                    enabled: root.rows.length > 0
+                    enabled: root.displayRows.length > 0
                     checkState: root.__selectedCount === 0 ? Qt.Unchecked
-                              : root.__selectedCount === root.rows.length ? Qt.Checked : Qt.PartiallyChecked
-                    onClicked: root.selectAll(root.__selectedCount < root.rows.length)
+                              : root.__selectedCount === root.displayRows.length ? Qt.Checked : Qt.PartiallyChecked
+                    onClicked: root.selectAll(root.__selectedCount < root.displayRows.length)
                 }
             }
 
             Repeater {
                 model: root.columns
-                delegate: Item {
+                delegate: DataHeaderCell {
                     id: headerCell
                     required property var modelData
                     required property int index
                     width: root.__widths[index] ?? 0
-                    height: root.__rowHeight
-
-                    DataCell {
-                        anchors.fill: parent
-                        token: root.__t
-                        header: true
-                        column: headerCell.index + (root.rowSelection ? 1 : 0)
-                        columns: root.__cellCount
-                        bordered: root.bordered
-                        rounded: root.title.length === 0
-                    }
-                    Text {
-                        anchors.fill: parent
-                        anchors.leftMargin: root.__padH
-                        anchors.rightMargin: root.__padH
-                        anchors.bottomMargin: root.__t.lineWidth
-                        verticalAlignment: Text.AlignVCenter
-                        horizontalAlignment: root.__alignment(headerCell.modelData)
-                        text: headerCell.modelData.title ?? ""
-                        font.pixelSize: root.__t.fontSize
-                        font.weight: root.__t.fontWeightStrong
-                        color: root.__t.colorTextHeading
-                        elide: Text.ElideRight
+                    token: root.__t
+                    column: modelData
+                    cellIndex: index + (root.rowSelection ? 1 : 0)
+                    cellCount: root.__cellCount
+                    bordered: root.bordered
+                    rounded: root.title.length === 0
+                    padH: root.__padH
+                    rowHeight: root.__rowHeight
+                    sortOrder: root.__orderOf(modelData)
+                    nextSortOrder: root.__nextOrder(modelData)
+                    sortDirections: root.__directions(modelData)
+                    showSorterTooltip: root.showSorterTooltip
+                    onClicked: {
+                        if (headerCell.sortable)
+                            root.__toggleSort(headerCell.modelData)
                     }
                 }
             }
@@ -214,35 +330,37 @@ Item {
         // ---- Body.
         ListView {
             id: body
-            visible: root.rows.length > 0
+            visible: root.displayRows.length > 0
             Layout.fillWidth: true
             Layout.fillHeight: true
             implicitHeight: contentHeight
             clip: true
             interactive: contentHeight > height
             boundsBehavior: Flickable.StopAtBounds
-            model: root.rows
+            model: root.displayRows
 
             delegate: Item {
                 id: rowItem
                 required property var modelData
-                required property int index
+                // The index into `rows`.
+                readonly property int sourceIndex: modelData.index
+                readonly property var row: modelData.row
                 width: ListView.view.width
                 height: root.__rowHeight
 
-                readonly property bool __selected: root.isSelected(index)
-                readonly property bool __hovered: root.__hoveredRow === index
+                readonly property bool __selected: root.isSelected(sourceIndex)
+                readonly property bool __hovered: root.__hoveredRow === sourceIndex
 
                 HoverHandler {
                     onHoveredChanged: {
                         if (hovered)
-                            root.__hoveredRow = rowItem.index
-                        else if (root.__hoveredRow === rowItem.index)
+                            root.__hoveredRow = rowItem.sourceIndex
+                        else if (root.__hoveredRow === rowItem.sourceIndex)
                             root.__hoveredRow = -1
                     }
                 }
                 TapHandler {
-                    onTapped: root.rowClicked(rowItem.index, rowItem.modelData)
+                    onTapped: root.rowClicked(rowItem.sourceIndex, rowItem.row)
                 }
 
                 Row {
@@ -253,7 +371,7 @@ Item {
                         DataCell {
                             anchors.fill: parent
                             token: root.__t
-                            row: rowItem.index
+                            row: rowItem.sourceIndex
                             column: 0
                             columns: root.__cellCount
                             bordered: root.bordered
@@ -265,7 +383,7 @@ Item {
                             anchors.verticalCenterOffset: -root.__t.lineWidth / 2
                             checkable: false
                             checked: rowItem.__selected
-                            onClicked: root.setSelected(rowItem.index, !rowItem.__selected)
+                            onClicked: root.setSelected(rowItem.sourceIndex, !rowItem.__selected)
                         }
                     }
 
@@ -281,12 +399,14 @@ Item {
                             DataCell {
                                 anchors.fill: parent
                                 token: root.__t
-                                row: rowItem.index
+                                row: rowItem.sourceIndex
                                 column: cell.index + (root.rowSelection ? 1 : 0)
                                 columns: root.__cellCount
                                 bordered: root.bordered
                                 hovered: rowItem.__hovered
                                 selected: rowItem.__selected
+                                sortActive: root.sortOrder.length > 0
+                                            && root.__keyOf(cell.modelData) === root.sortKey
                             }
                             Text {
                                 anchors.fill: parent
@@ -295,7 +415,7 @@ Item {
                                 anchors.bottomMargin: root.__t.lineWidth
                                 verticalAlignment: Text.AlignVCenter
                                 horizontalAlignment: root.__alignment(cell.modelData)
-                                text: root.cellText(cell.modelData, rowItem.modelData, rowItem.index)
+                                text: root.cellText(cell.modelData, rowItem.row, rowItem.sourceIndex)
                                 font.pixelSize: root.__t.fontSize
                                 color: root.__t.colorText
                                 elide: Text.ElideRight
@@ -308,7 +428,7 @@ Item {
 
         // ---- Empty state: one cell across the table.
         Item {
-            visible: root.rows.length === 0
+            visible: root.displayRows.length === 0
             Layout.fillWidth: true
             implicitHeight: empty.implicitHeight + 2 * root.__padV + root.__t.lineWidth
 

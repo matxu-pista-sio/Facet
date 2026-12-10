@@ -24,6 +24,17 @@ AntGalleryPage {
         { name: "Jim Green", age: 42, address: "London No. 1 Lake Park" },
         { name: "Joe Black", age: 32, address: "Sydney No. 1 Lake Park" }
     ]
+    readonly property var sortColumns: [
+        { title: "Name", key: "name", width: 200, sorter: true, defaultSortOrder: "ascend" },
+        { title: "Age", key: "age", width: 120, sorter: (a, b) => a.age - b.age },
+        { title: "Address", key: "address" }
+    ]
+    readonly property var sortRows: [
+        { name: "John Brown", age: 32, address: "New York No. 1 Lake Park" },
+        { name: "Jim Green", age: 42, address: "London No. 1 Lake Park" },
+        { name: "Joe Black", age: 28, address: "Sydney No. 1 Lake Park" },
+        { name: "Jim Red", age: 36, address: "London No. 2 Lake Park" }
+    ]
 
     AntExample {
         title: "Table"
@@ -60,6 +71,34 @@ AntGalleryPage {
                 columns: page.userColumns
                 rows: []
                 size: "middle"
+            }
+        }
+    }
+
+    AntExample {
+        title: "Table: sorting"
+        description: "sorter: true sorts a column by its values, sorter: (a, b) => ... with a comparator; "
+                   + "defaultSortOrder sets the first order. Clicking a header cycles ascend, descend and off; "
+                   + "the sorted column is tinted and the selection follows its rows."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.sortRows
+            }
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.sortRows
+                size: "small"
+                bordered: true
+                rowSelection: true
+                selectedRows: [1]
+                sortKey: "age"
+                sortOrder: "descend"
             }
         }
     }
