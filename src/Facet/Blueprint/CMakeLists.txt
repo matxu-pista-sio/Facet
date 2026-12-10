@@ -170,6 +170,7 @@ set(FACET_BLUEPRINT_DATES_CONTROLS
 set(FACET_BLUEPRINT_DATES_COMPONENTS
     DateInput.qml
     DatePicker.qml
+    DateRangeInput.qml
     DateRangePicker.qml
     TimePicker.qml
 )
