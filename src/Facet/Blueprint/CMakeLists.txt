@@ -168,12 +168,15 @@ set(FACET_BLUEPRINT_DATES_CONTROLS
     WeekNumberColumn.qml
 )
 set(FACET_BLUEPRINT_DATES_COMPONENTS
+    DateInput.qml
     DatePicker.qml
+    DateRangePicker.qml
     TimePicker.qml
 )
 set(FACET_BLUEPRINT_DATES_INTERNAL
     DateDay.qml
     DateMonthView.qml
+    DatePopover.qml
     DateShortcuts.qml
     DateUtils.js
 )
