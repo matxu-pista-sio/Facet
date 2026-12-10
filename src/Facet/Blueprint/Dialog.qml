@@ -66,7 +66,11 @@ T.Dialog {
     header: Rectangle {
         visible: control.title.length > 0
         implicitHeight: 40
-        implicitWidth: headerRow.implicitWidth + 20
+        // From implicit sizes: the title fills the row, so the row's own
+        // width would keep the dialog at any width it once had.
+        implicitWidth: 16 + 4 + (control.iconName.length > 0 ? Tokens.iconSize + headerRow.spacing : 0)
+                       + titleText.implicitWidth
+                       + (closeButton.visible ? closeButton.implicitWidth + headerRow.spacing : 0)
         color: control.__t.dialogHeader
         topLeftRadius: Tokens.radius
         topRightRadius: Tokens.radius
@@ -95,6 +99,7 @@ T.Dialog {
                 color: control.__t.icon
             }
             Text {
+                id: titleText
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - x - (closeButton.visible ? closeButton.width + parent.spacing : 0)
                 text: control.title

@@ -9,7 +9,7 @@ import Facet.Gallery
 GalleryPage {
     id: page
     title: "Overlays"
-    description: "Menu, Popup (Blueprint Popover), ToolTip, Dialog and Drawer. Popups inherit "
+    description: "Menu, Popup (Blueprint Popover), ToolTip, Dialog, HotkeysDialog and Drawer. Popups inherit "
                + "Blueprint.theme from the item they belong to. The examples below are pinned open; "
                + "the buttons open real, interactive ones."
 
@@ -196,6 +196,47 @@ GalleryPage {
                 onClicked: drawer.open()
             }
         }
+    }
+
+    Example {
+        title: "HotkeysDialog"
+        description: "Blueprint's keyboard shortcut dialog: hotkeys grouped under headings, global ones first. "
+                   + "Press ? (or the button) to open a real one."
+
+        Stage {
+            id: hotkeysStage
+            width: 520
+            height: 330
+            HotkeysDialog {
+                visible: hotkeysStage.inView
+                modal: false
+                closePolicy: Popup.NoAutoClose
+                hotkeys: page.hotkeys
+            }
+        }
+
+        Button {
+            text: "Keyboard shortcuts"
+            icon.name: "key-command"
+            onClicked: hotkeysDialog.open()
+        }
+    }
+
+    readonly property var hotkeys: [
+        { combo: "shift+?", label: "Show keyboard shortcuts", global: true },
+        { combo: "mod+k", label: "Search", global: true },
+        { combo: "mod+s", label: "Save", group: "Editor" },
+        { combo: "mod+shift+z", label: "Redo", group: "Editor" }
+    ]
+
+    HotkeysDialog {
+        id: hotkeysDialog
+        anchors.centerIn: Overlay.overlay
+        hotkeys: page.hotkeys
+    }
+    Shortcut {
+        sequence: "?"
+        onActivated: hotkeysDialog.open()
     }
 
     // Keep the page as the dialog's parent (so it follows the page's theme)
