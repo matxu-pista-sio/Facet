@@ -240,8 +240,13 @@ set(FACET_ANT_DATES_INTERNAL
 set(FACET_ANT_SELECT_CONTROLS
 )
 set(FACET_ANT_SELECT_COMPONENTS
+    Select.qml
 )
 set(FACET_ANT_SELECT_INTERNAL
+    SelectOption.qml
+    SelectPopup.qml
+    SelectSuffix.qml
+    SelectTag.qml
 )
 
 # Color: ColorPicker
