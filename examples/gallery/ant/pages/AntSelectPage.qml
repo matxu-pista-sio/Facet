@@ -21,6 +21,15 @@ AntGalleryPage {
         { label: "Amy", value: "amy" }
     ]
     readonly property var letters: "a10 b11 c12 d13 e14 f15 g16 h17 i18 j19 k20 l21 m22".split(" ")
+    readonly property var residences: [
+        { value: "zhejiang", label: "Zhejiang", children: [
+            { value: "hangzhou", label: "Hangzhou", children: [
+                { value: "xihu", label: "West Lake" },
+                { value: "xiasha", label: "Xia Sha", disabled: true } ] } ] },
+        { value: "jiangsu", label: "Jiangsu", children: [
+            { value: "nanjing", label: "Nanjing", children: [ { value: "zhonghuamen", label: "Zhong Hua Men" } ] } ] },
+        { value: "disabled", label: "Disabled", disabled: true }
+    ]
     readonly property var groups: [
         { label: "Manager", options: [ { label: "Jack", value: "jack" }, { label: "Lucy", value: "lucy" } ] },
         { label: "Engineer", options: [ { label: "Chloe", value: "chloe" }, { label: "Amy", value: "amy" } ] }
@@ -110,6 +119,26 @@ AntGalleryPage {
             options: []
             onSearched: text => mirror.options = text.length > 0 ? [text, text + text, text + text + text] : []
         }
+    }
+
+    AntExample {
+        title: "Cascader"
+        description: "Picks a path through nested options, one column per level. The first one opens columns on "
+                   + "hover (expandTrigger: \"hover\"), the second accepts any level (changeOnSelect), the third "
+                   + "searches the paths (showSearch)."
+        Item {
+            implicitWidth: 260
+            implicitHeight: 230
+            Cascader {
+                width: 260
+                options: page.residences
+                value: ["zhejiang", "hangzhou", "xihu"]
+                expandTrigger: "hover"
+                open: true
+            }
+        }
+        Cascader { width: 200; options: page.residences; placeholder: "Any level"; changeOnSelect: true }
+        Cascader { width: 200; options: page.residences; placeholder: "Search"; showSearch: true }
     }
 
     AntExample {

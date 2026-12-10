@@ -241,9 +241,11 @@ set(FACET_ANT_SELECT_CONTROLS
 )
 set(FACET_ANT_SELECT_COMPONENTS
     AutoComplete.qml
+    Cascader.qml
     Select.qml
 )
 set(FACET_ANT_SELECT_INTERNAL
+    CascaderColumn.qml
     selectoptions.js
     SelectOption.qml
     SelectPopup.qml

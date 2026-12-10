@@ -401,20 +401,29 @@ T.Control {
         }
     }
 
-    onOpenChanged: {
-        if (open) {
-            // Start on the selected option (single) or the first option.
-            let start = -1
-            if (!__multiple && __hasValue) {
-                for (let i = 0; i < __rows.length; ++i) {
-                    if (__rows[i].kind === "option" && __rows[i].value === __values[0])
-                        start = i
-                }
+    // Start on the selected option (single) or the first option.
+    function __activateStart() {
+        let start = -1
+        if (!control.__multiple && control.__hasValue) {
+            for (let i = 0; i < control.__rows.length; ++i) {
+                if (control.__rows[i].kind === "option" && control.__rows[i].value === control.__values[0])
+                    start = i
             }
-            __setActive(start >= 0 ? start : __firstEnabled())
-        } else if (!__multiple || !__hasFocus) {
-            __setSearch("")
         }
+        control.__setActive(start >= 0 ? start : control.__firstEnabled())
+    }
+
+    onOpenChanged: {
+        if (open)
+            __activateStart()
+        else if (!__multiple || !__hasFocus)
+            __setSearch("")
+        __syncPopup()
+    }
+    // `open: true` may be set before `options` and `value` during creation.
+    Component.onCompleted: {
+        if (open)
+            __activateStart()
         __syncPopup()
     }
     on__PopupHasContentChanged: __syncPopup()
