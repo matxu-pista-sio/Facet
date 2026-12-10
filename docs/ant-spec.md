@@ -837,4 +837,88 @@ _Section 13: to be measured._
 
 ## 14. ColorPicker and the remaining Qt Quick Controls
 
-_Section 14: to be measured._
+Measured with antd 6.7.2 rendered client-side (the panels open only after mount, so SSR shows the
+trigger alone): `ColorPicker` triggers, `ColorPicker._InternalPanelDoNotUseOrYouWillBeFired` panels,
+`TimePicker` panel columns, `Card`, `InputNumber`. Light | dark.
+
+### 14.1 ColorPicker trigger (`div.ant-color-picker-trigger`)
+* `min-width = min-height = controlHeight` (**32**; SM **24**, LG **40**), radius 6 (SM 4, LG 8),
+  **1 px colorBorder**, bg **colorBgElevated** (#fff | #1f1f1f), padding `paddingXXS − lineWidth`
+  (**3**), so the swatch sits at (4, 4). `align-items: flex-start`, `transition all motionDurationMid`.
+* Swatch (`.ant-color-picker-color-block`): **controlHeightSM 24** (SM controlHeightXS **16**,
+  LG controlHeight **32**), radius borderRadiusSM 4 (SM borderRadiusXS 2, LG borderRadius 6),
+  `box-shadow: inset 0 0 1px colorTextQuaternary`, over a checkerboard
+  (`conic-gradient(colorFillSecondary 25%, transparent 25% 50%, colorFillSecondary 50% 75%,
+  transparent 75%)`, `background-size 50% 50%`: squares a quarter of the swatch). Inner block: the
+  color plus `inset 0 0 0 1px colorFillSecondary`.
+* Hover: border **colorPrimaryHover**. Open (`-trigger-active`): border **colorPrimary** +
+  `0 0 0 2px controlOutline` (#0591ff/10%). Status error / warning: border colorError /
+  colorWarning, hover colorErrorHover / colorWarningHover, open + colorErrorOutline /
+  colorWarningOutline. Disabled: bg **colorBgContainerDisabled** (#000/4% | #fff/8%), text
+  colorTextDisabled.
+* `showText`: 14 px colorText (LG 16; SM line-height 16), margin-left **marginXS 8**, margin-right
+  **5** (marginXS − (paddingXXS − lineWidth)); "#1677FF" → 101 px wide trigger. Texts: hex
+  `#1677FF`, translucent `#1677FF,50%` (`hex.slice(0,7) + "," + round(a·100) + "%"`); rgb
+  `rgb(22,119,255)` / `rgba(22,119,255,0.5)`; hsb `hsb(215, 91%, 100%)` /
+  `hsba(215, 91%, 100%, 0.50)`; cleared `Transparent`.
+* Cleared (`.ant-color-picker-clear`): same size and radius as the swatch, 1 px **colorSplit**
+  border (hover colorBorder), overflow hidden, `::after` a **2 px red6** line (#f5222d | #d32029)
+  40 px long, `right −1, top −1`, rotated −45° about `calc(100% − 1px) 1px`: the diagonal from
+  the top-right corner.
+
+### 14.2 ColorPicker panel (Popover, `.ant-color-picker-inner-content`)
+* Popover surface: padding **12**, radius borderRadiusLG 8, colorBgElevated, the popover drop
+  shadows and arrow; `placement bottomLeft` (arrow 12 px in), `trigger click`.
+* Content column **234** wide (colorPickerWidth): optional operation bar (allowClear): 24 px clear
+  swatch at the trailing end, margin-bottom **marginXS 8**.
+* Palette: **234 × controlHeightLG·4 (160)**, radius borderRadiusSM 4, overflow hidden; bg the
+  pure hue, `linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, transparent)`,
+  `inset 0 0 1px colorTextQuaternary`. Handle **16 px**, `border 2px (lineWidthBold) solid
+  colorBgElevated`, bg the color (with alpha), `box-shadow inset 0 0 1px colorTextQuaternary,
+  0 0 0 1px colorFillSecondary`; centred on (s·w, (1 − b)·h) and clipped at the edges.
+  margin-bottom **marginSM 12**.
+* Sliders + preview row (gap marginSM 12, margin-bottom 12): sliders column **194** wide,
+  `justify-content space-between` (centre when disabledAlpha); preview swatch **28** (2·8 + 12),
+  radius 4, checkerboard 7 px squares.
+* Slider (antd Slider restyled): rail **8** high, radius 4, `inset 0 0 1px colorTextQuaternary`;
+  hue `linear-gradient(90deg, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%)`,
+  alpha `linear-gradient(90deg, transparent, <color opaque>)` over a 4 px checkerboard. Handle: an
+  8 px dot of the handle color (hue: the pure hue; alpha: the color) inside a **12 px** ring
+  (`::after`: border 2 colorBgElevated, `inset 0 0 1px colorTextQuaternary, 0 0 0 1px
+  colorFillSecondary`), 16 px hover target; focus: outer line **colorPrimaryActive**. Hue steps 1°,
+  alpha 1 %.
+* Inputs row (height controlHeightSM 24): format select (borderless, padding 0, **12 px**
+  text, line 24, DownOutlined 12 px colorTextQuaternary 4 px after the text, margin-right 8;
+  dropdown 68 px, bottomRight, options HEX / HSB / RGB at 12/20), then the field(s) (flex 1), then
+  the alpha input (**44**, margin-left 4, `NN%`).
+  * Hex: small Input, padding 0 8, prefix `#` 14 px colorTextPlaceholder + 4, text 12 px
+    uppercase; keeps six digits (eight pasted digits carry alpha); a valid value applies at once
+    with alpha 100 %.
+  * RGB / HSB: three small InputNumbers, gap 4, 12/20, input padding-left 4, handlers **16** wide;
+    R/G/B 0–255, H 0–360, S/B 0–100 `%`.
+* Presets: divider (1 px colorSplit, margin 12 0 8), then a ghost Collapse, groups gap 4. Header
+  height fontHeightSM 20: RightOutlined 12 px colorTextQuaternary (rotated 90° when open), label
+  12/20 colorText at x 28. Body padding 8 0; swatches **24**, gap 6 (8 per row), radius 4; hover
+  `::before` 28 px ring, radius borderRadius 6, 1 px **colorFill**; checked: the checkbox tick
+  (24/13·5 × 24/13·8, 2 px, white, `rgba(0,0,0,.45)` on bright colors (isBright)), scaled in
+  with motionEaseOutBack. Empty group: "Empty" 12 px colorTextQuaternary.
+* Behaviour: dragging from a cleared value brings alpha back to 100 % (hue drag: s = b = 100 %;
+  alpha drag: red); `onChange(color, css)` on every change (css = rgb string),
+  `onChangeComplete` on release / input / preset.
+
+### 14.3 Remaining Qt Quick Controls
+* **DoubleSpinBox** = InputNumber (§4.3), sharing SpinBox's code (InputNumberStyle /
+  InputNumberText / InputNumberHandler).
+* **GroupBox** = Card with a title: 1 px colorBorderSecondary, radius 8, colorBgContainer; head
+  **headerHeight = fontSizeLG·lineHeightLG + 2·padding = 56** including its 1 px bottom rule,
+  `margin-bottom −1` (the body overlaps the rule), padding 0 24, title 16 / 600 colorTextHeading;
+  body padding **24**. Small: head **38** (fontSize·lineHeight + 2·paddingXS), padding 0 12,
+  title 14; body **12**. 300 px card with two lines: 149 high.
+* **Tumbler** = TimePicker panel column: width **56** (controlHeightLG·1.4), cells **28** high
+  inset 4 (48 wide), radius borderRadiusSM 4, 14/28 colorText centred; selected cell bg
+  **controlItemBgActive** (#e6f4ff | #15325b), hover controlItemBgHover, `transition background
+  motionDurationMid`.
+* **DelayButton**, **SwipeDelegate**: no antd counterpart. DelayButton draws Button (§3) with a
+  colorPrimary (danger colorError; primary type colorPrimaryActive) fill growing from the leading
+  edge, label colorTextLightSolid over it. SwipeDelegate draws ItemDelegate's menu row on an
+  opaque colorBgContainer so the swipe actions stay hidden.

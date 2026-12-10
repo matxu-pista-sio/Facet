@@ -9,8 +9,8 @@ import Facet.Gallery
 AntGalleryPage {
     id: page
     title: "Inputs"
-    description: "TextField, TextArea, SpinBox, ComboBox and SearchField from QtQuick.Controls, drawn as antd Input, "
-               + "TextArea, InputNumber, Select and Input.Search. Ant.variant picks Outlined, Filled, Borderless or "
+    description: "TextField, TextArea, SpinBox, DoubleSpinBox, ComboBox, SearchField and Tumbler from QtQuick.Controls, drawn as "
+               + "antd Input, TextArea, InputNumber, Select and Input.Search. Ant.variant picks Outlined, Filled, Borderless or "
                + "Underlined, Ant.status Error or Warning, Ant.size the height. Input adds affixes, addons, clear, "
                + "count and password; FormItem and SpaceCompact arrange fields like antd Form.Item and Space.Compact."
 
@@ -204,6 +204,42 @@ AntGalleryPage {
         SpinBox { from: 1; to: 10; value: 3; Ant.variant: Ant.Filled }
         SpinBox { from: 1; to: 10; value: 3; Ant.status: Ant.Error }
         SpinBox { from: 1; to: 10; value: 3; enabled: false }
+    }
+
+    AntExample {
+        title: "InputNumber with decimals"
+        description: "DoubleSpinBox (Qt 6.11) is drawn the same way; decimals and stepSize set the precision."
+        DoubleSpinBox { from: 0; to: 10; stepSize: 0.1; decimals: 1; value: 3.5 }
+        DoubleSpinBox { value: 1.0002; decimals: 4; stepSize: 0.0001; to: 10; width: 200 }
+        DoubleSpinBox { from: 0; to: 100; stepSize: 0.5; decimals: 1; value: 12.5; Ant.size: Ant.Large }
+        DoubleSpinBox { from: 0; to: 100; stepSize: 0.5; decimals: 1; value: 12.5; Ant.size: Ant.Small }
+        DoubleSpinBox { from: 0; to: 100; stepSize: 0.5; decimals: 1; value: 12.5; Ant.variant: Ant.Filled }
+        DoubleSpinBox { from: 0; to: 100; decimals: 2; value: 99.99; enabled: false }
+    }
+
+    AntExample {
+        title: "Tumbler"
+        description: "Tumbler takes the look of the TimePicker panel's columns: 28px cells, the current row on "
+                   + "controlItemBgActive, a hover highlight. Click a cell or flick the column."
+        Rectangle {
+            implicitWidth: times.implicitWidth + 8
+            implicitHeight: times.implicitHeight + 8
+            radius: page.Ant.token.borderRadiusLG
+            color: page.Ant.token.colorBgElevated
+            border.width: page.Ant.token.lineWidth
+            border.color: page.Ant.token.colorBorderSecondary
+            Row {
+                id: times
+                anchors.centerIn: parent
+                Tumbler { model: 24; currentIndex: 12 }
+                Rectangle { width: page.Ant.token.lineWidth; height: parent.height; color: page.Ant.token.colorSplit }
+                Tumbler { model: 60; currentIndex: 8 }
+                Rectangle { width: page.Ant.token.lineWidth; height: parent.height; color: page.Ant.token.colorSplit }
+                Tumbler { model: 60; currentIndex: 23 }
+            }
+        }
+        Tumbler { model: ["AM", "PM"]; visibleItemCount: 3 }
+        Tumbler { model: 10; enabled: false }
     }
 
     AntExample {

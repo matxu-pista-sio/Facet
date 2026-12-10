@@ -15,6 +15,7 @@
 set(FACET_ANT_BASE_CONTROLS
     ApplicationWindow.qml
     Button.qml
+    DelayButton.qml
     Frame.qml
     Label.qml
     Page.qml
@@ -41,10 +42,15 @@ set(FACET_ANT_INPUTS_CONTROLS
     SpinBox.qml
     TextArea.qml
     TextField.qml
+    Tumbler.qml
 )
 # T.SearchField's placeholderText / selectTextByMouse are new in Qt 6.12.
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.12)
     list(APPEND FACET_ANT_INPUTS_CONTROLS SearchField.qml)
+endif()
+# T.DoubleSpinBox is new in Qt 6.11.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.11)
+    list(APPEND FACET_ANT_INPUTS_CONTROLS DoubleSpinBox.qml)
 endif()
 set(FACET_ANT_INPUTS_COMPONENTS
     FormItem.qml
@@ -57,6 +63,8 @@ set(FACET_ANT_INPUTS_INTERNAL
     InputColors.qml
     InputDropdown.qml
     InputNumberHandler.qml
+    InputNumberStyle.qml
+    InputNumberText.qml
     InputOption.qml
 )
 
@@ -152,6 +160,8 @@ set(FACET_ANT_NAVIGATION_INTERNAL
 
 # Display: Typography, Divider, Tag, Badge, Avatar, Card, Statistic, Empty, Result
 set(FACET_ANT_DISPLAY_CONTROLS
+    GroupBox.qml
+    SwipeDelegate.qml
 )
 set(FACET_ANT_DISPLAY_COMPONENTS
     Avatar.qml
@@ -248,8 +258,19 @@ set(FACET_ANT_SELECT_INTERNAL
 set(FACET_ANT_COLOR_CONTROLS
 )
 set(FACET_ANT_COLOR_COMPONENTS
+    ColorPicker.qml
 )
 set(FACET_ANT_COLOR_INTERNAL
+    ColorChecker.qml
+    ColorFormatSelect.qml
+    ColorHandle.qml
+    ColorModel.qml
+    ColorPalette.qml
+    ColorPanel.qml
+    ColorPresets.qml
+    ColorSlider.qml
+    ColorStepper.qml
+    ColorSwatch.qml
 )
 
 set(FACET_ANT_AREAS BASE INPUTS SELECTION OVERLAYS NAVIGATION DISPLAY DATA FEEDBACK DATES SELECT COLOR)

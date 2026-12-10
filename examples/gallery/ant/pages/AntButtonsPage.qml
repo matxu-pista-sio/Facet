@@ -9,7 +9,7 @@ import Facet.Gallery
 AntGalleryPage {
     id: page
     title: "Buttons"
-    description: "Button, ToolButton and RoundButton from QtQuick.Controls, drawn as antd buttons. "
+    description: "Button, ToolButton, RoundButton and DelayButton from QtQuick.Controls, drawn as antd buttons. "
                + "Set Ant.type (Primary, Default, Dashed, Text, Link), Ant.danger, Ant.ghost, Ant.shape, "
                + "Ant.size and Ant.loading; icon.name takes any Ant icon name. Click a button to see the wave."
 
@@ -123,5 +123,18 @@ AntGalleryPage {
         Button { text: "highlighted"; highlighted: true }
         Button { text: "flat"; flat: true }
         Button { text: "Checkable"; checkable: true; icon.name: "PushpinOutlined" }
+    }
+
+    AntExample {
+        title: "DelayButton"
+        description: "Qt's hold-to-confirm button, drawn as an antd Button that fills while it is held "
+                   + "(antd has none). Once full it fires activated() and stays checked; click it again to reset."
+        DelayButton { text: "Hold to confirm" }
+        DelayButton { text: "Hold to publish"; Ant.type: Ant.Primary; icon.name: "CloudUploadOutlined" }
+        DelayButton { text: "Hold to delete"; delay: 1500; Ant.danger: true; icon.name: "DeleteOutlined" }
+        DelayButton { text: "60% held"; progress: 0.6 }
+        DelayButton { text: "60% held"; progress: 0.6; Ant.type: Ant.Primary }
+        DelayButton { text: "Small"; Ant.size: Ant.Small }
+        DelayButton { text: "Disabled"; enabled: false }
     }
 }
