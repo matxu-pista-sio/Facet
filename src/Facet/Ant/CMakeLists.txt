@@ -235,6 +235,7 @@ set(FACET_ANT_DATES_CONTROLS
     WeekNumberColumn.qml
 )
 set(FACET_ANT_DATES_COMPONENTS
+    CalendarView.qml
     DatePicker.qml
     RangePicker.qml
     TimePicker.qml

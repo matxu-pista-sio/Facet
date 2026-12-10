@@ -49,6 +49,8 @@ Item {
     property real bodyPaddingHorizontal: -1
     property real contentHeight: -1
     property real weekdayHeight: __rowHeight
+    // Two-digit days ("01"), like antd's Calendar.
+    property bool padDays
 
     // The cell under the pointer (or null), for hover previews.
     readonly property var hoverDate: __hoverDate
@@ -330,7 +332,7 @@ Item {
                     height: days.rowHeight
                     token: root.token
                     mirrored: root.mirrored
-                    text: date.getDate()
+                    text: (root.padDays && date.getDate() < 10 ? "0" : "") + date.getDate()
                     inView: date.getMonth() === root.viewDate.getMonth()
                     today: root.math.same(date, root.today, "date")
                     disabled: root.__isDisabled(date)
