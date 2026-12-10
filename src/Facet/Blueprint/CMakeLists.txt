@@ -173,8 +173,17 @@ set(FACET_BLUEPRINT_DATES_INTERNAL
 set(FACET_BLUEPRINT_SELECT_CONTROLS
 )
 set(FACET_BLUEPRINT_SELECT_COMPONENTS
+    MultiSelect.qml
+    Omnibar.qml
+    Select.qml
+    Suggest.qml
+    TagInput.qml
 )
 set(FACET_BLUEPRINT_SELECT_INTERNAL
+    SelectMenu.qml
+    SelectMenuItem.qml
+    SelectPopup.qml
+    SelectQueryList.qml
 )
 
 set(FACET_BLUEPRINT_AREAS BASE INPUTS SELECTION OVERLAYS NAVIGATION DISPLAY DATA DATES SELECT)
