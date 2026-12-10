@@ -18,11 +18,21 @@
 //         footer: "3 users"
 //         onRowClicked: (index, row) => console.log(row.name)
 //         onSortChanged: (key, order) => console.log(key, order)
+//         pagination: { pageSize: 5 }   // false: no pager
 //     }
 //
 // Columns with a `width` keep it; the others share the remaining width.
 // Give the Table a height smaller than its content to scroll the body
 // under a fixed header. Ant.size Small sets size "small" by default.
+//
+// Pagination: like antd, the Table pages its rows by default, 10 per page,
+// with a Pagination 16px below it on the right (small for "small" and
+// "middle" tables); it is hidden while there are no rows. `pagination`
+// takes false or { pageSize, current, showSizeChanger, pageSizeOptions,
+// showQuickJumper, showTotal, simple, hideOnSinglePage, size, position:
+// "bottomRight" | "bottomCenter" | "bottomLeft" | "topRight" | ... }.
+// currentPage and pageSize hold the current page; pageChanged(page,
+// pageSize) reports the user's changes.
 //
 // Sorting: a column with `sorter: true` sorts by its values (numbers
 // numerically, the rest as text); `sorter: (a, b) => ...` compares two rows
@@ -65,6 +75,11 @@ Item {
     // Show "Click to sort ascending" (...) over sortable headers.
     property bool showSorterTooltip: true
 
+    // false, or the Pagination settings (see above).
+    property var pagination: ({})
+    property int currentPage: root.__paginated && root.pagination.current > 0 ? root.pagination.current : 1
+    property int pageSize: root.__paginated && root.pagination.pageSize > 0 ? root.pagination.pageSize : 10
+
     // The rows as shown, sorted: [{ row, index }] (index into `rows`).
     readonly property var displayRows: {
         const source = root.rows || []
@@ -76,10 +91,15 @@ Item {
         }
         return list
     }
+    // The rows on the current page (all of displayRows without pagination).
+    readonly property var pageRows: !__paginated ? displayRows
+        : displayRows.slice((__page - 1) * pageSize, __page * pageSize)
 
     signal rowClicked(int index, var row)
     // The user changed the sort order ("" when sorting was cancelled).
     signal sortChanged(string key, string order)
+    // The user changed the page or the page size.
+    signal pageChanged(int page, int pageSize)
 
     readonly property AntToken __t: Ant.token
     property int __hoveredRow: -1
@@ -90,6 +110,19 @@ Item {
     readonly property real __selectionWidth: !rowSelection ? 0
                                            : bordered ? __t.controlHeight + 2 * __t.paddingXS : __t.controlHeight
     readonly property int __cellCount: (columns ? columns.length : 0) + (rowSelection ? 1 : 0)
+    readonly property bool __paginated: pagination !== false && pagination !== null && pagination !== undefined
+    readonly property int __pageCount: Math.max(1, Math.ceil(displayRows.length / Math.max(1, pageSize)))
+    readonly property int __page: Math.min(Math.max(1, currentPage), __pageCount)
+    // "bottomRight" by default; antd also accepts an array of positions.
+    readonly property string __pagerPosition: {
+        if (!root.__paginated)
+            return "none"
+        const p = root.pagination.position ?? root.pagination.placement
+        const first = Array.isArray(p) ? p[0] : p
+        return typeof first === "string" && first.length > 0 ? first : "bottomRight"
+    }
+    readonly property bool __showPager: __paginated && displayRows.length > 0 && __pagerPosition !== "none"
+                                        && !(pagination.hideOnSinglePage && displayRows.length <= pageSize)
     readonly property var __widths: {
         const cols = root.columns || []
         let fixed = 0
@@ -103,10 +136,10 @@ Item {
         const share = flexible > 0 ? Math.max(0, (root.width - root.__selectionWidth - fixed) / flexible) : 0
         return cols.map(c => c.width > 0 ? c.width : share)
     }
-    // How many of the shown rows are selected (the header checkbox).
+    // How many rows of the current page are selected (the header checkbox).
     readonly property int __selectedCount: {
         let n = 0
-        for (const entry of root.displayRows)
+        for (const entry of root.pageRows)
             if (root.selectedRows.indexOf(entry.index) >= 0)
                 ++n
         return n
@@ -125,9 +158,9 @@ Item {
         next.sort((a, b) => a - b)
         root.selectedRows = next
     }
-    // Selects or clears the shown rows (antd's header checkbox).
+    // Selects or clears the rows of the current page (antd's header checkbox).
     function selectAll(selected: bool) {
-        const shown = root.displayRows.map(entry => entry.index)
+        const shown = root.pageRows.map(entry => entry.index)
         const next = root.selectedRows.filter(i => shown.indexOf(i) < 0)
         if (selected)
             next.push(...shown)
@@ -227,10 +260,57 @@ Item {
     onColumnsChanged: __initSort()
     Component.onCompleted: __initSort()
 
+    // The built-in pager: margin 16 0, aligned by its position.
+    Component {
+        id: pagerComponent
+        Item {
+            implicitHeight: pager.implicitHeight + 2 * root.__t.margin
+
+            Pagination {
+                id: pager
+                y: root.__t.margin
+                width: parent.width
+                Ant.size: {
+                    const s = root.pagination.size
+                    if (s === "large")
+                        return Ant.Large
+                    if (s === "small")
+                        return Ant.Small
+                    if (s === "default" || s === "middle")
+                        return Ant.Middle
+                    return root.size === "large" ? Ant.Middle : Ant.Small
+                }
+                align: root.__pagerPosition.endsWith("Left") ? "start"
+                     : root.__pagerPosition.endsWith("Center") ? "center" : "end"
+                total: root.displayRows.length
+                current: root.__page
+                pageSize: root.pageSize
+                simple: !!root.pagination.simple
+                showLessItems: !!root.pagination.showLessItems
+                showQuickJumper: !!root.pagination.showQuickJumper
+                showSizeChanger: root.pagination.showSizeChanger ?? pager.total > pager.totalBoundaryShowSizeChanger
+                pageSizeOptions: root.pagination.pageSizeOptions ?? [10, 20, 50, 100]
+                showTotal: root.pagination.showTotal ?? null
+                onChanged: (page, size) => {
+                    root.pageSize = size
+                    root.currentPage = page
+                    root.pageChanged(page, size)
+                }
+            }
+        }
+    }
+
     ColumnLayout {
         id: layout
         anchors.fill: parent
         spacing: 0
+
+        Loader {
+            Layout.fillWidth: true
+            active: root.__showPager && root.__pagerPosition.startsWith("top")
+            visible: active
+            sourceComponent: pagerComponent
+        }
 
         // ---- Title: padded text above the table (bordered: framed on three sides).
         Item {
@@ -293,10 +373,10 @@ Item {
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: -root.__t.lineWidth / 2
                     checkable: false
-                    enabled: root.displayRows.length > 0
+                    enabled: root.pageRows.length > 0
                     checkState: root.__selectedCount === 0 ? Qt.Unchecked
-                              : root.__selectedCount === root.displayRows.length ? Qt.Checked : Qt.PartiallyChecked
-                    onClicked: root.selectAll(root.__selectedCount < root.displayRows.length)
+                              : root.__selectedCount === root.pageRows.length ? Qt.Checked : Qt.PartiallyChecked
+                    onClicked: root.selectAll(root.__selectedCount < root.pageRows.length)
                 }
             }
 
@@ -337,7 +417,7 @@ Item {
             clip: true
             interactive: contentHeight > height
             boundsBehavior: Flickable.StopAtBounds
-            model: root.displayRows
+            model: root.pageRows
 
             delegate: Item {
                 id: rowItem
@@ -500,6 +580,13 @@ Item {
                 color: root.__t.colorTextHeading
                 elide: Text.ElideRight
             }
+        }
+
+        Loader {
+            Layout.fillWidth: true
+            active: root.__showPager && !root.__pagerPosition.startsWith("top")
+            visible: active
+            sourceComponent: pagerComponent
         }
     }
 }

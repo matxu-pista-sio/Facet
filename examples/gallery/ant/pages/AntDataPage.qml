@@ -39,7 +39,8 @@ AntGalleryPage {
     AntExample {
         title: "Table"
         description: "Table takes columns and plain JS rows. bordered, size (\"large\", \"middle\", \"small\"), "
-                   + "title, footer and rowSelection match antd's props; rows highlight on hover."
+                   + "title, footer and rowSelection match antd's props; rows highlight on hover. Like antd, a Table "
+                   + "pages its rows (10 per page) unless pagination is false."
 
         ColumnLayout {
             width: page.boxWidth
@@ -57,6 +58,7 @@ AntGalleryPage {
                 size: "small"
                 title: "Header"
                 footer: "Footer"
+                pagination: false
             }
             Table {
                 Layout.fillWidth: true
@@ -65,6 +67,7 @@ AntGalleryPage {
                 size: "middle"
                 rowSelection: true
                 selectedRows: [1]
+                pagination: false
             }
             Table {
                 Layout.fillWidth: true
@@ -99,6 +102,40 @@ AntGalleryPage {
                 selectedRows: [1]
                 sortKey: "age"
                 sortOrder: "descend"
+                pagination: false
+            }
+        }
+    }
+
+    readonly property var manyRows: {
+        const list = []
+        for (let i = 0; i < 46; ++i)
+            list.push({ name: "Edward King " + i, age: 20 + (i * 7) % 30, address: "London, Park Lane no. " + i })
+        return list
+    }
+
+    AntExample {
+        title: "Table: pagination"
+        description: "pagination takes antd's options: pageSize, showSizeChanger, showQuickJumper, showTotal, "
+                   + "position. Paging happens after sorting and filtering, and the header checkbox selects "
+                   + "the current page."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.manyRows
+                size: "small"
+                rowSelection: true
+                pagination: ({
+                    pageSize: 5,
+                    showSizeChanger: true,
+                    pageSizeOptions: [5, 10, 20],
+                    showQuickJumper: true,
+                    showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`
+                })
             }
         }
     }
