@@ -825,7 +825,106 @@ scrollbar thumb #000/25% radius 100. QML: thin overlay thumb #000/45% (D #fff/45
 
 ## 11. Date & time pickers (DatePicker, RangePicker, TimePicker, Calendar)
 
-_Section 11: to be measured._
+Measured from `DatePicker`, `DatePicker.RangePicker`, `TimePicker` and `Calendar` (antd 6.7.2, en_US,
+week starts Sunday) with the open panels rendered inline (`_InternalPanelDoNotUseOrYouWillBeFired`).
+Values: light | dark.
+
+### 11.1 Picker input (`div.ant-picker`)
+* Same box as Input (§4.1): **32** high (SM 24, LG 40), padding **4 11** (SM 0 7, LG 7 11), radius 6 (SM 4,
+  LG 8), 1 px colorBorder, variants/status as Input (`transition border, box-shadow, background 0.2s`).
+* Input text 14/22 (LG 16/24) colorText, placeholder colorTextPlaceholder ("Select date / week / month /
+  quarter / year / time"; range "Start date" → "End date"). Hovering a cell shows that date in the input
+  in **colorTextPlaceholder** (`ant-picker-input-placeholder`).
+* Width = `<input size>`: max(10, format length) + 2 (time: max(8, …) + 2) → input **116** (date, week,
+  month, quarter, year, 12-hour time), **100** (HH:mm:ss, HH:mm), **189** (date + time); whole picker
+  **158** / SM 150 / LG 175, TimePicker 142, showTime 231. QML: inputWidth = fontSize × (0.5795 × (size − 1)
+  + 1.914) reproduces Chrome's widths.
+* Suffix **14 px** (fontSize at every size) CalendarOutlined / ClockCircleOutlined, **colorTextQuaternary**,
+  margin-start 4 (paddingXS / 2). Clear (`allowClear`, default on): CloseCircleFilled 14 px in the same spot,
+  opacity 0 → **1 on hover or focus-within** while the suffix fades out (`opacity, color 0.2s`); hover
+  colorIcon.
+* **Range**: start input, separator, end input, suffix. Separator **SwapRightOutlined 16 px** (fontSizeLG)
+  colorTextQuaternary (colorIcon when focused), padding 0 8 → **32** wide; picker **306** wide (SM 298).
+  **Active bar**: lineWidthBold (2) colorPrimary (error colorError, warning colorWarning) under the active
+  input, bottom −lineWidth, left = input x, width = input width, opacity 0 → 1 when focused,
+  `all 0.3s ease-out`.
+
+### 11.2 Popup (`.ant-picker-dropdown > .ant-picker-panel-container`)
+* 4 px below the input (above when it does not fit), bg colorBgElevated (#fff | #1f1f1f), **radius 8**
+  (borderRadiusLG), **boxShadowSecondary**, overflow hidden. Motion: antd slide-up (scaleY 0.8 → 1 +
+  opacity, 0.2 s motionEaseOutQuint; out motionEaseInQuint).
+* Range popups: padding-top sizePopupArrow × 2/3 (**10.67**) for the rounded arrow (genRoundedArrow,
+  colorBgElevated, boxShadowPopoverArrow), placed paddingInline × 1.5 (**16.5**) into the active input;
+  `left 0.3s ease-out` when the active input changes.
+* Presets (`.ant-picker-presets`): column **120** (presetsWidth; ≤ presetsMaxWidth 200) with a 1 px colorSplit
+  border at the end; list padding 8; items **24** high (padding 1 8), radius 4, gap 8 (marginXS), 14/22
+  colorText, hover controlItemBgHover, `all 0.3s`.
+
+### 11.3 Panels (`.ant-picker-panel`)
+* Width **288** = 7 × cellWidth (controlHeightSM × 1.5 = **36**) + 2 × 18 (padding + paddingXXS / 2).
+* **Header**: **40** (textHeight = controlHeightLG) + 1 px colorSplit (#050505/6% | #fdfdfd/12%), padding
+  0 8. Buttons **22.4** (1.6em) × 40, colorIcon (#000/45% | #fff/45%) → hover colorIconHover (colorText),
+  `color 0.2s`, disabled opacity 0.25. Arrows are CSS chevrons: **7×7** with 1.5 px top/start borders
+  (1 px at DPR 1), rotated −45° / 135°; super buttons add a second one offset 4,4. View: 14/600
+  colorTextHeading, line 40, buttons gap 8, **hover colorPrimary**. Labels: date/week "Dec" + "2026",
+  month/quarter "2026", year "2020-2029" (clickable → decade), decade "2000-2099".
+* **Date body**: padding **8 18**; weekday row 36 high (14/22 colorText, "Su Mo …"); **6 rows** of 36
+  (cell padding 6 0). Week panel: body padding 8 12, 8 columns (33 px) with the week number first.
+* **Cell** (`td` 36 × 36): inner **24 × 24**, radius **4** (borderRadiusSM), 14/24; in view colorText, other
+  months **colorTextDisabled**; hover inner bg **cellHoverBg = controlItemBgHover** (#000/4% | #fff/8%),
+  `background 0.2s`; **selected**: bg colorPrimary (#1677ff | #1668dc), text colorTextLightSolid;
+  **today**: 1 px colorPrimary outline (radius 4) on the inner box; disabled: text colorTextDisabled and a
+  24 px band (`::before`) colorBgContainerDisabled (#000/4% | #fff/8%), today outline colorTextDisabled,
+  selected-disabled inner colorFillSecondary.
+* **Range**: band **24 px** high across the cell, **cellActiveWithRangeBg = controlItemBgActive**
+  (#e6f4ff | #15325b); start/end cells: band from / to the middle, inner colorPrimary with only the outer
+  corners rounded. While the end is picked the band follows the hovered cell (hoverRangeValue).
+* **Week rows**: hover band controlItemBgHover across the row (radius 4 at both ends); selected row band
+  colorPrimary, text (week number included) colorTextLightSolid; in a week range the rows between are
+  controlItemBgActive. Week numbers colorTextDisabled. (antd also sets the week cell to colorTextLightSolid
+  at 50 %, which the CSS-variable build turns into #000/50%; the inner text overrides it either way.)
+* **Month / quarter / year / decade**: body padding **0 8**; 3 × 4 cells in **264** (withoutTimeCellHeight =
+  controlHeightLG × 1.65 = 66 per row; quarter: one row in **56** = controlHeightLG × 1.4); inner **60 × 24**
+  (pickerYearMonthCellWidth) with padding 0 8 — decade: auto width, padding 0 4, no band. Year panel shows
+  decade − 1 … decade + 10 (ends colorTextDisabled), decade panel century − 10 … century + 100. Picking a
+  cell climbs down: decade → year → month → date (week, quarter), like rc-picker.
+* **Footer**: 1 px colorSplit on top. Date picker: centred **"Today"** link, line-height **38**
+  (textHeight − 2 × lineWidth), colorLink → hover colorLinkHover → active colorLinkActive. With OK
+  (showTime, TimePicker): "Now" link at padding 12 + small primary **OK** (24 high, radius 4, padding 0 7)
+  at the end with margin 9 above and below → footer 43. Shown only in the date mode.
+
+### 11.4 Time panel (`.ant-picker-time-panel`)
+* Columns **56** wide (timeColumnWidth = controlHeightLG × 1.4), margin 4 0, 1 px colorSplit between them;
+  TimePicker: panel padding-top 4 + **224** (timeColumnHeight = 8 × 28) → columns 216 visible; in a
+  date-time panel the time panel has its own header (the time, 14/600) and matches the date body (268 →
+  columns 260), with a 1 px colorSplit border at its start (**169** wide).
+* Cells **28** high (timeCellHeight), margin 0 4 (→ 48 wide), radius 4, 14/28 colorText; selected bg
+  **controlItemBgActive**; hover controlItemBgHover; disabled colorTextDisabled; keyboard column tinted
+  controlItemBgActive at 20 %. A spacer of (height − 28) after the last cell lets every value scroll to the
+  top; the selected one does.
+* 12-hour: hours 12, 01 … 11 plus an AM / PM column; steps list every hourStep / minuteStep / secondStep.
+
+### 11.5 Calendar (`.ant-picker-calendar`)
+* **Fullscreen**: header **56** (padding 12 0), right-aligned Select year (min 80) + Select month (min 70,
+  margin 8) + Radio.Group buttons "Month | Year" (margin 8), middle size. Body padding 8 0; weekday row
+  22 (line 18 + padding-bottom 4), right-aligned with padding-end 12. Cells: `calendar-date` margin **0 4**,
+  padding **4 8 0**, **2 px** top line colorSplit (today **colorPrimary**), height **116** = 24 (date value,
+  right-aligned, two digits) + **86** content (3 × (fontHeightSM 20 + marginXS 8) + 2) + 4 + 2; hover bg
+  controlItemBgHover, selected bg **controlItemBgActive** with the value in colorPrimary, other months
+  colorTextDisabled; `background 0.3s`. Year mode: 3 × 4 months, same cells.
+* **Card** (`fullscreen={false}`): header padding 12 8 with small controls (24 high) → 48; panel with a 1 px
+  colorSplit top border, body padding 8 0, content **256** (weekday row 18, 6 rows of 39.67), picker cells
+  (§11.3) with two-digit days; bottom corners borderRadiusLG.
+
+### 11.6 Facet.Ant mapping
+`DatePicker`, `RangePicker`, `TimePicker` and `CalendarView` (antd Calendar; QtQuick.Controls already has a
+`Calendar` type) reproduce §11.1–11.5; `MonthGrid`, `DayOfWeekRow` and `WeekNumberColumn` draw Qt's calendar
+controls with the §11.3 cells (WeekNumberColumn keeps Qt's ISO week numbers). Formats are Qt date formats
+plus `gggg` (week-based year), `w` / `ww` / `wo` (week) and `q` (quarter): antd's defaults become
+`yyyy-MM-dd`, `gggg-wo`, `yyyy-MM`, `yyyy-'Q'q`, `yyyy`, `yyyy-MM-dd HH:mm:ss`, `HH:mm:ss` and
+`hh:mm:ss AP`. Weeks follow the locale: Sunday starts count US weeks (week 1 holds Jan 1, as dayjs en),
+Monday starts ISO 8601 weeks. Deviations: the panel ignores Ant.size (antd's does too); RangePicker has no
+showTime; the week number column of MonthGrid shows Qt's ISO numbers.
 
 ## 12. Select modes, AutoComplete, Cascader; Switch and Slider extras
 
