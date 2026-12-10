@@ -15,6 +15,7 @@
 set(FACET_ANT_BASE_CONTROLS
     ApplicationWindow.qml
     Button.qml
+    DelayButton.qml
     Frame.qml
     Label.qml
     Page.qml
@@ -41,6 +42,7 @@ set(FACET_ANT_INPUTS_CONTROLS
     SpinBox.qml
     TextArea.qml
     TextField.qml
+    Tumbler.qml
 )
 # T.SearchField's placeholderText / selectTextByMouse are new in Qt 6.12.
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.12)
@@ -158,6 +160,8 @@ set(FACET_ANT_NAVIGATION_INTERNAL
 
 # Display: Typography, Divider, Tag, Badge, Avatar, Card, Statistic, Empty, Result
 set(FACET_ANT_DISPLAY_CONTROLS
+    GroupBox.qml
+    SwipeDelegate.qml
 )
 set(FACET_ANT_DISPLAY_COMPONENTS
     Avatar.qml

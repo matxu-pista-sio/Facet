@@ -10,7 +10,8 @@ AntGalleryPage {
     id: page
     title: "Display"
     description: "Ant Design's data display components that Qt Quick Controls does not have: Typography "
-               + "(Title, Typography, Paragraph, Link), Divider, Tag, Badge, Avatar, Card, Statistic, Empty and Result."
+               + "(Title, Typography, Paragraph, Link), Divider, Tag, Badge, Avatar, Card, Statistic, Empty and Result, "
+               + "and Qt's GroupBox and SwipeDelegate drawn as an antd Card and list row."
 
     AntExample {
         title: "Typography"
@@ -319,6 +320,112 @@ AntGalleryPage {
             width: 300
             title: "Loading card"
             loading: true
+        }
+    }
+
+    AntExample {
+        title: "GroupBox"
+        description: "Qt's GroupBox is drawn as an antd Card with a title: default and small size, borderless, "
+                   + "and without a title."
+
+        GroupBox {
+            width: 300
+            title: "Default size card"
+            ColumnLayout {
+                spacing: 0
+                Typography { text: "Card content" }
+                Typography { text: "Card content" }
+            }
+        }
+        GroupBox {
+            width: 300
+            title: "Small size card"
+            Ant.size: Ant.Small
+            Typography { text: "Card content" }
+        }
+        Rectangle {
+            width: 340
+            height: borderlessGroup.implicitHeight + 40
+            radius: page.Ant.token.borderRadiusLG
+            color: page.Ant.token.colorBgLayout
+            GroupBox {
+                id: borderlessGroup
+                x: 20
+                y: 20
+                width: 300
+                title: "Borderless"
+                Ant.variant: Ant.Borderless
+                Typography { text: "Card content" }
+            }
+        }
+        GroupBox {
+            width: 300
+            Typography { text: "A GroupBox without a title has no head." }
+        }
+    }
+
+    AntExample {
+        title: "SwipeDelegate"
+        description: "SwipeDelegate rows look like ItemDelegate (antd menu rows). Swipe a row left to delete it "
+                   + "or right to archive it."
+
+        Rectangle {
+            width: 360
+            height: mails.contentHeight + 8
+            radius: page.Ant.token.borderRadiusLG
+            color: page.Ant.token.colorBgContainer
+            border.width: page.Ant.token.lineWidth
+            border.color: page.Ant.token.colorBorderSecondary
+            clip: true
+
+            ListView {
+                id: mails
+                anchors.fill: parent
+                anchors.margins: 4
+                interactive: false
+                model: ListModel {
+                    ListElement { subject: "Quarterly report"; iconName: "MailOutlined" }
+                    ListElement { subject: "Design review notes"; iconName: "MailOutlined" }
+                    ListElement { subject: "Team offsite plan"; iconName: "MailOutlined" }
+                    ListElement { subject: "Invoice #2026-114"; iconName: "MailOutlined" }
+                }
+                delegate: SwipeDelegate {
+                    id: row
+                    required property string subject
+                    required property string iconName
+                    required property int index
+                    width: ListView.view.width
+                    text: subject
+                    icon.name: iconName
+                    highlighted: index === 0
+
+                    swipe.right: Rectangle {
+                        width: 88
+                        height: row.height
+                        anchors.right: parent.right
+                        radius: row.Ant.token.borderRadiusLG
+                        color: row.Ant.token.colorError
+                        Typography {
+                            anchors.centerIn: parent
+                            text: "Delete"
+                            color: row.Ant.token.colorTextLightSolid
+                        }
+                        TapHandler { onTapped: mails.model.remove(row.index) }
+                    }
+                    swipe.left: Rectangle {
+                        width: 88
+                        height: row.height
+                        radius: row.Ant.token.borderRadiusLG
+                        color: row.Ant.token.colorPrimary
+                        Typography {
+                            anchors.centerIn: parent
+                            text: "Archive"
+                            color: row.Ant.token.colorTextLightSolid
+                        }
+                        TapHandler { onTapped: row.swipe.close() }
+                    }
+                }
+            }
         }
     }
 
