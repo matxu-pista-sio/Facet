@@ -24,11 +24,23 @@ AntGalleryPage {
         { name: "Jim Green", age: 42, address: "London No. 1 Lake Park" },
         { name: "Joe Black", age: 32, address: "Sydney No. 1 Lake Park" }
     ]
+    readonly property var sortColumns: [
+        { title: "Name", key: "name", width: 200, sorter: true, defaultSortOrder: "ascend" },
+        { title: "Age", key: "age", width: 120, sorter: (a, b) => a.age - b.age },
+        { title: "Address", key: "address" }
+    ]
+    readonly property var sortRows: [
+        { name: "John Brown", age: 32, address: "New York No. 1 Lake Park" },
+        { name: "Jim Green", age: 42, address: "London No. 1 Lake Park" },
+        { name: "Joe Black", age: 28, address: "Sydney No. 1 Lake Park" },
+        { name: "Jim Red", age: 36, address: "London No. 2 Lake Park" }
+    ]
 
     AntExample {
         title: "Table"
         description: "Table takes columns and plain JS rows. bordered, size (\"large\", \"middle\", \"small\"), "
-                   + "title, footer and rowSelection match antd's props; rows highlight on hover."
+                   + "title, footer and rowSelection match antd's props; rows highlight on hover. Like antd, a Table "
+                   + "pages its rows (10 per page) unless pagination is false."
 
         ColumnLayout {
             width: page.boxWidth
@@ -46,6 +58,7 @@ AntGalleryPage {
                 size: "small"
                 title: "Header"
                 footer: "Footer"
+                pagination: false
             }
             Table {
                 Layout.fillWidth: true
@@ -54,12 +67,104 @@ AntGalleryPage {
                 size: "middle"
                 rowSelection: true
                 selectedRows: [1]
+                pagination: false
             }
             Table {
                 Layout.fillWidth: true
                 columns: page.userColumns
                 rows: []
                 size: "middle"
+            }
+        }
+    }
+
+    AntExample {
+        title: "Table: sorting"
+        description: "sorter: true sorts a column by its values, sorter: (a, b) => ... with a comparator; "
+                   + "defaultSortOrder sets the first order. Clicking a header cycles ascend, descend and off; "
+                   + "the sorted column is tinted and the selection follows its rows."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.sortRows
+            }
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.sortRows
+                size: "small"
+                bordered: true
+                rowSelection: true
+                selectedRows: [1]
+                sortKey: "age"
+                sortOrder: "descend"
+                pagination: false
+            }
+        }
+    }
+
+    readonly property var filterColumns: [
+        { title: "Name", key: "name",
+          filters: [ { text: "Joe", value: "Joe" }, { text: "Jim", value: "Jim" } ],
+          onFilter: (value, row) => row.name.indexOf(value) === 0,
+          sorter: (a, b) => a.name.length - b.name.length, sortDirections: ["descend"] },
+        { title: "Age", key: "age", width: 140, defaultSortOrder: "descend", sorter: (a, b) => a.age - b.age },
+        { title: "Address", key: "address",
+          filters: [ { text: "London", value: "London" }, { text: "New York", value: "New York" } ],
+          filterMultiple: false,
+          onFilter: (value, row) => row.address.indexOf(value) === 0 }
+    ]
+
+    AntExample {
+        title: "Table: filters"
+        description: "Columns with filters get antd's filter dropdown (radios with filterMultiple: false); onFilter "
+                   + "decides which rows stay. OK or closing the dropdown applies the selection, Reset clears it."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.filterColumns
+                rows: page.sortRows
+                filteredValues: ({ name: ["Jim"] })
+            }
+        }
+    }
+
+    readonly property var manyRows: {
+        const list = []
+        for (let i = 0; i < 46; ++i)
+            list.push({ name: "Edward King " + i, age: 20 + (i * 7) % 30, address: "London, Park Lane no. " + i })
+        return list
+    }
+
+    AntExample {
+        title: "Table: pagination"
+        description: "pagination takes antd's options: pageSize, showSizeChanger, showQuickJumper, showTotal, "
+                   + "position. Paging happens after sorting and filtering, and the header checkbox selects "
+                   + "the current page."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.manyRows
+                size: "small"
+                rowSelection: true
+                pagination: ({
+                    pageSize: 5,
+                    showSizeChanger: true,
+                    pageSizeOptions: [5, 10, 20],
+                    showQuickJumper: true,
+                    showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`
+                })
             }
         }
     }
@@ -114,10 +219,14 @@ AntGalleryPage {
     AntExample {
         title: "Tree"
         description: "TreeView with the style's TreeViewDelegate. The model's decoration role takes an Ant icon "
-                   + "name; FolderOutlined opens when expanded. The second tree is a directory tree."
+                   + "name; FolderOutlined opens when expanded. The second tree is a directory tree. checkable "
+                   + "adds antd's checkboxes from the model's checkState role, conducting to children and parents; "
+                   + "showLine draws the connector lines."
 
-        RowLayout {
-            spacing: 32
+        GridLayout {
+            columns: 2
+            columnSpacing: 32
+            rowSpacing: 24
             TreeView {
                 id: tree
                 implicitWidth: 300
@@ -147,13 +256,41 @@ AntGalleryPage {
                     selectionModel.select(index(3, 0), ItemSelectionModel.ClearAndSelect | ItemSelectionModel.Rows)
                 }
             }
+            TreeView {
+                id: checkTree
+                property bool checkable: true
+                implicitWidth: 300
+                implicitHeight: 8 * 28
+                clip: true
+                columnWidthProvider: () => checkTree.width
+                model: AntGalleryCheckTreeModel { }
+                selectionModel: ItemSelectionModel { }
+                delegate: TreeViewDelegate { }
+                Component.onCompleted: expandRecursively()
+            }
+            TreeView {
+                id: lineTree
+                property bool showLine: true
+                implicitWidth: 300
+                implicitHeight: 8 * 28
+                clip: true
+                columnWidthProvider: () => lineTree.width
+                model: AntGalleryTreeModel { }
+                selectionModel: ItemSelectionModel { }
+                delegate: TreeViewDelegate { }
+                Component.onCompleted: {
+                    expandRecursively()
+                    collapse(4)
+                }
+            }
         }
     }
 
     AntExample {
         title: "TableView with HorizontalHeaderView"
         description: "Any TableView gets antd Table cells. size (\"large\", \"middle\", \"small\"), bordered and "
-                   + "hoveredRow are optional properties declared on the TableView."
+                   + "hoveredRow are optional properties declared on the TableView. Drag over the first table to "
+                   + "select cells: SelectionRectangle's handles use antd's slider handle."
 
         ColumnLayout {
             spacing: 24
@@ -171,7 +308,12 @@ AntGalleryPage {
                     clip: true
                     columnWidthProvider: column => [160, 100, 300][column]
                     model: AntGalleryTableModel { }
+                    selectionModel: ItemSelectionModel { }
                     delegate: TableViewDelegate { }
+
+                    SelectionRectangle {
+                        target: plainTable
+                    }
                 }
             }
             ColumnLayout {

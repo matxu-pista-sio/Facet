@@ -156,6 +156,7 @@ set(FACET_ANT_NAVIGATION_INTERNAL
     NavPagerItem.qml
     NavRowContent.qml
     NavStepItem.qml
+    NavTabAddButton.qml
 )
 
 # Display: Typography, Divider, Tag, Badge, Avatar, Card, Statistic, Empty, Result
@@ -191,6 +192,7 @@ set(FACET_ANT_DISPLAY_INTERNAL
 set(FACET_ANT_DATA_CONTROLS
     HorizontalHeaderView.qml
     HorizontalHeaderViewDelegate.qml
+    SelectionRectangle.qml
     TableViewDelegate.qml
     TreeViewDelegate.qml
     VerticalHeaderView.qml
@@ -215,7 +217,10 @@ set(FACET_ANT_DATA_INTERNAL
     DataCell.qml
     DataDescriptionsCell.qml
     DataEmpty.qml
+    DataFilterDropdown.qml
+    DataHeaderCell.qml
     DataSkeletonBlock.qml
+    DataSorter.qml
 )
 
 # Feedback: Alert, messages, notifications, FloatButton, Layout

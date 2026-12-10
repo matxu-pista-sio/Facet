@@ -60,6 +60,62 @@ AntGalleryPage {
         }
     }
 
+    AntExample {
+        id: editableTabsExample
+        title: "Tabs: editable cards"
+        description: "TabBar { editable: true } is antd's editable-card type: tabs get a close button (closable: "
+                   + "false keeps one) and the bar ends with an add button. closeRequested() and addRequested() "
+                   + "let the application change its tabs; Delete or Backspace closes the focused tab."
+
+        ColumnLayout {
+            width: editableTabsExample.flow.width
+            spacing: 24
+
+            ListModel {
+                id: editableTabs
+                property int next: 4
+                ListElement { title: "Tab 1"; fixed: false }
+                ListElement { title: "Tab 2"; fixed: false }
+                ListElement { title: "Tab 3"; fixed: true }
+            }
+            TabBar {
+                id: editableBar
+                Layout.fillWidth: true
+                editable: true
+                onAddRequested: {
+                    editableTabs.append({ title: "New Tab " + editableTabs.next++, fixed: false })
+                    currentIndex = editableTabs.count - 1
+                }
+                Repeater {
+                    model: editableTabs
+                    delegate: TabButton {
+                        required property int index
+                        required property string title
+                        required property bool fixed
+                        text: title
+                        closable: !fixed
+                        onCloseRequested: editableTabs.remove(index)
+                    }
+                }
+            }
+            TabBar {
+                Layout.fillWidth: true
+                editable: true
+                Ant.size: Ant.Small
+                TabButton { text: "Small"; icon.name: "AppleOutlined" }
+                TabButton { text: "Tab 2" }
+            }
+            TabBar {
+                Layout.fillWidth: true
+                editable: true
+                hideAdd: true
+                Ant.size: Ant.Large
+                TabButton { text: "Large" }
+                TabButton { text: "No add button" }
+            }
+        }
+    }
+
     readonly property var menuItems: [
         { key: "sub1", label: "Navigation One", icon: "MailOutlined", children: [
             { key: "g1", label: "Item 1", type: "group", children: [
@@ -192,7 +248,7 @@ AntGalleryPage {
     AntExample {
         title: "Pagination"
         description: "Jumpers turn into double arrows on hover. simple: true, Ant.size: Ant.Small and enabled: false "
-                   + "give the other looks."
+                   + "give the other looks. Above 50 items the \"10 / page\" size changer shows by default."
 
         Column {
             spacing: 20
@@ -201,6 +257,45 @@ AntGalleryPage {
             Pagination { total: 500; current: 6; Ant.size: Ant.Small }
             Pagination { total: 50; current: 2; simple: true }
             Pagination { total: 500; current: 6; enabled: false }
+        }
+    }
+
+    AntExample {
+        id: pagerExtras
+        title: "Pagination: size changer, quick jumper and total"
+        description: "showSizeChanger, showQuickJumper and showTotal (a function of the total and the page's item "
+                   + "range) add antd's options; align places the pager in a wider row."
+
+        Column {
+            width: pagerExtras.flow.width
+            spacing: 20
+            Pagination {
+                total: 85
+                showSizeChanger: true
+                showQuickJumper: true
+                showTotal: total => `Total ${total} items`
+            }
+            Pagination {
+                total: 85
+                pageSize: 20
+                showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`
+            }
+            Pagination {
+                total: 50
+                Ant.size: Ant.Small
+                showSizeChanger: true
+                showQuickJumper: true
+                showTotal: total => `Total ${total} items`
+            }
+            Pagination {
+                total: 50
+                Ant.size: Ant.Large
+                showSizeChanger: true
+                showQuickJumper: true
+            }
+            Pagination { total: 50; enabled: false; showSizeChanger: true; showQuickJumper: true }
+            Pagination { width: parent.width; total: 50; align: "center" }
+            Pagination { width: parent.width; total: 50; align: "end" }
         }
     }
 
