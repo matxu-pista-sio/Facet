@@ -112,5 +112,26 @@ ListView {
         easing.type: Easing.OutCubic
     }
 
-    T.ScrollBar.vertical: ScrollBar { }
+    // antd's 8px column scrollbar (colorTextTertiary thumb, borderRadiusSM),
+    // shown while scrolling or hovered. Drawn from `token`, like the cells.
+    T.ScrollBar.vertical: T.ScrollBar {
+        id: bar
+        x: root.mirrored ? 0 : root.width - width
+        width: 8
+        height: root.height
+        hoverEnabled: true
+        policy: T.ScrollBar.AsNeeded
+        minimumSize: 0.1
+
+        contentItem: Rectangle {
+            implicitWidth: 8
+            radius: root.token.borderRadiusSM
+            color: root.token.colorTextTertiary
+            opacity: bar.active || bar.hovered || bar.pressed ? 1 : 0
+
+            Behavior on opacity {
+                NumberAnimation { duration: root.token.motionDurationMid }
+            }
+        }
+    }
 }

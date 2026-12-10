@@ -217,10 +217,18 @@ Item {
         width: root.width - 2 * root.__padH
         height: root.__contentHeight
 
-        // x of column `col` out of `count`, mirrored for right-to-left.
+        // x and width of column `col` out of `count` (mirrored for right-to-left),
+        // on whole pixels so the bands of neighbouring cells do not leave seams.
         function columnX(col: int, count: int): real {
             const w = width / count
-            return root.mirrored ? width - (col + 1) * w : col * w
+            return root.mirrored ? Math.round(width - (col + 1) * w) : Math.round(col * w)
+        }
+        function columnWidth(col: int, count: int): real {
+            const w = width / count
+            return Math.round((col + 1) * w) - Math.round(col * w)
+        }
+        function rowY(row: int, rowHeight: real, top: real): real {
+            return Math.round(top + row * rowHeight)
         }
 
         // ---- Date and week modes ----
@@ -231,7 +239,6 @@ Item {
 
             readonly property bool weeks: root.mode === "week"
             readonly property int columns: weeks ? 8 : 7
-            readonly property real cellWidth: width / columns
             readonly property real rowHeight: (height - root.weekdayHeight) / 6
             readonly property var gridStart: root.math.weekStart(new Date(root.viewDate.getFullYear(),
                                                                            root.viewDate.getMonth(), 1))
@@ -272,7 +279,7 @@ Item {
                     required property int index
                     readonly property int day: (root.math.firstDayOfWeek() + index) % 7
                     x: body.columnX(index + (days.weeks ? 1 : 0), days.columns)
-                    width: days.cellWidth
+                    width: body.columnWidth(index + (days.weeks ? 1 : 0), days.columns)
                     height: root.weekdayHeight
                     text: String(root.math.locale.dayName(day, Locale.ShortFormat)).replace(/\.$/, "").slice(0, 2)
                     font.pixelSize: root.token.fontSize
@@ -293,9 +300,9 @@ Item {
                     readonly property string rowState: days.rowState(index)
 
                     x: body.columnX(0, days.columns)
-                    y: root.weekdayHeight + index * days.rowHeight
-                    width: days.cellWidth
-                    height: days.rowHeight
+                    y: body.rowY(index, days.rowHeight, root.weekdayHeight)
+                    width: body.columnWidth(0, days.columns)
+                    height: body.rowY(index + 1, days.rowHeight, root.weekdayHeight) - y
                     token: root.token
                     mirrored: root.mirrored
                     text: root.math.weekNumber(date)
@@ -327,9 +334,9 @@ Item {
                     readonly property bool rangeMode: root.__hasRange && !days.weeks
 
                     x: body.columnX(column + (days.weeks ? 1 : 0), days.columns)
-                    y: root.weekdayHeight + row * days.rowHeight
-                    width: days.cellWidth
-                    height: days.rowHeight
+                    y: body.rowY(row, days.rowHeight, root.weekdayHeight)
+                    width: body.columnWidth(column + (days.weeks ? 1 : 0), days.columns)
+                    height: body.rowY(row + 1, days.rowHeight, root.weekdayHeight) - y
                     token: root.token
                     mirrored: root.mirrored
                     text: (root.padDays && date.getDate() < 10 ? "0" : "") + date.getDate()
@@ -369,7 +376,6 @@ Item {
 
             readonly property int columns: root.mode === "quarter" ? 4 : 3
             readonly property int rows: root.mode === "quarter" ? 1 : 4
-            readonly property real cellWidth: width / columns
             readonly property real rowHeight: height / rows
             readonly property int year: root.viewDate.getFullYear()
 
@@ -408,9 +414,9 @@ Item {
                     readonly property bool rangeMode: root.__hasRange && root.mode === root.picker
 
                     x: body.columnX(index % units.columns, units.columns)
-                    y: Math.floor(index / units.columns) * units.rowHeight
-                    width: units.cellWidth
-                    height: units.rowHeight
+                    y: body.rowY(Math.floor(index / units.columns), units.rowHeight, 0)
+                    width: body.columnWidth(index % units.columns, units.columns)
+                    height: body.rowY(Math.floor(index / units.columns) + 1, units.rowHeight, 0) - y
                     token: root.token
                     mirrored: root.mirrored
                     text: units.textAt(index, date)
