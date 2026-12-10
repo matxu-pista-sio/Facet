@@ -46,6 +46,10 @@ set(FACET_ANT_INPUTS_CONTROLS
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.12)
     list(APPEND FACET_ANT_INPUTS_CONTROLS SearchField.qml)
 endif()
+# T.DoubleSpinBox is new in Qt 6.11.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.11)
+    list(APPEND FACET_ANT_INPUTS_CONTROLS DoubleSpinBox.qml)
+endif()
 set(FACET_ANT_INPUTS_COMPONENTS
     FormItem.qml
     Input.qml
@@ -57,6 +61,8 @@ set(FACET_ANT_INPUTS_INTERNAL
     InputColors.qml
     InputDropdown.qml
     InputNumberHandler.qml
+    InputNumberStyle.qml
+    InputNumberText.qml
     InputOption.qml
 )
 
