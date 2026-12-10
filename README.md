@@ -6,15 +6,20 @@ system's components that Qt does not have.
 
 | Module | Design system | Controls styled | Extra components |
 |---|---|---|---|
-| [`Facet.Blueprint`](#facetblueprint) | [Blueprint](https://blueprintjs.com) 6 by Palantir | 49 | 29 |
-| [`Facet.Ant`](#facetant) | [Ant Design](https://ant.design) 6 (antd 6.7) | 50 | 56 |
+| [`Facet.Blueprint`](#facetblueprint) | [Blueprint](https://blueprintjs.com) 6 by Palantir | 60 | 50 |
+| [`Facet.Ant`](#facetant) | [Ant Design](https://ant.design) 6 (antd 6.7) | 59 | 64 |
 
-Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
+Every visual control in Qt Quick Controls 6.12 is styled (`SwipeView` has
+nothing to draw, and Facet.Ant keeps Basic's `StackView` transitions since antd
+has none), and the extra components
+cover what desktop apps reach for: date and time pickers, selects with tags and
+search, color picking, tag inputs, command palettes, sortable and filterable
+tables. Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
 
 | Blueprint | Ant Design |
 |---|---|
 | ![Blueprint buttons, light theme](docs/images/blueprint/buttons-light.png) | ![Ant Design themed from three seeds](docs/images/ant/theme-light.png) |
-| ![Blueprint inputs, dark theme](docs/images/blueprint/inputs-dark.png) | ![Ant Design navigation, dark theme](docs/images/ant/navigation-dark.png) |
+| ![Blueprint Select and MultiSelect, dark theme](docs/images/blueprint/select-dark.png) | ![Ant Design date and time pickers, dark theme](docs/images/ant/dates-dark.png) |
 
 ---
 
@@ -29,6 +34,7 @@ Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
 - [Facet.Ant](#facetant): [theming from a seed](#theming-from-a-seed) ·
   [properties](#the-ant-attached-properties) · [icons](#ant-icons) ·
   [controls and components](#ant-controls-and-components) · [tokens](#ant-design-tokens)
+- [What Facet leaves out, on purpose](#what-facet-leaves-out-on-purpose)
 - [Gallery and screenshots](#gallery-and-screenshots)
 - [How it is built (and why)](#how-it-is-built-and-why)
 - [License](#license)
@@ -174,6 +180,10 @@ toolkit for complex data-heavy apps.
 <td><img src="docs/images/blueprint/selection-light.png" alt="Selection controls, light theme"></td>
 <td><img src="docs/images/blueprint/data-dark.png" alt="Data views, dark theme"></td>
 </tr>
+<tr>
+<td><img src="docs/images/blueprint/dates-light.png" alt="Date and time pickers, light theme"></td>
+<td><img src="docs/images/blueprint/inputs-dark.png" alt="Inputs, dark theme"></td>
+</tr>
 </table>
 
 ### The `Blueprint` attached properties
@@ -255,25 +265,31 @@ Text { font.family: BlueprintIcons.family16; text: BlueprintIcons.glyph("tick") 
 | Qt Quick Controls | Drawn as Blueprint… |
 |---|---|
 | `Button`, `ToolButton` | Button (intents, minimal/outlined, sizes, loading, right icon) |
+| `RoundButton` | Button with a fully round shape (Blueprint has no round button) |
+| `DelayButton` | Button with the pressed color filling it while held |
 | `TextField`, `TextArea` | InputGroup / TextArea (intents, sizes, focus ring) |
-| `SpinBox` | NumericInput |
+| `SpinBox`, `DoubleSpinBox` | NumericInput |
 | `ComboBox` | HTMLSelect, with a menu popover |
 | `SearchField` | InputGroup with search icon and clear button |
 | `CheckBox`, `RadioButton`, `Switch` | Checkbox, Radio, Switch (indeterminate, large) |
-| `CheckDelegate`, `RadioDelegate`, `SwitchDelegate`, `ItemDelegate` | Menu-item rows |
+| `CheckDelegate`, `RadioDelegate`, `SwitchDelegate`, `ItemDelegate`, `SwipeDelegate` | Menu-item rows |
 | `Slider`, `RangeSlider` | Slider, RangeSlider (value label while dragging) |
 | `ProgressBar` | ProgressBar (animated stripes, intents) |
 | `BusyIndicator` | Spinner |
+| `MonthGrid`, `DayOfWeekRow`, `WeekNumberColumn` | DatePicker's day grid |
+| `Tumbler` | Menu rows, the current one active |
 | `Menu`, `MenuItem`, `MenuSeparator`, `MenuBar`, `MenuBarItem` | Menu, MenuItem, MenuDivider |
 | `Popup` | Popover |
 | `ToolTip` | Tooltip (inverted in dark) |
 | `Dialog`, `DialogButtonBox` | Dialog (header with icon, title and close button; footer actions) |
 | `Drawer` | Drawer |
+| `GroupBox` | Section (titled card; `compact: true`) |
+| `StackView` | PanelStack's slide-and-fade transitions |
 | `TabBar`, `TabButton` | Tabs (sliding indicator) |
 | `ToolBar`, `ToolSeparator` | Navbar, NavbarDivider |
 | `ScrollBar`, `ScrollIndicator`, `ScrollView`, `SplitView` | Quiet overlay scrollbars |
 | `TreeViewDelegate` | Tree |
-| `TableViewDelegate`, `HorizontalHeaderView`, `VerticalHeaderView` | HTMLTable |
+| `TableViewDelegate`, `HorizontalHeaderView`, `VerticalHeaderView`, `SelectionRectangle` | HTMLTable, with primary selection handles |
 | `Label`, `Pane`, `Frame`, `Page`, `ApplicationWindow` | Text, surfaces and app background |
 | `PageIndicator`, `Dial` | Simple Blueprint-colored versions |
 
@@ -304,9 +320,35 @@ Text { font.family: BlueprintIcons.family16; text: BlueprintIcons.glyph("tick") 
 | `Toaster`, `Toast` | OverlayToaster, Toast | `toaster.show({ message: "Saved", intent: Blueprint.Success })` |
 | `Alert` | Alert | `Alert { text: "Delete?"; iconName: "trash"; confirmButtonText: "Delete" }` |
 | `HtmlTable` | HTMLTable | `HtmlTable { columns: [...]; rows: [...]; striped: true }` |
+| `CompoundTag` | CompoundTag | `CompoundTag { leftText: "Owner"; text: "Jane"; removable: true }` |
+| `CardList` | CardList | `CardList { Card { interactive: true; Label { text: "Dataset A" } } SwitchCard { text: "Sync" } }` |
+| `CheckboxCard`, `RadioCard`, `SwitchCard` | CheckboxCard, RadioCard, SwitchCard | `SwitchCard { text: "Dark mode"; checked: true }` |
+| `EditableText` | EditableText | `EditableText { text: "Untitled"; onConfirmed: value => rename(value) }` |
+| `TagInput` | TagInput | `TagInput { values: ["Alpha", "Beta"]; leftIcon: "tag" }` |
+| `Select` | Select (`@blueprintjs/select`) | `Select { items: films; textRole: "title"; onItemSelected: (item, index) => pick(item) }` |
+| `Suggest` | Suggest | `Suggest { items: films; textRole: "title"; placeholderText: "Search films…" }` |
+| `MultiSelect` | MultiSelect | `MultiSelect { items: films; textRole: "title"; showClearButton: true }` |
+| `Omnibar` | Omnibar | `Omnibar { id: omnibar; items: commands; textRole: "name" }` + `Shortcut { sequence: "Ctrl+K"; onActivated: omnibar.open() }` |
+| `DatePicker` | DatePicker (`@blueprintjs/datetime`) | `DatePicker { shortcuts: true; showActionsBar: true; onChanged: date => use(date) }` |
+| `DateInput` | DateInput | `DateInput { format: "dd.MM.yyyy"; onChanged: date => use(date) }` |
+| `TimePicker` | TimePicker | `TimePicker { precision: "second"; useAmPm: true }` |
+| `DateRangePicker`, `DateRangeInput` | DateRangePicker, DateRangeInput | `DateRangePicker { onChanged: range => use(range[0], range[1]) }` |
+| `PanelStack` | PanelStack2 | `PanelStack { initialPanel: settingsPanel; initialTitle: "Settings" }`, then `push(component, props, title)` |
+| `FileInput` | FileInput | `FileInput { dialog: FileDialog { } onAccepted: console.log(selectedFile) }` ² |
+| `HotkeysDialog` | HotkeysDialog2 | `HotkeysDialog { hotkeys: [ { combo: "mod+k", label: "Search", group: "Navigation" } ] }` |
+| `MultistepDialog`, `DialogStep` | MultistepDialog | `MultistepDialog { title: "Create project"; DialogStep { title: "Template"; … } }` |
 
 ¹ Named `ButtonStrip` because `QtQuick.Controls` already has a non-visual
 `ButtonGroup`.
+² `FileInput` opens the `FileDialog` or `FolderDialog` (from `QtQuick.Dialogs`)
+you give it, or emits `browseRequested()` for any other picker. Facet itself
+does not depend on `QtQuick.Dialogs`, so apps that don't use it don't ship it.
+
+Values in the date components are JavaScript `Date`s, and month and day names
+follow the control's `locale` (Qt's default locale unless set). The Select
+family takes `items` (strings or objects with `textRole`, `labelRole`,
+`iconRole`), filters them as you type (`itemPredicate` to customise), and
+offers `createNewItemFromQuery`.
 
 ### Blueprint design tokens
 
@@ -351,6 +393,14 @@ antd, the React library. Facet.Ant follows antd 6.7.
 <tr>
 <td><img src="docs/images/ant/selection-dark.png" alt="Ant selection controls, dark theme"></td>
 <td><img src="docs/images/ant/feedback-light.png" alt="Ant feedback components, light theme"></td>
+</tr>
+<tr>
+<td><img src="docs/images/ant/select-light.png" alt="Ant Select, Cascader and AutoComplete, light theme"></td>
+<td><img src="docs/images/ant/color-dark.png" alt="Ant ColorPicker, dark theme"></td>
+</tr>
+<tr>
+<td><img src="docs/images/ant/data-light.png" alt="Ant Table with sorting and pagination, light theme"></td>
+<td><img src="docs/images/ant/navigation-dark.png" alt="Ant navigation, dark theme"></td>
 </tr>
 </table>
 
@@ -443,13 +493,16 @@ set. The gallery's **Icons** page is a searchable list.
 | Qt Quick Controls | Drawn as antd… |
 |---|---|
 | `Button`, `ToolButton`, `RoundButton` | Button (types, danger, ghost, shapes, sizes, loading, wave) |
+| `DelayButton` | Button with a primary fill growing while held |
 | `TextField`, `TextArea` | Input, TextArea (outlined/filled/borderless/underlined, status, sizes) |
-| `SpinBox` | InputNumber (hover handlers) |
+| `SpinBox`, `DoubleSpinBox` | InputNumber (hover handlers) |
 | `ComboBox` | Select, with its dropdown |
 | `SearchField` | Input.Search |
-| `CheckBox`, `RadioButton`, `Switch` | Checkbox (indeterminate), Radio, Switch (small, loading) |
-| `CheckDelegate`, `RadioDelegate`, `SwitchDelegate`, `ItemDelegate` | List / menu rows |
-| `Slider`, `RangeSlider` | Slider (value tooltip while dragging) |
+| `CheckBox`, `RadioButton`, `Switch` | Checkbox (indeterminate), Radio, Switch (small, loading; `checkedText` / `uncheckedText` inside the track) |
+| `CheckDelegate`, `RadioDelegate`, `SwitchDelegate`, `ItemDelegate`, `SwipeDelegate` | List / menu rows |
+| `Slider`, `RangeSlider` | Slider (value tooltip while dragging; `marks`, `dots`, `included`) |
+| `MonthGrid`, `DayOfWeekRow`, `WeekNumberColumn` | DatePicker's date panel |
+| `Tumbler` | A TimePicker column |
 | `ProgressBar` | Progress `line` (status, active shine) |
 | `BusyIndicator` | Spin (the four dots) |
 | `Menu`, `MenuItem`, `MenuSeparator`, `MenuBar`, `MenuBarItem` | Dropdown menu |
@@ -457,11 +510,12 @@ set. The gallery's **Icons** page is a searchable list.
 | `ToolTip` | Tooltip (with arrow) |
 | `Dialog`, `DialogButtonBox` | Modal |
 | `Drawer` | Drawer |
-| `TabBar`, `TabButton` | Tabs (line; `TabBar { card: true }` for card tabs) |
+| `GroupBox` | Card with a title |
+| `TabBar`, `TabButton` | Tabs (line; `card: true` for card tabs; `editable: true` and `closable` for editable cards) |
 | `ToolBar`, `ToolSeparator` | A light Layout header, Divider |
 | `ScrollBar`, `ScrollIndicator`, `ScrollView`, `SplitView` | Thin overlay scrollbars, Splitter |
-| `TreeViewDelegate` | Tree |
-| `TableViewDelegate`, `HorizontalHeaderView`, `VerticalHeaderView` | Table |
+| `TreeViewDelegate` | Tree (`checkable` with check conduction, `showLine`, `blockNode`, `directory`) |
+| `TableViewDelegate`, `HorizontalHeaderView`, `VerticalHeaderView`, `SelectionRectangle` | Table, with primary selection handles |
 | `Label`, `Pane`, `Frame`, `Page`, `ApplicationWindow` | Text, containers and layout background |
 | `PageIndicator`, `Dial` | Carousel dots, a simple antd-colored dial |
 
@@ -474,6 +528,14 @@ QML has no dotted type names; those are marked ¹.
 |---|---|---|
 | `Icon` | `@ant-design/icons` | `Icon { name: "SettingOutlined" }` |
 | `Input` | Input (affixes, addons, clear, count, password) | `Input { placeholderText: "Username"; prefixIcon: "UserOutlined"; allowClear: true }` |
+| `Select` | Select (single, `multiple`, `tags`; search, clear, groups, maxTagCount) | `Select { mode: "multiple"; allowClear: true; options: ["Jack", "Lucy"]; value: ["Jack"] }` |
+| `AutoComplete` | AutoComplete | `AutoComplete { options: ["Burns Bay Road", "Wall Street"]; onSelected: (value, option) => use(value) }` |
+| `Cascader` | Cascader | `Cascader { options: [ { value: "zj", label: "Zhejiang", children: [ { value: "hz", label: "Hangzhou" } ] } ] }` |
+| `ColorPicker` | ColorPicker | `ColorPicker { value: "#1677ff"; showText: true; allowClear: true }` |
+| `DatePicker` | DatePicker (`picker`: date, week, month, quarter, year; `showTime`, presets) | `DatePicker { picker: "month"; onChanged: (date, text) => use(date) }` |
+| `RangePicker` | DatePicker.RangePicker | `RangePicker { value: [start, end]; onChanged: (range, strings) => use(range) }` |
+| `TimePicker` | TimePicker | `TimePicker { format: "HH:mm"; use12Hours: true }` |
+| `CalendarView` ¹ | Calendar (full screen or card) | `CalendarView { fullscreen: false; onSelected: date => use(date) }` |
 | `FormItem` ¹ | Form.Item | `FormItem { label: "Email"; required: true; Input { Layout.fillWidth: true } }` |
 | `SpaceCompact` ¹ | Space.Compact | `SpaceCompact { Input {} Button { text: "Submit"; Ant.type: Ant.Primary } }` |
 | `RadioGroup` ¹ | Radio.Group (incl. button style) | `RadioGroup { model: ["A", "B"]; optionType: "button" }` |
@@ -486,7 +548,7 @@ QML has no dotted type names; those are marked ¹.
 | `ModalConfirm` ¹ | Modal.confirm | `ModalConfirm { type: "confirm"; title: "Delete these items?" }` |
 | `NavMenu` ¹ | Menu (inline, vertical, horizontal; light/dark) | `NavMenu { items: [ { key: "1", label: "Home", icon: "HomeOutlined" } ] }` |
 | `Breadcrumb` | Breadcrumb | `Breadcrumb { items: ["Home", "Settings"] }` |
-| `Pagination` | Pagination | `Pagination { total: 500; current: 6 }` |
+| `Pagination` | Pagination (size changer, quick jumper, total) | `Pagination { total: 500; current: 6; showSizeChanger: true; showQuickJumper: true }` |
 | `Steps` | Steps | `Steps { current: 1; items: [ { title: "Done" }, { title: "Now" }, { title: "Next" } ] }` |
 | `Title`, `Typography` ¹, `Paragraph`, `Link` | Typography.Title / Text / Paragraph / Link | `Typography { text: "Done"; type: Typography.Success }` |
 | `Divider` | Divider | `Divider { Layout.fillWidth: true; text: "Section" }` |
@@ -496,7 +558,7 @@ QML has no dotted type names; those are marked ¹.
 | `Card`, `CardMeta` | Card, Card.Meta | `Card { title: "Card"; extra: Link { text: "More" } Label { text: "Content" } }` |
 | `Statistic` | Statistic | `Statistic { title: "Active Users"; value: 112893 }` |
 | `Empty`, `Result` | Empty, Result | `Result { status: "success"; title: "Purchased!" }` |
-| `Table` | Table | `Table { columns: [ { title: "Name", key: "name" } ]; rows: [ { name: "John" } ] }` |
+| `Table` | Table (sorting, filters, pagination, row selection) | `Table { columns: [ { title: "Age", key: "age", sorter: true } ]; rows: people; pagination: ({ pageSize: 5 }) }` |
 | `Descriptions`, `DescriptionsItem` | Descriptions | `Descriptions { bordered: true; DescriptionsItem { label: "Name"; text: "Zhou Maomao" } }` |
 | `Timeline` | Timeline | `Timeline { items: [ { content: "Created" }, { content: "Shipped" } ] }` |
 | `Collapse`, `CollapsePanel` | Collapse | `Collapse { CollapsePanel { title: "Panel"; Label { text: "…" } } }` |
@@ -513,7 +575,15 @@ QML has no dotted type names; those are marked ¹.
 navigation Menu is `NavMenu`. antd's `message` and `notification` APIs need a
 host item in the window (`MessageHost`, `NotificationHost`). Dotted antd names
 become one word (`Form.Item` → `FormItem`, `Space.Compact` → `SpaceCompact`).
-Layout pieces are positioned with Qt's layouts.
+Layout pieces are positioned with Qt's layouts. `CalendarView` is antd's
+`Calendar`, because `QtQuick.Controls` already has a `Calendar` type.
+
+`ComboBox` stays the Qt-model single select; `Select` takes antd's `options`
+and adds the multiple and tags modes (search matches option values, as in antd;
+`optionFilterProp: "label"` searches labels). Like antd, a `Table` pages its
+rows, 10 per page, unless `pagination: false`. Date and time values are
+JavaScript `Date`s and formats are Qt date formats, with `w`, `ww`, `wo`,
+`gggg` and `q` added for weeks and quarters.
 
 Each file in [`src/Facet/Ant`](src/Facet/Ant) starts with a usage comment, and
 the gallery shows every component in both themes.
@@ -545,6 +615,27 @@ Rectangle {
 
 ---
 
+## What Facet leaves out, on purpose
+
+Facet ports what a Qt app can use and Qt Quick does not already do well. These
+parts of the web libraries are left out on purpose:
+
+| Left out | Why |
+|---|---|
+| antd Grid (Row/Col), Flex, Space, Masonry; Blueprint OverflowList, ResizeSensor | Qt Quick Layouts and positioners already do this. `SpaceCompact` stays because it merges borders. |
+| antd Affix, Anchor, Watermark, Tour, QRCode, Image preview | Web-page patterns, or jobs for other Qt modules (`Image`, Qt Multimedia, …). |
+| antd Upload, Transfer, Mentions | Upload is file-picking plus networking that each app owns (Blueprint's `FileInput` covers the picker); Transfer and Mentions are rare in desktop apps. |
+| `@blueprintjs/table` | A spreadsheet grid is a product of its own; `TableView` and the header views are styled as HTMLTable instead. |
+| Blueprint MultiSlider, TimezoneSelect | `RangeSlider` covers two handles; a time-zone list needs data Qt Quick does not expose. |
+| antd Result 403/404/500 illustrations, Badge digit roll | Decorative artwork and animation; `Result` falls back to its status icons. |
+| antd vertical Tabs | Qt's `TabBar` is horizontal only; use `NavMenu` or a vertical list. |
+| A `QtQuick.Dialogs` dependency | `FileInput` opens the dialog you give it, so apps that don't use it don't ship QtQuick.Dialogs. |
+
+Not done yet, but welcome: ColorPicker's gradient mode, multiple selection and
+lazy loading in Cascader, expandable rows, fixed columns and virtual scrolling
+in Table, `showTime` in RangePicker, Tree's `disableCheckbox`, and Blueprint's
+arrowed popover variant for the Select family.
+
 ## Gallery and screenshots
 
 ```sh
@@ -569,7 +660,7 @@ tools/update-screenshots.sh build/default        # regenerates every image in do
 **Tests and checks:**
 
 ```sh
-ctest --test-dir build/default                                   # token engine vs antd, overlay tests
+ctest --test-dir build/default                                   # token engine vs antd, component tests
 cmake --build build/default --target all_qmllint                 # zero warnings
 ```
 
@@ -633,7 +724,8 @@ examples/gallery/        the gallery (--design blueprint|ant) and headless scree
 tests/                   token engine tests against antd, overlay QuickTests
 docs/*-spec.md           the values every control is checked against
 docs/images/             README screenshots (tools/update-screenshots.sh)
-tools/                   icon generators, token generator, Ant reference harness, screenshot script
+tools/                   icon generators, token generator, Blueprint and Ant reference harnesses,
+                         screenshot script
 cmake/                   install rules and the FacetConfig.cmake package
 ```
 
@@ -642,6 +734,14 @@ cmake/                   install rules and the FacetConfig.cmake package
 A new design system follows the same recipe: a module in `src/Facet/<Name>/`
 with its own attached type, tokens, control files and gallery pages under
 `examples/gallery/<name>/`, selected with `QQuickStyle::setStyle("Facet.<Name>")`.
+
+[`docs/design-systems.md`](docs/design-systems.md) compares about 40
+candidates by license (code, icons and fonts), tokens, reference
+implementation, coverage and fit for desktop apps. It recommends **Fluent 2
+(web)**, **IBM Carbon**, **shadcn/ui**, **SAP Fiori Horizon** and **Adobe
+Spectrum 2** next, and explains why Polaris, the Atlassian Design System,
+Elastic EUI, PrimeVue/PrimeReact, Tailwind Plus and Workday Canvas are ruled
+out by their licenses.
 
 ## License
 
