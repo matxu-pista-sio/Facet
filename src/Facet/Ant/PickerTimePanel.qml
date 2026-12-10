@@ -58,7 +58,7 @@ Item {
         if (typeof fn !== "function")
             return []
         const r = fn(a, b)
-        return Array.isArray(r) ? r : []
+        return r !== null && r !== undefined && typeof r.length === "number" ? Array.prototype.slice.call(r) : []
     }
     function __cells(count: int, step: int, disabled: var, label: var): var {
         const out = []

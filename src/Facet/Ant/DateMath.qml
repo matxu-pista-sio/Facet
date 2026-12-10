@@ -25,6 +25,11 @@ QtObject {
     function isDate(d: var): bool {
         return d instanceof Date && !isNaN(d.getTime())
     }
+    // Arrays that went through C++ (property maps, models) are lists, not
+    // JS Arrays: check for a length instead of Array.isArray().
+    function isList(v: var): bool {
+        return v !== null && v !== undefined && typeof v === "object" && typeof v.length === "number"
+    }
     function copy(d: var): var {
         return isDate(d) ? new Date(d.getTime()) : null
     }

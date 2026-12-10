@@ -60,7 +60,7 @@ T.Control {
         locale: control.locale
     }
     property var __today: new Date()
-    readonly property bool __hasRange: Array.isArray(validRange) && __m.isDate(validRange[0]) && __m.isDate(validRange[1])
+    readonly property bool __hasRange: __m.isList(validRange) && __m.isDate(validRange[0]) && __m.isDate(validRange[1])
     readonly property int __firstYear: __hasRange ? validRange[0].getFullYear() : viewDate.getFullYear() - 10
     readonly property int __lastYear: __hasRange ? validRange[1].getFullYear() : viewDate.getFullYear() + 9
     // antd's date content: three lines of fontHeightSM + marginXS, plus 2 lineWidths.

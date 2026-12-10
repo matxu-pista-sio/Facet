@@ -57,7 +57,7 @@ TextField {
     property bool __typing
     // The column Left / Right moved to (-1: none yet).
     property int __activeColumn: -1
-    readonly property var __draft: needConfirm && popup.visible ? __pending : value
+    readonly property var __draft: needConfirm && open ? __pending : value
 
     // antd's <input size>: the format's length + 2, at least 10.
     readonly property int __inputSize: Math.max(8, format.replace(/AP|ap/g, "A").length) + 2
@@ -94,7 +94,8 @@ TextField {
         return a.getTime() === b.getTime()
     }
     function __syncText() {
-        text = __m.format(__draft, format)
+        // Not __draft: a value change handler can run before that binding updates.
+        text = __m.format(needConfirm && open ? __pending : value, format)
         __typing = false
     }
     function __setValue(d: var) {
@@ -116,7 +117,7 @@ TextField {
             if (typeof fn !== "function")
                 return false
             const r = fn(a, b)
-            return Array.isArray(r) && r.indexOf(v) >= 0
+            return control.__m.isList(r) && Array.prototype.indexOf.call(r, v) >= 0
         }
         return has(disabledHours, d.getHours(), 0, 0)
             || has(disabledMinutes, d.getMinutes(), d.getHours(), 0)
@@ -247,6 +248,10 @@ TextField {
             popup.above = __opensAbove()
             popup.open()
         } else if (!open && popup.visible) {
+            // Unconfirmed changes are dropped right away.
+            __pending = __m.copy(value)
+            if (!__typing)
+                __syncText()
             popup.close()
         }
     }
@@ -280,6 +285,7 @@ TextField {
         contentItem: Column {
             PickerTimePanel {
                 id: panel
+                objectName: "panel"
                 width: implicitWidth
                 height: implicitHeight
                 token: control.__t

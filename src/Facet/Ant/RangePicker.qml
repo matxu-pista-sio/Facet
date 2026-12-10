@@ -249,7 +249,7 @@ T.Control {
         return a.getTime() === b.getTime()
     }
     function __pair(v: var): var {
-        return Array.isArray(v) ? [__m.isDate(v[0]) ? v[0] : null, __m.isDate(v[1]) ? v[1] : null] : [null, null]
+        return __m.isList(v) ? [__m.isDate(v[0]) ? v[0] : null, __m.isDate(v[1]) ? v[1] : null] : [null, null]
     }
     function __syncText() {
         const v = popup.visible ? __draft : __pair(value)
@@ -259,7 +259,7 @@ T.Control {
         endInput.__typingFlag = false
     }
     function __setValue(range: var) {
-        const next = Array.isArray(range) && __m.isDate(range[0]) && __m.isDate(range[1]) ? [range[0], range[1]] : null
+        const next = __m.isList(range) && __m.isDate(range[0]) && __m.isDate(range[1]) ? [range[0], range[1]] : null
         const old = __pair(value)
         const differs = next === null ? value !== null : !(__sameDate(next[0], old[0]) && __sameDate(next[1], old[1]))
         value = next
@@ -271,7 +271,7 @@ T.Control {
     function __presetValue(index: int): var {
         const p = presets[index]
         const v = p && typeof p.value === "function" ? p.value() : p ? p.value : null
-        return Array.isArray(v) && __m.isDate(v[0]) && __m.isDate(v[1]) ? v : null
+        return __m.isList(v) && __m.isDate(v[0]) && __m.isDate(v[1]) ? [v[0], v[1]] : null
     }
     function __activate(index: int) {
         __activeIndex = index
@@ -443,6 +443,7 @@ T.Control {
 
             DatePanel {
                 id: panelLeft
+                objectName: "panelLeft"
                 token: control.__t
                 math: control.__m
                 picker: control.picker
@@ -463,6 +464,7 @@ T.Control {
 
             DatePanel {
                 id: panelRight
+                objectName: "panelRight"
                 token: control.__t
                 math: control.__m
                 picker: control.picker

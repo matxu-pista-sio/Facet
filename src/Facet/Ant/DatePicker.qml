@@ -88,7 +88,7 @@ TextField {
         return null
     }
     // The value on show: the unconfirmed one while confirming.
-    readonly property var __draft: needConfirm && popup.visible ? __pending : value
+    readonly property var __draft: needConfirm && open ? __pending : value
     readonly property string __timeFormat: {
         const f = displayFormat.replace(/'[^']*'/g, "")
         const parts = []
@@ -160,7 +160,8 @@ TextField {
         return a.getTime() === b.getTime()
     }
     function __syncText() {
-        text = __m.format(__draft, displayFormat)
+        // Not __draft: a value change handler can run before that binding updates.
+        text = __m.format(needConfirm && open ? __pending : value, displayFormat)
         __typing = false
     }
     function __setValue(d: var) {
@@ -337,6 +338,10 @@ TextField {
             popup.above = __opensAbove()
             popup.open()
         } else if (!open && popup.visible) {
+            // Unconfirmed changes are dropped right away.
+            __pending = __m.copy(value)
+            if (!__typing)
+                __syncText()
             popup.close()
         }
     }
@@ -393,6 +398,7 @@ TextField {
 
                     DatePanel {
                         id: panel
+                        objectName: "panel"
                         token: control.__t
                         math: control.__m
                         picker: control.picker
