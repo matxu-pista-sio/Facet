@@ -174,6 +174,7 @@ set(FACET_BLUEPRINT_SELECT_CONTROLS
 )
 set(FACET_BLUEPRINT_SELECT_COMPONENTS
     MultiSelect.qml
+    Omnibar.qml
     Select.qml
     Suggest.qml
     TagInput.qml
