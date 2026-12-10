@@ -204,6 +204,22 @@ Item {
             compare(p.text, "2026-12-12")
         }
 
+        function test_mouse() {
+            const p = make({ value: root.day(2026, 11, 10) })
+            mouseClick(p)
+            tryCompare(p, "open", true)
+            const panel = findChild(p, "panel")
+            waitForRendering(panel)
+            // Header 41, body padding 8 18, weekday row and rows 36, columns 36:
+            // Dec 2026 starts on Nov 29th, so row 2, column 3 is Dec 16th.
+            const x = 18 + 3 * 36 + 18, y = 41 + 8 + 36 + 2 * 36 + 18
+            mouseMove(panel, x, y)
+            tryVerify(() => p.__preview !== null && p.__preview.getDate() === 16)
+            mouseClick(panel, x, y)
+            compare(p.text, "2026-12-16")
+            tryCompare(p, "open", false)
+        }
+
         function test_clear() {
             const p = make({ value: root.day(2026, 11, 10) })
             const spy = createTemporaryObject(spyComponent, root, { target: p, signalName: "changed" })
