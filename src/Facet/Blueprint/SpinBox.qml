@@ -5,6 +5,9 @@
 //
 //     SpinBox { from: 0; to: 100; value: 42; editable: true }
 //     SpinBox { Blueprint.intent: Blueprint.Danger }
+//
+// DoubleSpinBox shares the look (NumericInputText, NumericInputBackground
+// and InputStepper).
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Blueprint
@@ -12,7 +15,6 @@ import Facet.Blueprint
 T.SpinBox {
     id: control
 
-    readonly property ThemeTokens __t: Tokens.of(Blueprint.dark)
     readonly property int __height: Tokens.controlHeight(Blueprint.size)
     readonly property int __stepperWidth: Blueprint.size === Blueprint.Large ? 40 : 30
     readonly property int __gap: 2
@@ -22,8 +24,8 @@ T.SpinBox {
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset,
                              implicitContentHeight + topPadding + bottomPadding)
 
-    leftPadding: 8
-    rightPadding: __stepperWidth + __gap + 8
+    leftPadding: 8 + (mirrored ? __stepperWidth + __gap : 0)
+    rightPadding: 8 + (mirrored ? 0 : __stepperWidth + __gap)
     topPadding: 0
     bottomPadding: 0
 
@@ -36,20 +38,13 @@ T.SpinBox {
         top: Math.max(control.from, control.to)
     }
 
-    contentItem: TextInput {
-        z: 2
+    contentItem: NumericInputText {
+        dark: control.Blueprint.dark
         text: control.displayText
-        clip: width < implicitWidth
         font: control.font
-        color: control.enabled ? control.__t.text : control.__t.textDisabled
-        selectionColor: Qt.rgba(125 / 255, 188 / 255, 1, 0.6)
-        selectedTextColor: color
-        horizontalAlignment: Qt.AlignLeft
-        verticalAlignment: Qt.AlignVCenter
         readOnly: !control.editable
         validator: control.validator
         inputMethodHints: control.inputMethodHints
-        selectByMouse: true
     }
 
     up.indicator: InputStepper {
@@ -62,7 +57,7 @@ T.SpinBox {
         upper: true
         pressed: control.up.pressed
         hovered: control.up.hovered
-        enabled: control.enabled && control.value < control.to
+        enabled: control.enabled && (control.wrap || control.value < Math.max(control.from, control.to))
     }
 
     down.indicator: InputStepper {
@@ -75,22 +70,18 @@ T.SpinBox {
         upper: false
         pressed: control.down.pressed
         hovered: control.down.hovered
-        enabled: control.enabled && control.value > control.from
+        enabled: control.enabled && (control.wrap || control.value > Math.min(control.from, control.to))
     }
 
-    background: Item {
+    background: NumericInputBackground {
         implicitWidth: 150
         implicitHeight: control.__height
-
-        InputBackground {
-            x: control.mirrored ? control.__stepperWidth + control.__gap : 0
-            width: parent.width - control.__stepperWidth - control.__gap
-            height: parent.height
-            dark: control.Blueprint.dark
-            intent: control.Blueprint.intent
-            focused: control.activeFocus
-            readOnly: !control.editable
-            enabled: control.enabled
-        }
+        dark: control.Blueprint.dark
+        intent: control.Blueprint.intent
+        focused: control.activeFocus
+        readOnly: !control.editable
+        mirrored: control.mirrored
+        stepperWidth: control.__stepperWidth
+        gap: control.__gap
     }
 }

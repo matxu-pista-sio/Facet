@@ -8,7 +8,7 @@ import Facet.Gallery
 GalleryPage {
     id: page
     title: "Inputs"
-    description: "TextField, TextArea, SpinBox, ComboBox and SearchField from QtQuick.Controls, drawn as "
+    description: "TextField, TextArea, SpinBox, DoubleSpinBox, ComboBox and SearchField from QtQuick.Controls, drawn as "
                + "Blueprint inputs, plus InputGroup for a left icon and a right element. "
                + "Blueprint.intent colors the ring and Blueprint.size sets the height."
 
@@ -79,11 +79,14 @@ GalleryPage {
     }
 
     Example {
-        title: "SpinBox (NumericInput)"
+        title: "SpinBox and DoubleSpinBox (NumericInput)"
+        description: "DoubleSpinBox (Qt 6.11) has the same look, with decimals."
         SpinBox { from: 0; to: 100; value: 42; editable: true }
         SpinBox { from: 0; to: 100; value: 7; Blueprint.intent: Blueprint.Danger; editable: true }
         SpinBox { from: 0; to: 100; value: 12; Blueprint.size: Blueprint.Large; editable: true }
         SpinBox { from: 0; to: 100; value: 3; enabled: false }
+        DoubleSpinBox { from: 0; to: 1; stepSize: 0.05; decimals: 2; value: 0.25; editable: true }
+        DoubleSpinBox { from: -10; to: 10; stepSize: 0.5; decimals: 1; value: 2.5; Blueprint.intent: Blueprint.Primary; editable: true }
     }
 
     Example {

@@ -37,9 +37,12 @@ set(FACET_BLUEPRINT_INPUTS_CONTROLS
     TextArea.qml
     TextField.qml
 )
-# T.SearchField is new in Qt 6.10.
+# T.SearchField is new in Qt 6.10, T.DoubleSpinBox in Qt 6.11.
 if(Qt6_VERSION VERSION_GREATER_EQUAL 6.10)
     list(APPEND FACET_BLUEPRINT_INPUTS_CONTROLS SearchField.qml)
+endif()
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.11)
+    list(APPEND FACET_BLUEPRINT_INPUTS_CONTROLS DoubleSpinBox.qml)
 endif()
 set(FACET_BLUEPRINT_INPUTS_COMPONENTS
     ControlGroup.qml
@@ -50,6 +53,8 @@ set(FACET_BLUEPRINT_INPUTS_COMPONENTS
 set(FACET_BLUEPRINT_INPUTS_INTERNAL
     InputBackground.qml
     InputStepper.qml
+    NumericInputBackground.qml
+    NumericInputText.qml
 )
 
 # Selection: CheckBox, RadioButton, Switch, Slider, ProgressBar, BusyIndicator, ...
