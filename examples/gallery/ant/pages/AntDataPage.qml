@@ -289,7 +289,8 @@ AntGalleryPage {
     AntExample {
         title: "TableView with HorizontalHeaderView"
         description: "Any TableView gets antd Table cells. size (\"large\", \"middle\", \"small\"), bordered and "
-                   + "hoveredRow are optional properties declared on the TableView."
+                   + "hoveredRow are optional properties declared on the TableView. Drag over the first table to "
+                   + "select cells: SelectionRectangle's handles use antd's slider handle."
 
         ColumnLayout {
             spacing: 24
@@ -307,7 +308,12 @@ AntGalleryPage {
                     clip: true
                     columnWidthProvider: column => [160, 100, 300][column]
                     model: AntGalleryTableModel { }
+                    selectionModel: ItemSelectionModel { }
                     delegate: TableViewDelegate { }
+
+                    SelectionRectangle {
+                        target: plainTable
+                    }
                 }
             }
             ColumnLayout {

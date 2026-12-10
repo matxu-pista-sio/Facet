@@ -182,6 +182,7 @@ set(FACET_ANT_DISPLAY_INTERNAL
 set(FACET_ANT_DATA_CONTROLS
     HorizontalHeaderView.qml
     HorizontalHeaderViewDelegate.qml
+    SelectionRectangle.qml
     TableViewDelegate.qml
     TreeViewDelegate.qml
     VerticalHeaderView.qml
