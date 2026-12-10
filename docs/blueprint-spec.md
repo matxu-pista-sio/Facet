@@ -522,7 +522,76 @@ _Section 38: to be measured._
 
 ## 39. Select, Suggest, MultiSelect, Omnibar (@blueprintjs/select 6.4.6) and TagInput
 
-_Section 39: to be measured._
+Measured with `tools/blueprint-reference/src/select.jsx` (core 6.24.0). Blueprint 6.24 input
+placeholders (`.bp6-input::placeholder`, the TagInput ghost too) are the **muted** color at full
+opacity (L #5f6b7c D #abb3bf), not 60%.
+
+**TagInput** (`div.bp6-input.bp6-tag-input`): flex row, align flex-start, `min-height 30` (large 40),
+height grows, padding `0 0 0 6`, cursor text; box, rest/disabled colors and inner shade as the input
+(§5). Disabled: bg L #d3d8de/50% D #404854/50%, no shadow, tags keep their solid look but lose the
+remove button.
+* Left icon 16 (large 20) muted, margin `7 7 0 3` (large `10 10 0 6`) → icon at (9, 7) / (12, 10);
+  values start at x 32 / 42 (6 without icon).
+* Values: flex-wrap, margin-top 4, margin-right 4 (large 10); children margin `0 4 4 0` → 4 px gaps
+  both ways, row pitch 24 (large 34). Height = 4 + rows × pitch (min 30/40); a single row is centered
+  (tags at y 5).
+* Tags: regular Tag (§12) 20 high (large 30, remove icon 20). Keyboard-selected tag (`.bp6-active`):
+  outline 2 solid L #215db0/75.3% D #8abbff/75.3%, offset 0 (outside the tag), radius 6.
+* Ghost input: flex 1 1 auto, min width 80, line-height 20 (large 30), font 14 (16); padding-left 4
+  only when it comes first (no icon, no tags), else 0; wraps to its own row when < 80 px are left.
+* Right element: buttons 24×24 (large 30×30), padding 0 8, margin `3 3 3 0` (large `5 5 5 0`), top
+  aligned.
+* Focus (`.bp6-active`, input focused): `inset 0 0 0 1` + `0 0 0 1` (**1 px outside even with an
+  intent**, unlike InputGroup's 2) in L #215db0/75.2% D #8abbff/75.2%, + `inset 0 1 1 #111418/20%` (L).
+  Intent: rest ring L intent3 D intent4 (§5); focus L intent3/75.2%, D **intent2**/75.2% (#215db0 …).
+* Behavior: Enter adds the text split by `/[,\n\r]/` (trimmed, empties dropped); paste with a separator
+  adds the parts and clears the field; with the caret at 0, Backspace selects the last tag then removes
+  the selected one (selecting the previous), ←/→ move the selection (→ past the end clears it), Delete
+  removes it; typing clears the selection; placeholder only while there are no tags.
+
+**Menu rows** (`a.bp6-menu-item` with `roleStructure="listoption"`): §15 rows (30 high, padding 4 8,
+14/22, radius 4) with **padding-left 20** (16 + 2 × 2); a selected row has padding-left 0 and a
+`small-tick` 16 at x 2 (margin 0 2, centered) → text always at x 20. Tick color muted (L #5f6b7c
+D #abb3bf), blue when active. Label (`bp6-menu-item-label`) right, muted, 8 px after the text.
+* Active (keyboard) row: bg #2d72d2/10% (D /20%), text and icon L #215db0 D #8abbff; the label takes
+  the active color in light only (D stays #abb3bf). Hover #8f99a8/15%, pressed /30% (§15); the active
+  fill wins over hover. Disabled: text and label #5f6b7c/60% (D #abb3bf/60%).
+* "Create" row (app-rendered): listoption row with icon `add` at x 20, text `Create "query"` at 44.
+  "No results." (app-rendered): a disabled listoption row.
+
+**Select** (`.bp6-select-popover`): popover (§16) `placement bottom-start`, content padding 4.
+* Filter: InputGroup (§5) full width, left icon `search`, placeholder "Filter...", a minimal `cross`
+  button (24×24, margin 3) while the query is not empty. Menu below: margin `0 -4`, padding `4 4 0 4`
+  (no top padding without the filter), max-height 300 (incl. padding), max-width 400, min-width 180,
+  scrolls. Rows span the popover minus 4 px each side.
+* Width = widest row (+ 8), at least 249 with the filter (Chrome's intrinsic input width) or 180,
+  at most 400; `matchTargetWidth` → target width.
+* Default (`minimal` off) popovers have the arrow, a 15 px offset and the 300 ms bounce; **minimal**:
+  flush (offset 0), no arrow, no scale (100 ms). Facet draws the minimal look (no Facet popup has
+  an arrow).
+* Behavior: target Enter / Space / ↑ / ↓ opens; the filter gets focus; ↑/↓ move the active item over
+  enabled items, wrapping (stepping off either end reaches the Create row when shown); Enter picks the
+  active item, or creates one when none is active; picking closes and refocuses the target. The Create
+  row is hidden when the created item equals a listed one. `resetOnQuery` (default true) makes the first
+  enabled item active after each query change; `resetOnClose` / `resetOnSelect` clear the query.
+
+**Suggest**: target is an InputGroup (placeholder "Search..."); popover content padding 0, menu padding
+4 (rows at 4, 4), max-height 300. Opens on focus (selecting all text) or, with `openOnKeyDown`, on the
+first key other than Backspace/←/→; closes on Escape (blurs) / Tab / outside click; closed, the field
+shows the selected item's text (`inputValueRenderer`).
+
+**MultiSelect**: target is a TagInput (placeholder "Search...", min-width 150) whose tags are the
+selected items; a minimal `cross` button clears them (only when `onClear` is given and items are
+selected). Popover content padding 4 + menu padding 4 → rows inset 4 at the sides and **8** at top and
+bottom; max-height 300. Picks toggle in the docs example; pasting separated text picks exact matches.
+
+**Omnibar** (`.bp6-omnibar` in an Overlay2): backdrop **#111418/20%** (both themes); panel width 500,
+centered, top 20vh, radius 4, bg L #ffffff D #2f343c, shadow L `0 0 0 1 #111418/10%`,
+`0 25 50 -12 #000/30%` (elevation 4), D `inset 0 0 0 1 #fff/20%`, `0 25 60 -12 #000/85%` + the dark
+inset highlights. Field: large InputGroup (40 high, icon `search` at 12, text padding-left 40, font
+16) with transparent bg and **no box-shadow / focus ring**. Menu: transparent, padding 4, top line
+`inset 0 1 0 #111418/15%` (same in dark), max-height 60vh − 40, hidden when empty. Enter/exit: filter
+blur 20 px → 0 with opacity 0 → 1, 200 ms `cubic-bezier(0.4, 1, 0.75, 0.9)` (Facet: opacity only).
 
 ## 40. More core components and the remaining Qt Quick Controls
 
