@@ -8,10 +8,21 @@ QStandardItem *node(const QString &label, const QString &icon = {}, bool disable
     auto *item = new QStandardItem(label);
     if (!icon.isEmpty())
         item->setData(icon, Qt::DecorationRole);
-    if (disabled)
+    if (disabled) {
         item->setData(true, AntGalleryTreeModel::DisabledRole);
+        item->setEnabled(false);
+    }
     item->setEditable(false);
     return item;
+}
+
+void setCheckStates(QStandardItem *item, const QStringList &checked)
+{
+    for (int r = 0; r < item->rowCount(); ++r) {
+        QStandardItem *child = item->child(r);
+        child->setData(checked.contains(child->text()) ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
+        setCheckStates(child, checked);
+    }
 }
 
 } // namespace
@@ -40,7 +51,18 @@ QHash<int, QByteArray> AntGalleryTreeModel::roleNames() const
 {
     QHash<int, QByteArray> roles = QStandardItemModel::roleNames();
     roles.insert(DisabledRole, QByteArrayLiteral("disabled"));
+    roles.insert(Qt::CheckStateRole, QByteArrayLiteral("checkState"));
     return roles;
+}
+
+AntGalleryCheckTreeModel::AntGalleryCheckTreeModel(QObject *parent) : AntGalleryTreeModel(parent)
+{
+    QStandardItem *root = invisibleRootItem();
+    setCheckStates(root, {QStringLiteral("leaf selected"), QStringLiteral("sss"), QStringLiteral("parent 1-1")});
+    // Parents follow their children, like antd's conduction.
+    QStandardItem *parent1 = root->child(0);
+    parent1->setData(Qt::PartiallyChecked, Qt::CheckStateRole);
+    parent1->child(0)->setData(Qt::PartiallyChecked, Qt::CheckStateRole);
 }
 
 AntGalleryTableModel::AntGalleryTableModel(QObject *parent) : QStandardItemModel(parent)

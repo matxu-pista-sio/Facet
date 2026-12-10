@@ -219,10 +219,14 @@ AntGalleryPage {
     AntExample {
         title: "Tree"
         description: "TreeView with the style's TreeViewDelegate. The model's decoration role takes an Ant icon "
-                   + "name; FolderOutlined opens when expanded. The second tree is a directory tree."
+                   + "name; FolderOutlined opens when expanded. The second tree is a directory tree. checkable "
+                   + "adds antd's checkboxes from the model's checkState role, conducting to children and parents; "
+                   + "showLine draws the connector lines."
 
-        RowLayout {
-            spacing: 32
+        GridLayout {
+            columns: 2
+            columnSpacing: 32
+            rowSpacing: 24
             TreeView {
                 id: tree
                 implicitWidth: 300
@@ -250,6 +254,33 @@ AntGalleryPage {
                 Component.onCompleted: {
                     expandRecursively()
                     selectionModel.select(index(3, 0), ItemSelectionModel.ClearAndSelect | ItemSelectionModel.Rows)
+                }
+            }
+            TreeView {
+                id: checkTree
+                property bool checkable: true
+                implicitWidth: 300
+                implicitHeight: 8 * 28
+                clip: true
+                columnWidthProvider: () => checkTree.width
+                model: AntGalleryCheckTreeModel { }
+                selectionModel: ItemSelectionModel { }
+                delegate: TreeViewDelegate { }
+                Component.onCompleted: expandRecursively()
+            }
+            TreeView {
+                id: lineTree
+                property bool showLine: true
+                implicitWidth: 300
+                implicitHeight: 8 * 28
+                clip: true
+                columnWidthProvider: () => lineTree.width
+                model: AntGalleryTreeModel { }
+                selectionModel: ItemSelectionModel { }
+                delegate: TreeViewDelegate { }
+                Component.onCompleted: {
+                    expandRecursively()
+                    collapse(4)
                 }
             }
         }
