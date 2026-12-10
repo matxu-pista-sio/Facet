@@ -10,9 +10,24 @@
 //     }
 //     TabBar { card: true; ... }            // antd type="card"
 //     TabBar { Ant.size: Ant.Large; ... }   // 38 / 46 / 56px line tabs
+//     TabBar {                              // antd type="editable-card"
+//         editable: true
+//         onAddRequested: model.append(...)
+//         Repeater {
+//             model: tabs
+//             TabButton { text: model.title; onCloseRequested: tabs.remove(index) }
+//         }
+//     }
 //
-// `card` is a Facet.Ant addition: under `import QtQuick.Controls` it works at
-// run time; `import Facet.Ant` also makes it known to qmllint.
+// An editable TabBar draws card tabs, gives every TabButton antd's close
+// button (`closable`, true by default there; false keeps a tab) and ends with
+// the add button (hidden with hideAdd). TabButton emits closeRequested() from
+// its close button or the Delete / Backspace keys; TabBar emits
+// addRequested(). Adding and removing the tabs is up to the application.
+//
+// `card`, `editable`, `hideAdd`, `addRequested` and TabButton's `closable` /
+// `closeRequested` are Facet.Ant additions: under `import QtQuick.Controls`
+// they work at run time; `import Facet.Ant` also makes them known to qmllint.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
@@ -23,8 +38,16 @@ T.TabBar {
 
     // antd type="card": boxed tabs 2px apart, no ink bar.
     property bool card: false
+    // antd type="editable-card": card tabs with close buttons and an add button.
+    property bool editable: false
+    // Hide the add button of an editable TabBar (antd hideAdd).
+    property bool hideAdd: false
+
+    // The add button of an editable TabBar was clicked.
+    signal addRequested()
 
     readonly property AntToken __t: Ant.token
+    readonly property bool __card: card || editable
 
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
@@ -32,7 +55,7 @@ T.TabBar {
                              implicitContentHeight + topPadding + bottomPadding)
 
     // horizontalItemGutter (32) for line tabs, cardGutter (2) for cards.
-    spacing: card ? 2 : 32
+    spacing: __card ? 2 : 32
     padding: 0
     font.pixelSize: Ant.size === Ant.Large ? __t.fontSizeLG : __t.fontSize
 
@@ -56,7 +79,7 @@ T.TabBar {
         // antd's `transition: width 0.3s, left 0.3s` (CSS "ease").
         highlight: Item {
             z: 2
-            visible: !control.card && list.currentItem !== null
+            visible: !control.__card && list.currentItem !== null
             x: list.currentItem ? list.currentItem.x : 0
             width: list.currentItem ? list.currentItem.width : 0
             height: list.height
@@ -71,6 +94,21 @@ T.TabBar {
                 width: parent.width
                 height: control.__t.lineWidthBold
                 color: control.__t.colorPrimary
+            }
+        }
+
+        // The add button of editable tabs, cardGutter after the last tab.
+        footer: Item {
+            readonly property bool __shown: control.editable && !control.hideAdd
+            width: __shown ? control.spacing + addButton.width : 0
+            height: list.height
+            NavTabAddButton {
+                id: addButton
+                visible: parent.__shown
+                x: control.spacing
+                width: height
+                height: parent.height
+                onClicked: control.addRequested()
             }
         }
     }

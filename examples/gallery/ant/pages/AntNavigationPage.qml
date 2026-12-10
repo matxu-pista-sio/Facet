@@ -60,6 +60,62 @@ AntGalleryPage {
         }
     }
 
+    AntExample {
+        id: editableTabsExample
+        title: "Tabs: editable cards"
+        description: "TabBar { editable: true } is antd's editable-card type: tabs get a close button (closable: "
+                   + "false keeps one) and the bar ends with an add button. closeRequested() and addRequested() "
+                   + "let the application change its tabs; Delete or Backspace closes the focused tab."
+
+        ColumnLayout {
+            width: editableTabsExample.flow.width
+            spacing: 24
+
+            ListModel {
+                id: editableTabs
+                property int next: 4
+                ListElement { title: "Tab 1"; fixed: false }
+                ListElement { title: "Tab 2"; fixed: false }
+                ListElement { title: "Tab 3"; fixed: true }
+            }
+            TabBar {
+                id: editableBar
+                Layout.fillWidth: true
+                editable: true
+                onAddRequested: {
+                    editableTabs.append({ title: "New Tab " + editableTabs.next++, fixed: false })
+                    currentIndex = editableTabs.count - 1
+                }
+                Repeater {
+                    model: editableTabs
+                    delegate: TabButton {
+                        required property int index
+                        required property string title
+                        required property bool fixed
+                        text: title
+                        closable: !fixed
+                        onCloseRequested: editableTabs.remove(index)
+                    }
+                }
+            }
+            TabBar {
+                Layout.fillWidth: true
+                editable: true
+                Ant.size: Ant.Small
+                TabButton { text: "Small"; icon.name: "AppleOutlined" }
+                TabButton { text: "Tab 2" }
+            }
+            TabBar {
+                Layout.fillWidth: true
+                editable: true
+                hideAdd: true
+                Ant.size: Ant.Large
+                TabButton { text: "Large" }
+                TabButton { text: "No add button" }
+            }
+        }
+    }
+
     readonly property var menuItems: [
         { key: "sub1", label: "Navigation One", icon: "MailOutlined", children: [
             { key: "g1", label: "Item 1", type: "group", children: [

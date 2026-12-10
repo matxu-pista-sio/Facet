@@ -148,6 +148,7 @@ set(FACET_ANT_NAVIGATION_INTERNAL
     NavPagerItem.qml
     NavRowContent.qml
     NavStepItem.qml
+    NavTabAddButton.qml
 )
 
 # Display: Typography, Divider, Tag, Badge, Avatar, Card, Statistic, Empty, Result
