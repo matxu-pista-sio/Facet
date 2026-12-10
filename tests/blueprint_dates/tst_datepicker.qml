@@ -147,6 +147,30 @@ Item {
             compare(picker.displayYear, 2027)
         }
 
+        function test_caption() {
+            const picker = createPicker({ value: new Date(2026, 11, 10) })
+            const monthSelect = findChild(picker, "monthSelect")
+            const yearSelect = findChild(picker, "yearSelect")
+            compare(monthSelect.currentText, "December")
+            compare(yearSelect.currentText, "2026")
+            // Choosing a month in the menu shows it (and moves the day along).
+            monthSelect.activated(monthSelect.model.findIndex(o => o.value === 2))
+            compare(picker.displayMonth, 2)
+            compare(key(picker.value), "2026-3-10")
+            compare(monthSelect.currentText, "March")
+            // The menus follow the previous / next buttons.
+            mouseClick(findChild(picker, "nextButton"))
+            compare(picker.displayMonth, 3)
+            compare(monthSelect.currentText, "April")
+            yearSelect.activated(yearSelect.model.findIndex(o => o.value === 2027))
+            compare(picker.displayYear, 2027)
+            compare(yearSelect.currentText, "2027")
+            // The previous button hides at minDate's month.
+            const atMin = createPicker({ value: new Date(2026, 0, 10) })
+            verify(!findChild(atMin, "previousButton").enabled)
+            verify(findChild(atMin, "nextButton").enabled)
+        }
+
         function test_time() {
             const picker = createPicker({ value: new Date(2026, 11, 10, 14, 35), timePrecision: "minute" })
             const minute = findChild(picker, "minute")

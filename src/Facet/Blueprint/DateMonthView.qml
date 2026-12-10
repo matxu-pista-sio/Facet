@@ -200,6 +200,7 @@ Item {
 
             CaptionSelect {
                 id: monthSelect
+                objectName: "monthSelect"
                 hugText: true
                 rtl: root.mirrored
                 model: root.__monthOptions
@@ -209,6 +210,7 @@ Item {
             }
             CaptionSelect {
                 id: yearSelect
+                objectName: "yearSelect"
                 rtl: root.mirrored
                 model: root.__yearOptions
                 currentIndex: root.__yearOptions.findIndex(o => o.value === root.year)
@@ -224,6 +226,7 @@ Item {
 
         NavButton {
             id: previousButton
+            objectName: "previousButton"
             visible: root.navigation === "both" || root.navigation === "previous"
             x: {
                 const start = root.navigation === "both" ? caption.width - 60 : 0
@@ -236,6 +239,7 @@ Item {
         }
         NavButton {
             id: nextButton
+            objectName: "nextButton"
             visible: root.navigation === "both" || root.navigation === "next"
             x: {
                 const start = caption.width - 30
