@@ -168,9 +168,13 @@ set(FACET_BLUEPRINT_DATES_CONTROLS
     WeekNumberColumn.qml
 )
 set(FACET_BLUEPRINT_DATES_COMPONENTS
+    DatePicker.qml
+    TimePicker.qml
 )
 set(FACET_BLUEPRINT_DATES_INTERNAL
     DateDay.qml
+    DateMonthView.qml
+    DateShortcuts.qml
     DateUtils.js
 )
 # A JS library the date components import by file name; no qmldir entry.
