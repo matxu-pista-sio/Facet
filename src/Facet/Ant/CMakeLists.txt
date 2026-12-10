@@ -99,10 +99,12 @@ set(FACET_ANT_SELECTION_INTERNAL
     SelectionRadioButtonItem.qml
     SelectionRadioIndicator.qml
     SelectionSliderHandle.qml
+    SelectionSliderMarks.qml
     SelectionSpinDots.qml
     SelectionSwitchIndicator.qml
     SelectionValueTip.qml
     SelectionWave.qml
+    slidermarks.js
 )
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm
@@ -255,8 +257,17 @@ set(FACET_ANT_DATES_INTERNAL
 set(FACET_ANT_SELECT_CONTROLS
 )
 set(FACET_ANT_SELECT_COMPONENTS
+    AutoComplete.qml
+    Cascader.qml
+    Select.qml
 )
 set(FACET_ANT_SELECT_INTERNAL
+    CascaderColumn.qml
+    selectoptions.js
+    SelectOption.qml
+    SelectPopup.qml
+    SelectSuffix.qml
+    SelectTag.qml
 )
 
 # Color: ColorPicker

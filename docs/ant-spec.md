@@ -829,7 +829,101 @@ _Section 11: to be measured._
 
 ## 12. Select modes, AutoComplete, Cascader; Switch and Slider extras
 
-_Section 12: to be measured._
+Measured the same way (a separate reference page rendered with the harness's build script) plus
+`select/style/select-input*.js`, `select/style/dropdown.js`, `cascader/style/columns.js`, `switch/style`
+and `slider/style`. Renders: `screenshots/2026-12-10_missing-components/ant-select/`.
+
+### 12.1 Select, multiple / tags (`.ant-select-multiple`)
+* Box as §4.4 but padding `1 11 1 3` (SM `1 7 1 3`): `multi-padding-base = (height − itemHeight) / 2`
+  = 4, padding-block = base − 2 (INTERNAL_FIXED_ITEM_MARGIN) − lineWidth = 1, padding-start = base −
+  lineWidth = 3. Content starts at x 4, y 2 and ends 6 px (showArrowPaddingInlineEnd − 12) before the
+  12 px arrow; `cursor: text` (showSearch is on by default).
+* Tags (`.ant-select-selection-item`): **multipleItemHeight 24** (= controlHeightSM; SM 16 =
+  controlHeightXS, LG 32 = controlHeight), 1 px transparent border, margin `2 4 2 0`, padding `0 4 0 8`,
+  radius 4 (SM 2 = borderRadiusXS, LG 6 = borderRadius), bg colorFillSecondary (#000/6% | #fff/12%),
+  text 14 (LG 16) with line-height = itemHeight − 2. Label then margin 4, then the remove icon:
+  `CloseOutlined` **10 px**, colorIcon (#000/45% | #fff/45%) → hover colorIconHover. Width of "Jack":
+  1 + 8 + 28.8 + 4 + 10 + 4 + 1 = 56.8. Disabled: no remove icon, text colorTextDisabled, tag bg
+  unchanged, box bg colorBgContainerDisabled. **Filled variant: tags colorBgContainer with a 1 px
+  colorSplit border** (#050505/6% | #fdfdfd/12%), transparent again when disabled.
+* Tags wrap; rows are itemHeight + 4 apart (28: three rows → 88 high box). The search input follows the
+  last tag: min width 4, line-height itemHeight + 4. Placeholder: x = content + 8
+  (inputPaddingHorizontalBase − padding-block − 2 × lineWidth), vertically centered, colorTextPlaceholder.
+* `maxTagCount`: the rest becomes one non-closable tag "**+ N ...**" (`maxTagPlaceholder`);
+  `"responsive"` keeps one line. `maxCount`: options beyond it become disabled (deselecting works).
+* Suffix: `DownOutlined` 12 px colorTextQuaternary; **`SearchOutlined` while open with showSearch**;
+  `LoadingOutlined` spinning when `loading`. allowClear: `CloseCircleFilled` 12 px fades in (opacity
+  0.2 s) **on hover and focus-within** while the arrow fades out; colorTextQuaternary → hover colorIcon.
+* Single + open: the value at **opacity 0.25**; once a search text is typed it is hidden and the input
+  shows the text.
+* Keyboard (rc-select): Up/Down move the active option (wrapping, skipping disabled and groups), Enter
+  toggles it, Backspace with an empty search removes the last tag, Escape closes. A new search text makes
+  the first option active (defaultActiveFirstOption).
+* Filtering (rc-select useFilterOptions): case-insensitive `includes` on the option **value** (group
+  title for groups; a matching group keeps all its options), or on `optionFilterProp`; `filterOption`
+  function(input, option) or false. Tags mode offers the search text as the first option unless an
+  option has that value, and lists values that are not options after the options (sorted).
+
+### 12.2 Select dropdown rows (`.ant-select-item`)
+* Option 32 high (optionHeight = controlHeight), padding `5 12`, radius 4 (borderRadiusSM), 14/22.
+  Active (hover/keyboard) optionActiveBg = colorFillTertiary (#000/4% | #fff/8%); selected
+  optionSelectedBg = controlItemBgActive (#e6f4ff | #15325b) + **fontWeight 600**; selected + active
+  controlItemBgActiveHover (#bae0ff | #15417e); disabled colorTextDisabled (selected+disabled bg
+  colorBgContainerDisabled). Runs of selected options **join** (no radius between them).
+* Multiple: a selected option shows `CheckOutlined` **14 px colorPrimary** at the right (content width
+  shrinks by 14).
+* Group title: same 32 px row, **12 px (fontSizeSM) colorTextDescription**, line 18.86, block layout
+  (top-aligned at padding 5, not centered). Grouped options: padding-left 24 (controlPaddingHorizontal × 2).
+* Empty (`notFoundContent`): `.ant-select-item-empty` padding `5 12`, a small Empty (margin 8, simple
+  image **35 px** = controlHeightLG × 0.875, margin-bottom 8, "No data" 14/22 colorTextDescription) →
+  91 px; dropdown 99 px. `notFoundContent={null}` hides the dropdown.
+* Dropdown 4 px below the box, padding 4, radius 8, colorBgElevated, boxShadowSecondary; listHeight 256.
+
+### 12.3 AutoComplete (`.ant-select-auto-complete`, combobox mode)
+Box = single Select without suffix (padding `4 11`, text at x 12) = the Input box; `cursor: text`.
+Dropdown rows as §12.2 (no check marks); **the first option is active** while open; no dropdown when
+nothing matches (no default notFoundContent). Default filter as §12.1 (value).
+
+### 12.4 Cascader (`.ant-cascader`)
+* Box = single Select, default width **184** (controlWidth), `cursor: pointer`; value = labels joined
+  " / "; **allowClear defaults to true**.
+* Dropdown: padding 0, columns side by side. Column (`.ant-cascader-menu`): **min-width 111**
+  (controlItemWidth), **height 180** (dropdownHeight), padding 4 (menuPadding), scrolls, `border-inline-end
+  1 px colorSplit` except the last.
+* Item: padding `5 12` (optionPadding), 14/22, radius 4, max-width 400, `transition all 0.2s`; hover
+  controlItemBgHover; on the active path (`-active`) **controlItemBgActive + fontWeight 600**; disabled
+  colorTextDisabled. Expand icon `RightOutlined` **12 px (fontSizeIcon) colorIcon**, margin-start 4.
+* Search: one column of matching paths ("Zhejiang / Hangzhou / West Lake"), keyword in colorHighlight;
+  showSearch.limit 50.
+
+### 12.5 Switch inner content (`.ant-switch-inner`)
+* checkedChildren / unCheckedChildren: **12 px (fontSizeSM) colorTextLightSolid**, line-height =
+  track height (22 | SM 16); icons 12 px.
+* Inner padding: innerMinMargin = handleSize / 2 (**9**, SM 6) on the far side, innerMaxMargin =
+  handleSize + 3 × trackPadding (**24**, SM 18) on the handle side; they swap when toggled. Track width
+  = max(44 | SM 28, wider content + 33 | SM 24): "ON"/"OFF" → **57**, "1"/"0" → 44, icons → 45,
+  "Notifications"/"Off" → 98.4; small "ON"/"OFF" → 48.
+* Positions: the visible content sits at innerMinMargin (checked) / innerMaxMargin (unchecked); the other
+  waits outside: checked content at −(content + 2), unchecked at width + 2. Margins animate 0.2 s
+  ease-in-out with the handle.
+
+### 12.6 Slider marks and dots (`.ant-slider-with-marks`)
+* With marks the root's margin-bottom is **30** (marginPartWithMark = controlHeightLG − handleSize).
+* Dots (`.ant-slider-dot`): **8 × 8**, 2 px border (handleLineWidth), radius 50 %, fill colorBgElevated,
+  centered on the value on the rail; border dotBorderColor = colorBorderSecondary (#f0f0f0 | #303030),
+  **colorFillContentHover (#000/15%) while the slider is hovered**, dotActiveBorderColor =
+  colorPrimaryBorder (#91caff | #15325b) inside the selected range; disabled colorBgContainerDisabled.
+  Marks always get a dot; `dots` adds one per step.
+* Labels (`.ant-slider-mark-text`): 14/22, centered under the dot at y 12 (strip bottom); vertical:
+  centered on the value, **x = strip + 5** (railSize × 3 + marginFull). Inside the range colorText, else
+  colorTextDescription; a mark can carry its own style (antd demo: `#f50`, bold).
+* `included={false}`: no track and **no active marks or dots**. Range: active = between the handles.
+* `step={null}`: values snap to marks only.
+
+Facet mapping: `Select { mode: "multiple" | "tags" }` (ComboBox stays the Qt-model single select),
+`AutoComplete` (an Input), `Cascader`; `Switch { checkedText; uncheckedText; checkedIcon; uncheckedIcon }`;
+`Slider` / `RangeSlider { marks; dots; included }` — antd's `step={null}` is stepSize 0 with a snapMode
+other than NoSnap.
 
 ## 13. Table sorting and pagination, Pagination extras, editable Tabs, checkable Tree
 
