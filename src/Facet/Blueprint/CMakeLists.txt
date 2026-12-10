@@ -163,11 +163,26 @@ set(FACET_BLUEPRINT_DATA_INTERNAL
 
 # Dates (@blueprintjs/datetime): calendar controls, DatePicker, DateInput, TimePicker, ...
 set(FACET_BLUEPRINT_DATES_CONTROLS
+    DayOfWeekRow.qml
+    MonthGrid.qml
+    WeekNumberColumn.qml
 )
 set(FACET_BLUEPRINT_DATES_COMPONENTS
+    DateInput.qml
+    DatePicker.qml
+    DateRangeInput.qml
+    DateRangePicker.qml
+    TimePicker.qml
 )
 set(FACET_BLUEPRINT_DATES_INTERNAL
+    DateDay.qml
+    DateMonthView.qml
+    DatePopover.qml
+    DateShortcuts.qml
+    DateUtils.js
 )
+# A JS library the date components import by file name; no qmldir entry.
+set_source_files_properties(DateUtils.js PROPERTIES QT_QML_SKIP_QMLDIR_ENTRY TRUE)
 
 # Select (@blueprintjs/select): Select, Suggest, MultiSelect, Omnibar, and TagInput
 set(FACET_BLUEPRINT_SELECT_CONTROLS
