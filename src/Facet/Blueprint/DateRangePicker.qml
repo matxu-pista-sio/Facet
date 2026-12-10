@@ -64,10 +64,11 @@ T.Control {
     readonly property bool __single: singleMonthOnly || DateUtils.isSameMonth(minDate, maxDate)
     readonly property int __minMonth: DateUtils.monthIndex(minDate.getFullYear(), minDate.getMonth())
     readonly property int __maxMonth: DateUtils.monthIndex(maxDate.getFullYear(), maxDate.getMonth())
-    readonly property bool __hasShortcuts: shortcuts === true || (Array.isArray(shortcuts) && shortcuts.length > 0)
+    // An array set from C++ or createObject() arrives as an array-like list.
+    readonly property bool __hasShortcuts: shortcuts === true || (!!shortcuts && shortcuts.length > 0)
     readonly property var __shortcutList: shortcuts === true
         ? DateUtils.defaultShortcuts(allowSingleDayRange, timePrecision.length > 0, false)
-        : Array.isArray(shortcuts) ? shortcuts : []
+        : !!shortcuts && shortcuts.length > 0 ? Array.from(shortcuts) : []
     property var __hoverValue: null
     // The times of the two boundaries (Blueprint keeps them apart from the days).
     property var __time: [null, null]
@@ -285,6 +286,7 @@ T.Control {
 
                 DateMonthView {
                     id: leftView
+                    objectName: "leftMonthView"
                     year: control.leftYear
                     month: control.leftMonth
                     navigation: control.__single || !control.contiguousCalendarMonths ? "both" : "previous"
@@ -313,6 +315,7 @@ T.Control {
 
                 DateMonthView {
                     id: rightView
+                    objectName: "rightMonthView"
                     visible: !control.__single
                     year: control.rightYear
                     month: control.rightMonth

@@ -228,6 +228,8 @@ T.Control {
                                 readonly property string shownText: control.__text(unit, control.__time)
                                 readonly property bool invalid: !control.__valid(unit, parseInt(text, 10))
 
+                                // "hour24", "hour12", "minute", "second" or "ms".
+                                objectName: unit
                                 width: 32
                                 height: 28
                                 enabled: control.enabled

@@ -332,6 +332,8 @@ Item {
                             readonly property bool disabledDay: !DateUtils.isDayInRange(date, root.minDate, root.maxDate)
                             readonly property bool hidden: root.hideOutsideDays && outside
 
+                            // "day:2026-12-10", for tests and UI automation.
+                            objectName: "day:" + date.getFullYear() + "-" + (date.getMonth() + 1) + "-" + date.getDate()
                             width: root.__cell
                             height: root.__cell
 

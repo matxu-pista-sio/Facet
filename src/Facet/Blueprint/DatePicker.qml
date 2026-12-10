@@ -62,13 +62,14 @@ T.Control {
 
     readonly property bool dark: Blueprint.dark
     readonly property var __initial: DateUtils.initialMonth(initialMonth, value, minDate, maxDate)
-    readonly property bool __hasShortcuts: shortcuts === true || (Array.isArray(shortcuts) && shortcuts.length > 0)
+    // An array set from C++ or createObject() arrives as an array-like list.
+    readonly property bool __hasShortcuts: shortcuts === true || (!!shortcuts && shortcuts.length > 0)
     readonly property var __shortcutList: {
         if (shortcuts === true)
             return DateUtils.defaultShortcuts(true, timePrecision.length > 0, true)
-        if (!Array.isArray(shortcuts))
+        if (!shortcuts || !(shortcuts.length > 0))
             return []
-        return shortcuts.map(s => ({ label: s.label, dateRange: [s.date, null], includeTime: s.includeTime }))
+        return Array.from(shortcuts).map(s => ({ label: s.label, dateRange: [s.date, null], includeTime: s.includeTime }))
     }
     property bool __updating
 
@@ -177,6 +178,7 @@ T.Control {
 
             DateMonthView {
                 id: monthView
+                objectName: "monthView"
                 x: (content.width - width) / 2
                 year: control.displayYear
                 month: control.displayMonth
