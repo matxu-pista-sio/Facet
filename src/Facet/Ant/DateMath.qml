@@ -181,23 +181,48 @@ QtObject {
     // ---- Formatting and parsing -------------------------------------------
 
     // Formats d with a Qt format string extended with gggg / ww / w / wo / q,
-    // or calls `format` when it is a function.
-    function format(d: var, format: var): string {
+    // or calls `fmt` when it is a function.
+    function format(d: var, fmt: var): string {
         if (!isDate(d))
             return ""
-        if (typeof format === "function")
-            return String(format(d))
-        const f = String(format)
-        let out = ""
+        if (typeof fmt === "function")
+            return String(fmt(d))
+        const f = String(fmt)
+        // Split into Qt format runs and literal text, then quote the literals
+        // (merged, so the quotes of two neighbours do not read as an
+        // escaped quote).
+        const parts = []
+        const literal = t => {
+            if (parts.length > 0 && parts[parts.length - 1].literal)
+                parts[parts.length - 1].text += t
+            else
+                parts.push({ literal: true, text: t })
+        }
         let i = 0
         while (i < f.length) {
             const c = f[i]
             if (c === "'") {
-                // Quoted literal: copy through to the closing quote ('' is a quote).
+                if (f[i + 1] === "'") {
+                    literal("'")
+                    i += 2
+                    continue
+                }
+                // Quoted text up to the closing quote; '' inside is a quote.
                 let j = i + 1
-                while (j < f.length && !(f[j] === "'" && f[j + 1] !== "'"))
-                    j += f[j] === "'" ? 2 : 1
-                out += f.slice(i, j + 1)
+                let t = ""
+                while (j < f.length) {
+                    if (f[j] === "'") {
+                        if (f[j + 1] === "'") {
+                            t += "'"
+                            j += 2
+                            continue
+                        }
+                        break
+                    }
+                    t += f[j]
+                    ++j
+                }
+                literal(t)
                 i = j + 1
                 continue
             }
@@ -205,48 +230,50 @@ QtObject {
             while (i + run < f.length && f[i + run] === c)
                 ++run
             if (c === "g") {
-                out += "'" + weekYear(d) + "'"
+                literal(String(weekYear(d)))
             } else if (c === "w") {
                 const w = weekNumber(d)
                 if (f[i + run] === "o") {
-                    out += "'" + ordinal(w) + "'"
+                    literal(ordinal(w))
                     ++run
                 } else {
-                    out += "'" + (run >= 2 && w < 10 ? "0" + w : String(w)) + "'"
+                    literal(run >= 2 && w < 10 ? "0" + w : String(w))
                 }
             } else if (c === "q") {
-                out += "'" + quarter(d) + "'"
+                literal(String(quarter(d)))
+            } else if (/[A-Za-z]/.test(c)) {
+                parts.push({ literal: false, text: f.slice(i, i + run) })
             } else {
-                out += f.slice(i, i + run)
+                literal(f.slice(i, i + run))
             }
             i += run
         }
-        return d.toLocaleString(locale, out)
+        const qt = parts.map(p => p.literal ? "'" + p.text.replace(/'/g, "''") + "'" : p.text).join("")
+        return d.toLocaleString(locale, qt)
     }
 
-    // Parses text written in `format`; returns null unless formatting the
+    // Parses text written in `fmt`; returns null unless formatting the
     // result gives the same text back (strict, like antd).
-    function parse(text: string, format: var): var {
+    function parse(text: string, fmt: var): var {
         const t = String(text).trim()
-        if (t.length === 0 || typeof format === "function")
+        if (t.length === 0 || typeof fmt === "function")
             return null
-        const f = String(format)
+        const f = String(fmt)
+        const tokens = f.replace(/'[^']*'/g, "")
         let d = null
-        if (/(^|[^'])(g|w)/.test(f.replace(/'[^']*'/g, ""))) {
+        if (/[gw]/.test(tokens)) {
             // Week formats: the week-based year and the week number.
             const m = /(\d{4})\D+(\d{1,2})/.exec(t)
-            if (m) {
-                const year = parseInt(m[1], 10), week = parseInt(m[2], 10)
-                d = addDays(firstWeekStart(year), (week - 1) * 7)
-            }
-        } else if (/q/.test(f.replace(/'[^']*'/g, ""))) {
+            if (m)
+                d = addDays(firstWeekStart(parseInt(m[1], 10)), (parseInt(m[2], 10) - 1) * 7)
+        } else if (/q/.test(tokens)) {
             const m = /(\d{4})\D+([1-4])/.exec(t)
             if (m)
                 d = new Date(parseInt(m[1], 10), (parseInt(m[2], 10) - 1) * 3, 1)
         } else {
             d = Date.fromLocaleString(locale, t, f)
         }
-        if (!isDate(d) || this.format(d, f) !== t)
+        if (!isDate(d) || root.format(d, f) !== t)
             return null
         return d
     }

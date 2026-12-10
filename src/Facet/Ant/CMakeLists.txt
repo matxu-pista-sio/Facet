@@ -235,10 +235,20 @@ set(FACET_ANT_DATES_CONTROLS
     WeekNumberColumn.qml
 )
 set(FACET_ANT_DATES_COMPONENTS
+    DatePicker.qml
 )
 set(FACET_ANT_DATES_INTERNAL
     DateCell.qml
     DateMath.qml
+    DatePanel.qml
+    PickerChevron.qml
+    PickerDropdown.qml
+    PickerFooter.qml
+    PickerHeader.qml
+    PickerPresets.qml
+    PickerSuffix.qml
+    PickerTimeColumn.qml
+    PickerTimePanel.qml
 )
 
 # Select: Select (multiple / tags / search / clear), AutoComplete, Cascader
