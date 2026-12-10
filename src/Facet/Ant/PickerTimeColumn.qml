@@ -33,15 +33,14 @@ ListView {
     }
 
     function scrollToSelected(animated: bool) {
-        if (selectedIndex < 0)
+        if (selectedIndex < 0 || height <= 0)
             return
-        const target = selectedIndex * cellHeight
         scroll.stop()
         if (animated) {
-            scroll.to = target
+            scroll.to = originY + selectedIndex * cellHeight
             scroll.start()
         } else {
-            contentY = target
+            positionViewAtIndex(selectedIndex, ListView.Beginning)
         }
     }
 
@@ -52,6 +51,12 @@ ListView {
     interactive: contentHeight > height
     onSelectedIndexChanged: scrollToSelected(visible)
     onHeightChanged: scrollToSelected(false)
+    onCountChanged: scrollToSelected(false)
+    // Opening the panel shows the selected cells at the top.
+    onVisibleChanged: {
+        if (visible)
+            scrollToSelected(false)
+    }
 
     footer: Item {
         width: 1

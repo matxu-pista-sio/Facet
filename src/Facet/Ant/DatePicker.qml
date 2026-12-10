@@ -104,8 +104,9 @@ TextField {
     // ---- Input -----------------------------------------------------------------
 
     // antd sizes the input like <input size>: the format's length + 2, at
-    // least 12 characters (10 for times).
-    readonly property int __inputSize: Math.max(10, __m.format(new Date(2026, 11, 28, 23, 59, 59), displayFormat).length) + 2
+    // least 12 characters.
+    // (Qt's AP counts as antd's A; quotes count as antd's brackets.)
+    readonly property int __inputSize: Math.max(10, displayFormat.replace(/AP|ap/g, "A").length) + 2
     readonly property real __inputWidth: Math.round(font.pixelSize * (0.5795 * (__inputSize - 1) + 1.914))
     readonly property real __suffixWidth: __t.paddingXS / 2 + __t.fontSize
 

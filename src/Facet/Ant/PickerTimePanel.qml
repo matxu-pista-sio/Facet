@@ -36,6 +36,11 @@ Item {
     property real contentHeight: 28 * 8
     property real topPadding: showHeader ? 0 : token.paddingXXS
     property bool mirrored
+    // The keyboard's column (index into `columns`), tinted like antd's
+    // active column; -1 for none.
+    property int activeColumn: -1
+    // "hour", "minute", "second" and "meridiem", as shown.
+    readonly property var columns: __columns
 
     signal picked(var date)
 
@@ -145,6 +150,19 @@ Item {
                          : modelData === "second" ? (root.__second < 0 ? undefined : root.__second)
                          : (root.__hour < 0 ? undefined : root.__hour >= 12 ? 1 : 0)
             onPicked: v => root.__pick(column.modelData, v)
+
+            // antd's active column: controlItemBgActive at 20% opacity.
+            Rectangle {
+                visible: column.index === root.activeColumn
+                parent: root
+                x: column.x
+                y: column.y
+                width: column.width
+                height: column.height
+                color: Qt.rgba(root.token.controlItemBgActive.r, root.token.controlItemBgActive.g,
+                               root.token.controlItemBgActive.b, 0.2)
+                z: -1
+            }
 
             // The column's start border (columns after the first).
             Rectangle {
