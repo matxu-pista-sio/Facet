@@ -105,6 +105,7 @@ Column {
 
                             required property var modelData
 
+                            objectName: "preset:" + String(modelData).toLowerCase()
                             readonly property color value: Qt.color(modelData)
                             readonly property bool checked: root.colorModel.hasValue
                                 && root.colorModel.color.toString() === preset.value.toString()

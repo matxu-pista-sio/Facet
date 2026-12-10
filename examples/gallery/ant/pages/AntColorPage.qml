@@ -13,11 +13,12 @@ AntGalleryPage {
                + "sliders, HEX / HSB / RGB inputs and presets). value is a QML color; changed() fires while you "
                + "drag, changeComplete() when you let go."
 
+    // antd's recommended presets. QML colors put the alpha first (#AARRGGBB).
     readonly property var recommended: [
-        "#000000", "#000000E0", "#000000A6", "#00000073", "#00000040", "#00000026", "#0000001A", "#00000012",
-        "#0000000A", "#00000005", "#F5222D", "#FA8C16", "#FADB14", "#8BBB11", "#52C41A", "#13A8A8", "#1677FF",
-        "#2F54EB", "#722ED1", "#EB2F96", "#F5222D4D", "#FA8C164D", "#FADB144D", "#8BBB114D", "#52C41A4D",
-        "#13A8A84D", "#1677FF4D", "#2F54EB4D", "#722ED14D", "#EB2F964D"
+        "#000000", "#E0000000", "#A6000000", "#73000000", "#40000000", "#26000000", "#1A000000", "#12000000",
+        "#0A000000", "#05000000", "#F5222D", "#FA8C16", "#FADB14", "#8BBB11", "#52C41A", "#13A8A8", "#1677FF",
+        "#2F54EB", "#722ED1", "#EB2F96", "#4DF5222D", "#4DFA8C16", "#4DFADB14", "#4D8BBB11", "#4D52C41A",
+        "#4D13A8A8", "#4D1677FF", "#4D2F54EB", "#4D722ED1", "#4DEB2F96"
     ]
 
     AntExample {

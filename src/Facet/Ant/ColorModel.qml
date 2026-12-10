@@ -130,16 +130,18 @@ QtObject {
         }
     }
 
-    // FastColor.toHsv: r, g, b in 0..255 -> { h: 0..360 (whole degrees), s, b: 0..1 }.
+    // FastColor.toHsv: r, g, b in 0..255 -> { h: 0..360, s, b: 0..1 }. The hue
+    // is kept exact (FastColor rounds it, but only for display) so that the
+    // color converts back to the same r, g, b.
     function rgbToHsb(r, g, b) {
         const max = Math.max(r, g, b)
         const min = Math.min(r, g, b)
         const delta = max - min
         let h = 0
         if (delta !== 0) {
-            h = Math.round(60 * (r === max ? (g - b) / delta + (g < b ? 6 : 0)
-                                 : g === max ? (b - r) / delta + 2
-                                 : (r - g) / delta + 4))
+            h = 60 * (r === max ? (g - b) / delta + (g < b ? 6 : 0)
+                      : g === max ? (b - r) / delta + 2
+                      : (r - g) / delta + 4)
         }
         return { h: h, s: max === 0 ? 0 : delta / max, b: max / 255 }
     }

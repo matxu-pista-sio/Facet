@@ -46,6 +46,7 @@ Column {
 
         ColorSwatch {
             x: root.mirrored ? 0 : parent.width - width
+            objectName: "clearSwatch"
             width: root.token.controlHeightSM
             height: root.token.controlHeightSM
             token: root.token
@@ -66,6 +67,7 @@ Column {
     }
 
     ColorPalette {
+        objectName: "colorPalette"
         width: parent.width
         token: root.token
         hueColor: root.colorModel.hueColor
@@ -98,6 +100,7 @@ Column {
             ColorSlider {
                 width: parent.width
                 y: root.disabledAlpha ? (parent.height - height) / 2 : 0
+                objectName: "hueSlider"
                 token: root.token
                 value: root.colorModel.hue / 360
                 handleColor: root.colorModel.hueColor
@@ -114,6 +117,7 @@ Column {
             }
             ColorSlider {
                 visible: !root.disabledAlpha
+                objectName: "alphaSlider"
                 width: parent.width
                 y: parent.height - height
                 token: root.token
@@ -161,6 +165,7 @@ Column {
 
         ColorFormatSelect {
             id: formatSelect
+            objectName: "formatSelect"
             visible: !root.disabledFormat
             x: root.mirrored ? parent.width - width : 0
             width: implicitWidth
@@ -178,6 +183,7 @@ Column {
             TextField {
                 id: hexInput
 
+                objectName: "hexInput"
                 visible: root.format !== "rgb" && root.format !== "hsb"
                 width: parent.width
                 Ant.size: Ant.Small
@@ -200,6 +206,10 @@ Column {
                         root.edited()
                         root.committed()
                     }
+                    // antd keeps six digits in the field; eight pasted digits
+                    // carry their alpha into the color, not into the text.
+                    if (text.length > 6)
+                        text = Qt.binding(() => root.colorModel.hexString(false).slice(1))
                 }
 
                 // antd's "#" prefix in colorTextPlaceholder.
@@ -214,42 +224,65 @@ Column {
                 }
             }
 
+            // R, G, B (0..255) or H (0..360), S and B (0..100%), marginXXS apart.
             Row {
-                visible: !hexInput.visible
+                visible: root.format === "rgb"
                 spacing: root.token.marginXXS
                 layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
 
                 Repeater {
-                    model: 3
+                    model: ["Red", "Green", "Blue"]
 
                     delegate: ColorStepper {
-                        id: channel
-
                         required property int index
-                        readonly property bool hsb: root.format === "hsb"
+                        required property string modelData
 
+                        objectName: "rgb" + index
                         width: (inputs.fieldsWidth - 2 * root.token.marginXXS) / 3
                         token: root.token
-                        to: hsb ? (index === 0 ? 360 : 100) : 255
-                        suffix: hsb && index > 0 ? "%" : ""
-                        value: hsb ? (index === 0 ? Math.round(root.colorModel.hue)
-                                                  : Math.round((index === 1 ? root.colorModel.saturation : root.colorModel.brightness) * 100))
-                                   : root.colorModel.rgb[index]
+                        to: 255
+                        value: root.colorModel.rgb[index]
 
-                        Accessible.name: hsb ? ["Hue", "Saturation", "Brightness"][index] : ["Red", "Green", "Blue"][index]
+                        Accessible.name: modelData
 
                         onValueModified: {
                             root.__fill()
-                            if (hsb) {
-                                const h = index === 0 ? value : root.colorModel.hue
-                                const s = index === 1 ? value / 100 : root.colorModel.saturation
-                                const b = index === 2 ? value / 100 : root.colorModel.brightness
-                                root.colorModel.setHsb(h, s, b)
-                            } else {
-                                const rgb = root.colorModel.rgb.slice()
-                                rgb[index] = value
-                                root.colorModel.setRgba(rgb[0], rgb[1], rgb[2], root.colorModel.alpha)
-                            }
+                            const rgb = root.colorModel.rgb.slice()
+                            rgb[index] = value
+                            root.colorModel.setRgba(rgb[0], rgb[1], rgb[2], root.colorModel.alpha)
+                            root.edited()
+                            root.committed()
+                        }
+                    }
+                }
+            }
+            Row {
+                visible: root.format === "hsb"
+                spacing: root.token.marginXXS
+                layoutDirection: root.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+
+                Repeater {
+                    model: ["Hue", "Saturation", "Brightness"]
+
+                    delegate: ColorStepper {
+                        required property int index
+                        required property string modelData
+
+                        objectName: "hsb" + index
+                        width: (inputs.fieldsWidth - 2 * root.token.marginXXS) / 3
+                        token: root.token
+                        to: index === 0 ? 360 : 100
+                        suffix: index === 0 ? "" : "%"
+                        value: index === 0 ? Math.round(root.colorModel.hue)
+                             : Math.round((index === 1 ? root.colorModel.saturation : root.colorModel.brightness) * 100)
+
+                        Accessible.name: modelData
+
+                        onValueModified: {
+                            root.__fill()
+                            root.colorModel.setHsb(index === 0 ? value : root.colorModel.hue,
+                                                   index === 1 ? value / 100 : root.colorModel.saturation,
+                                                   index === 2 ? value / 100 : root.colorModel.brightness)
                             root.edited()
                             root.committed()
                         }
@@ -260,6 +293,7 @@ Column {
 
         ColorStepper {
             id: alphaInput
+            objectName: "alphaInput"
             visible: !root.disabledAlpha
             x: root.mirrored ? 0 : parent.width - width
             // colorPickerAlphaInputWidth
@@ -295,6 +329,7 @@ Column {
         }
     }
     ColorPresets {
+        objectName: "colorPresets"
         visible: root.__hasPresets
         width: parent.width
         token: root.token

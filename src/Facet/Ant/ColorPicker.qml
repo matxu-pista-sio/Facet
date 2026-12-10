@@ -201,6 +201,7 @@ T.AbstractButton {
     Popover {
         id: popover
 
+        objectName: "colorPickerPopup"
         trigger: control.trigger
         placement: control.placement
         arrow: control.arrow
