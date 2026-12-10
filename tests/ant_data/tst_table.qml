@@ -110,6 +110,7 @@ Item {
             ]
             wait(0)                              // let the old header delegates go
             const header = findChild(table, "header:name")
+            waitForPolish(header.parent)         // the header row lays out the new cells
             mouseClick(header)
             compare(table.sortOrder, "descend")
             mouseClick(header)
