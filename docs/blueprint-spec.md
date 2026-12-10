@@ -518,7 +518,80 @@ Solid tags are identical in dark. Minimal tag icons stay at the rest color on ho
 
 ## 38. Date & time (@blueprintjs/datetime 6.3.6)
 
-_Section 38: to be measured._
+Measured from `tools/blueprint-reference/src/dates.jsx` (light/dark, forced states). Facet:
+`DatePicker`, `DateRangePicker`, `TimePicker`, `DateInput`, `DateRangeInput`, and the Qt calendar
+controls `MonthGrid`, `DayOfWeekRow`, `WeekNumberColumn`.
+
+**DatePicker** (`.bp6-datepicker > .bp6-datepicker-content > .rdp`):
+* Container: padding 4, radius 4, bg L #ffffff D #2f343c (the popover color), font 14/18, no border or
+  shadow of its own (a DateInput popover supplies them). Basic size 229×223 (5 weeks).
+* Month (`.rdp-month`): margin 0 4, width = max(210 (240 with week numbers), caption); table 7×30
+  centered in it. Height = caption 35 + header 30 + weeks × 30 (**4–6 weeks**: react-day-picker
+  shows only the weeks of the month, `showOutsideDays`).
+* Caption: 30 high + padding-bottom 4 + border-bottom 1px **#111418/15% in both themes** (no dark
+  override). Single picker: [month select][year select] at the start, [prev][next] at the end
+  (space-between). Selects are minimal HTMLSelects: height 30, padding `0 16 0 4`, font **600**,
+  width = widest option (+ the select's own few px); the month caret (`double-caret-vertical` 16,
+  muted) sits **2px after the shown month name** (`useMonthSelectRightOffset`), the year caret at
+  right 2. Nav buttons: minimal 30×30, `chevron-left/right`; hover bg L #404854/8% D #5f6b7c/24%;
+  a button that cannot move is `visibility: hidden` (keeps its room). `reverseMonthAndYearMenus`
+  swaps the selects. Month options are limited to [minDate, maxDate] in the boundary years.
+* Weekday header (`th.rdp-head_cell`): 30×30, padding-top 4, 14/600, text color (L #1c2127 D
+  #f6f7f9), date-fns `EEEEEE` two-letter names ("Su", "Mo").
+* Day (`button.bp6-button.bp6-minimal.rdp-day`): 30×30, radius 4, 14/400, text L #1c2127 **D #fff**
+  (minimal button). Hover / keyboard focus bg #8f99a8/15%, pressed #8f99a8/30% (both themes).
+  Outside days: text #5f6b7c/60% (D #abb3bf/60%) **and opacity .5**. Disabled (outside min/max):
+  text #5f6b7c/60% (D #abb3bf/60%), no hover, `not-allowed`. Today: weight 400; with
+  `highlightCurrentDay` a 1px border L #111418/15% D #fff/20%. Selected: bg #2d72d2, text #fff;
+  hover #215db0, pressed #184a90 (both themes). Focus ring: Blueprint's 2px outline offset 2 (L
+  #215db0/75% D #8abbff/75%); on the selected day #2d72d2.
+* Week numbers (`showWeekNumber`): 30×30 cells, 0.75em (10.5px), **#5f6b7c in both themes** (the
+  dark rule targets a misspelled class); locale weeks (en-US: week 1 holds Jan 1).
+* Content column (`.bp6-datepicker-content`): items centered, gap 4. TimePicker wrapper: the input
+  box gets margin 4 0 when there are no arrow buttons. Actions bar: divider (width − 8, L
+  #111418/15% D #fff/20%), then a 30px footer with minimal "Today" (start) and "Clear" (end).
+* Shortcuts (`ul.bp6-menu.bp6-daterangepicker-shortcuts`): min-width 120, padding 0, menu items
+  30 high, padding 4 8, radius 4, 14/22; active = bg #2d72d2/10% (D /20%) and text #215db0 (D
+  #8abbff); then a vertical divider with margin 4 on every side. DatePicker shortcuts: Today,
+  Yesterday, 1 week ago, 1 month ago, 3 months ago, 1 year ago (`makeDate` adds a day back, so
+  "1 week ago" is 6 days ago); disabled when out of range.
+* Behaviour: clicking the selected day clears it (`canClearSelection`); clicking an outside day
+  selects it and shows its month; **changing the month moves the selected day along** (same day,
+  clamped to the month and to min/max, `onChange(date, isUserChange=false)`). Defaults: minDate =
+  Jan 1 twenty years ago, maxDate = 6 months ahead.
+
+**DateRangePicker** (`.bp6-daterangepicker`): two months (each 221 incl. margins), the left caption
+[prev][selects][30px spacer], the right one [spacer][selects][next]; outside days `visibility:
+hidden`. Range ends: bg #2d72d2, start radius `4 0 0 4`, end `0 4 4 0`. Middle: bg #2d72d2/10%
+(D /20%), radius 0, text #215db0 (D #f6f7f9); hover /20% (D /40%). Hover preview (next range):
+text #215db0 (D #f6f7f9), radius 0, bg /10% (D /20%) on days not already in the range; the preview's
+ends square their inner corners. Default shortcuts: Past week / month / 3 months / 6 months / year
+/ 2 years (+ Today, Yesterday with `allowSingleDayRange`). Time pickers: one per month, centered
+(stacked under a single month).
+
+**TimePicker** (`.bp6-timepicker`): input box 30 high, radius 4, padding 0 1, styled like an input
+(bg L #fff D #111418/30%; inset ring L #111418/20% D #fff/20%; shade L top / D bottom 30%). Fields
+32×28, centered text, transparent; focus = inset 1px + outer 1px **#215db0/75.2% in both themes**,
+100ms; invalid text = danger ring (inset #cd4246, D #e76a6e; focused 2px outer). Separators ":"
+(and "." before ms) 8 wide, 16px, muted. Arrow rows (`showArrowButtons`): 32×26 cells 8 apart,
+`chevron-up/down` 16 muted, hover text color. AM/PM: a solid HTMLSelect, margin-left 4. Hours are
+unpadded (`14`, `2`), minutes/seconds 2 digits, ms 3. Disabled: L bg #d3d8de/50%, no ring, text
+#5f6b7c/60% (Blueprint's dark rule keeps the enabled box; Facet uses the disabled input look).
+Up/Down step and **wrap within the unit** (23:59 + 1 min → 23:00).
+
+**DateInput**: an InputGroup (default width ~189) whose text is formatted with `yyyy-MM-dd` (`yyyy-MM-dd
+HH:mm[:ss[.SSS]]` with time); the default placeholder is the format itself. Bad text shows
+"Invalid date" / "Out of range" with the danger intent once the input is blurred. Popover: Blueprint
+popover (radius 4, elevation-3 shadow, D outer #5e6064), **15px** below the input, centered on it,
+with the 30px arrow (tip 11px outside; border path L #111418/10%, D ring #777a7e). Opens with the
+300 ms bounce scale 0.3 → 1 from the arrow side.
+
+**DateRangeInput**: a ControlGroup of two InputGroups 2px apart; placeholders "Start date" / "End
+date" (focused: the formatted min / max date); "Overlapping dates" for an end before the start.
+
+Facet notes: Qt's `MonthGrid` keeps its six rows and ISO week numbers (its cells are sized by the
+control); DatePicker draws react-day-picker's 4–6 weeks itself. Times are local JS Dates; there is no
+timezone select (`showTimezoneSelect`).
 
 ## 39. Select, Suggest, MultiSelect, Omnibar (@blueprintjs/select 6.4.6) and TagInput
 
