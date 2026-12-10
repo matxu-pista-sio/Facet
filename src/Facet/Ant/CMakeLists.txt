@@ -230,10 +230,15 @@ set(FACET_ANT_FEEDBACK_INTERNAL
 
 # Dates: calendar controls (MonthGrid, ...), DatePicker, RangePicker, TimePicker, Calendar
 set(FACET_ANT_DATES_CONTROLS
+    DayOfWeekRow.qml
+    MonthGrid.qml
+    WeekNumberColumn.qml
 )
 set(FACET_ANT_DATES_COMPONENTS
 )
 set(FACET_ANT_DATES_INTERNAL
+    DateCell.qml
+    DateMath.qml
 )
 
 # Select: Select (multiple / tags / search / clear), AutoComplete, Cascader
