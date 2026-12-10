@@ -9,8 +9,8 @@ import Facet.Gallery
 GalleryPage {
     id: page
     title: "Overlays"
-    description: "Menu, Popup (Blueprint Popover), ToolTip, Dialog, HotkeysDialog and Drawer. Popups inherit "
-               + "Blueprint.theme from the item they belong to. The examples below are pinned open; "
+    description: "Menu, Popup (Blueprint Popover), ToolTip, Dialog, HotkeysDialog, MultistepDialog and Drawer. "
+               + "Popups inherit Blueprint.theme from the item they belong to. The examples below are pinned open; "
                + "the buttons open real, interactive ones."
 
     // A placeholder that keeps a pinned popup open only while it is scrolled into view.
@@ -220,6 +220,60 @@ GalleryPage {
             icon.name: "key-command"
             onClicked: hotkeysDialog.open()
         }
+    }
+
+    Example {
+        title: "MultistepDialog"
+        description: "Steps on the left (visited ones can be revisited), the current panel on the right and "
+                   + "Back / Next / final buttons in the footer."
+
+        Stage {
+            id: multistepStage
+            width: 820
+            height: 230
+            MultistepDialog {
+                visible: multistepStage.inView
+                modal: false
+                closePolicy: Popup.NoAutoClose
+                title: "Create project"
+                finalButtonText: "Create"
+                currentIndex: 1
+                lastViewedIndex: 1
+                DialogStep { title: "Template"; Label { text: "Pick a template for the project." } }
+                DialogStep { title: "Details"; Label { text: "Name the project and choose who can see it." } }
+                DialogStep { title: "Confirm"; Label { text: "Ready to create the project." } }
+            }
+        }
+
+        Button {
+            text: "Open multistep dialog"
+            onClicked: multistepDialog.open()
+        }
+    }
+
+    MultistepDialog {
+        id: multistepDialog
+        anchors.centerIn: Overlay.overlay
+        modal: true
+        title: "Create project"
+        finalButtonText: "Create"
+        DialogStep {
+            title: "Template"
+            ColumnLayout {
+                spacing: 8
+                RadioButton { text: "Empty project"; checked: true }
+                RadioButton { text: "From a template" }
+            }
+        }
+        DialogStep {
+            title: "Details"
+            ColumnLayout {
+                spacing: 8
+                TextField { placeholderText: "Project name"; Layout.preferredWidth: 300 }
+                CheckBox { text: "Private" }
+            }
+        }
+        DialogStep { title: "Confirm"; Label { text: "Ready to create the project." } }
     }
 
     readonly property var hotkeys: [

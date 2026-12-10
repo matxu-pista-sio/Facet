@@ -101,7 +101,9 @@ set(FACET_BLUEPRINT_OVERLAYS_CONTROLS
 )
 set(FACET_BLUEPRINT_OVERLAYS_COMPONENTS
     Alert.qml
+    DialogStep.qml
     HotkeysDialog.qml
+    MultistepDialog.qml
     Toast.qml
     Toaster.qml
 )
