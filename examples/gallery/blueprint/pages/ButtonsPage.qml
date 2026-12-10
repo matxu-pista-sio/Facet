@@ -9,7 +9,7 @@ import Facet.Gallery
 GalleryPage {
     id: page
     title: "Buttons"
-    description: "Button and ToolButton from QtQuick.Controls, drawn as Blueprint buttons. "
+    description: "Button, ToolButton, RoundButton and DelayButton from QtQuick.Controls, drawn as Blueprint buttons. "
                + "Set Blueprint.intent, Blueprint.variant, Blueprint.size, Blueprint.rightIcon and Blueprint.loading; "
                + "icon.name takes any Blueprint icon name."
 
@@ -83,6 +83,28 @@ GalleryPage {
         Button { text: "Highlighted"; highlighted: true }
         Button { text: "Flat"; flat: true; icon.name: "star" }
         Button { text: "Checkable"; checkable: true; icon.name: "pin" }
+    }
+
+    Example {
+        title: "RoundButton"
+        description: "RoundButton has the Button look with fully rounded ends: a circle for an icon, a pill with text."
+        RoundButton { icon.name: "add"; Blueprint.intent: Blueprint.Primary }
+        RoundButton { icon.name: "cog" }
+        RoundButton { icon.name: "edit"; flat: true }
+        RoundButton { text: "Follow"; icon.name: "plus"; Blueprint.intent: Blueprint.Success }
+        RoundButton { text: "Outlined"; Blueprint.variant: Blueprint.Outlined }
+        RoundButton { icon.name: "star"; Blueprint.size: Blueprint.Large; Blueprint.intent: Blueprint.Warning }
+        RoundButton { text: "Disabled"; enabled: false }
+    }
+
+    Example {
+        title: "DelayButton"
+        description: "Hold to confirm: the pressed color fills the button over `delay` ms, then it stays active (checked)."
+        DelayButton { text: "Hold to delete"; icon.name: "trash"; delay: 1500; Blueprint.intent: Blueprint.Danger }
+        DelayButton { text: "Hold to publish"; delay: 1000; Blueprint.intent: Blueprint.Primary }
+        DelayButton { text: "Outlined"; delay: 1000; Blueprint.variant: Blueprint.Outlined }
+        DelayButton { text: "Half way"; progress: 0.5 }
+        DelayButton { text: "Done"; checked: true; Blueprint.intent: Blueprint.Success }
     }
 
     Example {

@@ -12,10 +12,12 @@
 set(FACET_BLUEPRINT_BASE_CONTROLS
     ApplicationWindow.qml
     Button.qml
+    DelayButton.qml
     Frame.qml
     Label.qml
     Page.qml
     Pane.qml
+    RoundButton.qml
     ToolButton.qml
 )
 set(FACET_BLUEPRINT_BASE_COMPONENTS
