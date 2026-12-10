@@ -833,7 +833,80 @@ _Section 12: to be measured._
 
 ## 13. Table sorting and pagination, Pagination extras, editable Tabs, checkable Tree
 
-_Section 13: to be measured._
+Measured from a reference page of Table sorters / filters / pagination, Pagination options,
+editable-card Tabs and checkable / showLine Trees (antd 6.7.2, light | dark, forced states).
+
+**Table sorter** (table/style/sorter.js): the title and the sorter share a flex row (title flex 1, sorter
+at the end of the cell, margin-left marginXXS 4). Sorter = `CaretUpOutlined` over `CaretDownOutlined`,
+fontSizeIcon 12 each, the second pulled up by 0.3em (pitch 8.4, a 12 × 20.4 column centred on the title
+line); only the carets in sortDirections are drawn. Inactive **headerIconColor** = colorIcon ×
+opacityLoading (#000/29.25% | #fff/29.25%), active colorPrimary, header hovered → **headerIconHoverColor**
+= colorIconHover × opacityLoading (#000/57.2% | #fff/55.25%), `color 0.3s`. Sortable th: `all 0.3s`;
+hover bg **headerSortHoverBg** = colorFillContent over the container (#f0f0f0 | #303030); sorted th
+**headerSortActiveBg** = colorFillSecondary over the container (#f0f0f0 | #303030); both drop the th's
+split line; focus-visible turns the title colorPrimary (no ring). Sorted body cells **bodySortBg** =
+colorFillAlter over the container (#fafafa | #1d1d1d); selected rows keep rowSelectedBg. showSorterTooltip
+(default, whole header): "Click to sort ascending" / "Click to sort descending" / "Click to cancel
+sorting". A click moves to the next of sortDirections ([ascend, descend]) and then cancels; another
+column starts at its first direction; sorting keeps the current page.
+
+**Table filter** (table/style/filter.js): trigger = `FilterFilled` at fontSizeSM 12, padding 0 4 (20 wide),
+margin-block −4 (30 high over the 22 px title line), margin-inline 4 / −cell padding ÷ 2 (−8 large, −4
+middle and small), radius borderRadius 6, `all 0.3s`; headerIconColor → hover colorTextDescription on
+**headerFilterHoverBg** = colorFillContent (#000/6% | #fff/12%); colorPrimary while a filter applies.
+Dropdown (bottomRight, marginXXS below the trigger): **filterDropdownBg** = colorBgContainer (#fff |
+#141414), radius borderRadius 6, boxShadowSecondary, min-width 120. Menu padding 4, max-height 264; items
+32 high, padding 5 12, radius 4, checkbox (radio with `filterMultiple: false`) 16 + label padding-left 8;
+hover controlItemBgHover; selected item bg controlItemBgActive (#e6f4ff | #15325b) — checkbox labels stay
+colorText, radio labels turn colorPrimary. Buttons: border-top 1 colorBorderSecondary (#f0f0f0 | #303030),
+padding 7 8, space-between: **Reset** small link Button (colorTextDisabled while nothing is selected),
+**OK** small primary Button. Reset clears the selection only; OK applies and closes; closing applies too
+(filterOnClose). Rows stay when onFilter(value, record) holds for one selected value (without onFilter
+nothing is filtered locally); applying a filter goes back to page 1.
+
+**Table pagination**: on by default, pageSize 10; `.ant-table-pagination` margin **16 0**, justify end
+(bottomRight); small Pagination for size small / middle tables; hidden while there is no data. The
+selection-column header checkbox selects the current page.
+
+**Pagination options** (pagination/style): total text first — height itemSize, line-height itemSize − 2,
+margin-right item spacing (8 | small 4 | large 12), colorText. Options after the next button: margin-left
+margin 16 (small marginXXS ÷ 2 = 2). Size changer = Select at the pager's size (32 / 24 / 40 high, radius
+6 / 4 / 8, padding 4 11 / 0 7 / 7 11), width fits the value ("10 / page" ≈ 100), arrow 12
+colorTextQuaternary; **shown by default when total > 50** (totalBoundaryShowSizeChanger); options
+pageSizeOptions ([10, 20, 50, 100]) plus the current size, label "N / page". A new size keeps the page if
+it still exists (otherwise the last page), then onShowSizeChange(current, size) and onChange(page, size).
+Quick jumper (only when total > pageSize): margin-left marginXS 8, "Go to" [input] "Page" with
+line-height itemSize; input = outlined Input at the pager's size, width controlHeightLG × 1.25 = 50 (small
+× 1.1 = 44), height itemSize, margin 0 item-spacing; digits only; Enter or blur goes to the page (clamped)
+and clears it. Disabled: pager and options disabled, "Go to" / "Page" / total keep colorText. `align`
+start | center | end = justify-content; hideOnSinglePage hides the pager when total ≤ pageSize.
+
+**Editable card tabs** (`type="editable-card"`): card tabs (§8.1) with a remove button after the label:
+`CloseOutlined` fontSizeSM 12, colorIcon (#000/45% | #fff/45%) → hover / pressed colorIconHover (#000/88% |
+#fff/85%), padding 1 6 (24 wide), margin 0 −4 0 8, `all 0.3s`, focus-visible 3 px colorPrimaryBorder
+offset 1. Tab width = 1 + 16 + label + 8 + 24 − 4 + 16 + 1 (small: padding 8). Add button: a square as
+tall as the tabs (40 / 32 / 48), margin-left cardGutter 2, border 1 colorBorderSecondary, radius **8 8 0 0
+in every size**, no fill; `PlusOutlined` 14 colorText → hover itemHoverColor (#4096ff | #3c89e8) →
+pressed itemActiveColor (#0958d9 | #1554ad); focus ring 3 px inside (offset −3).
+
+**Tree checkable / showLine** (tree/style): the checkbox (§5.1 box, 16) follows the switcher (margin
+4 4 0 0), so titles start at switcher + 4 + 16 + 4. Conduction (rc-tree conductCheck): checking a node
+checks its non-disabled descendants; an ancestor is checked when all its non-disabled children are,
+half-checked (the indeterminate square) when some are or are half-checked, unchecked otherwise; disabled
+nodes keep their state and do not count; checkStrictly turns conduction off. `showLine`: 1 px colorBorder
+(#d9d9d9 | #424242) guides — in every 24 px indent unit a vertical line at x 11 (insetInlineEnd 12) over
+the row and its 4 px gap, omitted when the ancestor of that level is the last child; leaves get a vertical
+line at x 11 (only the upper half for the last child) and a 9.6 px (12 × 0.8) horizontal one at y 11;
+parents show `PlusSquareOutlined` / `MinusSquareOutlined` (fontSize 14, colorText) instead of the caret;
+switcher hover bg colorBgTextHover (#000/6% | #fff/12%).
+
+**SelectionRectangle** (Qt only, no antd counterpart): handles = the Slider handle (§5.4) on a 28 px
+target.
+
+Facet deviations: `sorter: true` sorts locally by value (antd treats `true` as remote sorting); index
+arguments and selectedRows are indexes into `rows`; tree conduction reads Qt::ItemIsEnabled for other
+nodes (no `disableCheckbox`); no filter search, tree filters, custom filter dropdowns, expandable rows,
+fixed columns or vertical tabs.
 
 ## 14. ColorPicker and the remaining Qt Quick Controls
 
