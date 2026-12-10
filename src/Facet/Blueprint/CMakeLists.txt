@@ -128,8 +128,10 @@ set(FACET_BLUEPRINT_NAVIGATION_COMPONENTS
     NavbarDivider.qml
     NavbarGroup.qml
     NavbarHeading.qml
+    PanelStack.qml
 )
 set(FACET_BLUEPRINT_NAVIGATION_INTERNAL
+    PanelStackView.qml
 )
 
 # Display: Tag, Callout, Card, Section, NonIdealState, EntityTitle, ...

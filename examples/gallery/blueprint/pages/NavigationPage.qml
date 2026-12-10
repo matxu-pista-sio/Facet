@@ -10,7 +10,7 @@ GalleryPage {
     id: page
     title: "Navigation"
     description: "TabBar and TabButton as Blueprint Tabs, ToolBar as a Blueprint Navbar, MenuBar, "
-               + "ItemDelegate and SwipeDelegate rows, StackView with PanelStack motion, ScrollView with the quiet "
+               + "ItemDelegate and SwipeDelegate rows, PanelStack and StackView, ScrollView with the quiet "
                + "overlay scrollbar, and SplitView."
 
     Example {
@@ -151,9 +151,65 @@ GalleryPage {
     }
 
     Example {
-        title: "StackView"
-        description: "Pages slide and fade like Blueprint's PanelStack: 400 ms, the page below moves half a width."
+        title: "PanelStack and StackView"
+        description: "PanelStack adds Blueprint's panel header: the title and a back button to the previous panel. "
+                   + "StackView pages slide and fade the same way: 400 ms, the page below moves half a width."
         flow.width: page.width - 104
+
+        Frame {
+            width: 320
+            height: 200
+            padding: 0
+            PanelStack {
+                id: panels
+                anchors.fill: parent
+                initialTitle: "Settings"
+                initialPanel: settingsPanel
+                Component.onCompleted: push(networkPanel, { }, "Network", StackView.Immediate)
+            }
+        }
+
+        Component {
+            id: settingsPanel
+            Item {
+                ColumnLayout {
+                    x: 16
+                    y: 16
+                    spacing: 8
+                    Label { text: "General settings" }
+                    Button {
+                        text: "Network"
+                        Blueprint.rightIcon: "chevron-right"
+                        onClicked: panels.push(networkPanel, { }, "Network")
+                    }
+                }
+            }
+        }
+
+        Component {
+            id: networkPanel
+            Item {
+                ColumnLayout {
+                    x: 16
+                    y: 16
+                    spacing: 8
+                    Switch { text: "Wi-Fi"; checked: true }
+                    Switch { text: "Bluetooth" }
+                    Button {
+                        text: "Advanced"
+                        Blueprint.rightIcon: "chevron-right"
+                        onClicked: panels.push(advancedPanel, { }, "Advanced")
+                    }
+                }
+            }
+        }
+
+        Component {
+            id: advancedPanel
+            Item {
+                Label { x: 16; y: 16; text: "Proxy, DNS and VPN" }
+            }
+        }
 
         Frame {
             width: 320
