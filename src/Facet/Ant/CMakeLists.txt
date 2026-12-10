@@ -258,8 +258,19 @@ set(FACET_ANT_SELECT_INTERNAL
 set(FACET_ANT_COLOR_CONTROLS
 )
 set(FACET_ANT_COLOR_COMPONENTS
+    ColorPicker.qml
 )
 set(FACET_ANT_COLOR_INTERNAL
+    ColorChecker.qml
+    ColorFormatSelect.qml
+    ColorHandle.qml
+    ColorModel.qml
+    ColorPalette.qml
+    ColorPanel.qml
+    ColorPresets.qml
+    ColorSlider.qml
+    ColorStepper.qml
+    ColorSwatch.qml
 )
 
 set(FACET_ANT_AREAS BASE INPUTS SELECTION OVERLAYS NAVIGATION DISPLAY DATA FEEDBACK DATES SELECT COLOR)
