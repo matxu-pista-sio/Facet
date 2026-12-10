@@ -526,4 +526,137 @@ _Section 39: to be measured._
 
 ## 40. More core components and the remaining Qt Quick Controls
 
-_Section 40: to be measured._
+Measured with `tools/blueprint-reference/render.cjs` from `tools/blueprint-reference/src/core.jsx`
+(@blueprintjs/core **6.24.0**, Chrome headless, light and dark, hover/active/focus forced). Qt controls
+that Blueprint has no counterpart for are mapped onto the closest Blueprint component and say so.
+
+### 40.1 EditableText (`.bp6-editable-text`)
+* Inline-block, `cursor: text`, **min-width 80** (`minWidth`), text 14/18 in the inherited font; the
+  content span has **padding-right 2**. Multiline: block (fills the width), `minLines` / `maxLines`
+  lines of the line height, scrolls past `maxLines`.
+* The box is a `::before` at **inset −2** (2px outside the text), radius 4, `transition background-color,
+  box-shadow 100ms (0.4,1,0.75,0.9)`.
+* Hover (enabled, not editing): `inset 0 0 0 1px` L #111418/15% D #fff/20%; with an intent
+  L intent3/40% D intent5/40%.
+* Editing: bg L #fff D #111418/30%; `inset 0 0 0 1px` + `0 0 0 1px` in the focus color (L #215db0/75.2%
+  D #8abbff/75.2%; intent: L intent3/75.2% D intent5/75.2%) + inner shade L `inset 0 1px 1px #111418/20%`
+  (top) D `inset 0 -1px 1px #fff/30%` (bottom).
+* Text: default text color; intents L intent3 (#2d72d2 #238551 #c87619 #cd4246) D intent5 (#8abbff
+  #72ca9b #fbb360 #fa999c). Placeholder L #5f6b7c D #abb3bf (intent color with an intent).
+* **Disabled keeps the text color** (only the hover shadow goes away, `box-shadow: none`).
+* Keys (Blueprint `confirmOnEnterKey`): single line Enter confirms; multiline Enter = newline and
+  Ctrl/Cmd+Enter confirms, or the reverse with confirmOnEnterKey (then Ctrl/Shift+Enter = newline).
+  Escape cancels to the last confirmed value; blur confirms.
+
+### 40.2 CompoundTag (`.bp6-compound-tag`)
+* A Tag with padding 0 split in two parts, each `padding 2 4` (large `6 8`), font 12/16 (large 14/18),
+  height 20 (large 30). Left part has the left radii (4), right part the right radii and `flex-grow 1`.
+  Icon in the left part margin-right 4 (large 8); end icon in the right part margin-left 4 (large 8).
+* Round: outer paddings 8 (large 10), radii 20 (large 30).
+* Remove button: 18×20 (pad 2 2 2 0) with margin-left 2 and margin-right −4 so it reaches the tag edge;
+  large: margin-left 8, 24 wide, margin-right −10. Icon `small-cross` white/70% on solid tags.
+* Solid (both themes), left / right, rest → hover → active:
+
+| intent | left | right |
+|---|---|---|
+| none | #394454 → #333b46 → #30363f¹ | #5f6b7c → #404854 → #383e47 |
+| primary | #1860be → #074899 → #00367a | #2d72d2 → #215db0 → #184a90 |
+| success | #00703e → #005a2f → #00411f | #238551 → #1c6e42 → #165a36 |
+| warning | #ed9846 → #bd7d3f → #905c29 | #ffb261 → #e19e61 → #c9750b |
+| danger | #b42932 → #9b1c25 → #811b21 | #cd4246 → #ac2f33 → #8e292c |
+
+  Text white; warning text #1c1f24¹. ¹ Chrome reports `oklch(… none)` for these (the hue is lost through
+  relative color syntax on a gray), which it paints as a reddish #3e3235 / #231d1f; Facet uses the
+  intended hue (258°): #30363f and #1c1f24.
+* Minimal: left gray1 or intent3 at L 20% / 30% / 40% D 40% / 50% / 55%; right at L 10% / 20% / 30%
+  D 20% / 30% / 35% (rest / hover / active). Text L #1c2127 (→ #111418) or intent2 (→ intent1);
+  D #f6f7f9 (→ #fff) or the Tag minimal colors (#7bb9ff → #9dd3ff …). An interactive minimal tag also
+  tints the whole tag under its parts on hover / active (Tag's rule): #8e9bad 30% / 35%, intents
+  L intent3 20% / 30%, D 30% / 35%.
+
+### 40.3 CardList (`.bp6-card-list`)
+* A Card (elevation 0: L `0 0 0 1 #000/15%, 0 0 5 0 #000/2%`, D `inset 0 0 0 1 #fff/20%, 0 0 10 0 #000/20%`)
+  with padding 0 (**D padding 1**, so rows sit inside the inset ring), radius 4. `bordered={false}`: no
+  radius, no shadow (D margin 1).
+* Rows (`> .bp6-card`): flat (radius 0, no shadow), `align-items center`, **min-height 47**
+  (30 + 2·8 + 1), **padding 8 20** (compact 8 16); first / last row keep the top / bottom radii in a
+  bordered list. Interactive hover / active bg L #f6f7f9 D #2f343c; selected L #edeff2 D #383e47.
+* Divider: `border-bottom: 1px solid var(--bp-divider-color-muted)` on every row but the last — but
+  Blueprint 6.24 never defines `--bp-divider-color-muted` (its tokens have
+  `--bp-surface-divider-color-muted`), so the declaration is dropped and **Chrome draws no line**. Facet
+  draws the intended muted divider: L #111418/10% D #fff/10%.
+
+### 40.4 Control cards (`.bp6-control-card`: CheckboxCard, RadioCard, SwitchCard)
+* A Card with padding 0, `interactive` unless disabled (hover elevation 3, active elevation 1), and
+  `.bp6-selected` (the Card selected rings) when checked and `showAsSelectedWhenChecked` (default true).
+* The label is the whole card: `display flex; align-items flex-start; gap 8; padding 20` (compact or in a
+  compact CardList: 16). Height 58 for one 18px line. The indicator is top-aligned with the text and keeps
+  its own look (§7), including the hover color while the card is hovered and the focus outline.
+* `alignIndicator`: CheckboxCard defaults to start (indicator first), RadioCard and SwitchCard to end
+  (`row-reverse; justify-content: space-between`: label at the start, indicator at the far end).
+* Disabled: label #5f6b7c/60% (D #abb3bf/60%), indicator disabled, no hover.
+* In a CardList the card loses its shadow and selected rings and takes the row fills (§40.3); the
+  20 / 16 padding stays (no 47px minimum).
+
+### 40.5 PanelStack2 (`.bp6-panel-stack2`)
+* Root: `overflow hidden`, no background of its own. Each view: absolute fill, bg L #fff D #252a31,
+  `border-right 1px #111418/15%` with `margin-right −1` (only visible while views slide).
+* Header: **height 30**, `box-shadow 0 1px` L #111418/15% D #fff/20% (a line just below it), three
+  flex parts so the title is centered: back button / title / empty.
+* Back button: small minimal button (24 high), `padding-left 0`, margin-left 4, icon `chevron-left`
+  with margin 0 2, text = the previous panel's title (14px).
+* Title: 14/600/18, margin 0 4, ellipsis.
+* Motion: push — entering view from `translateX(100%)` opacity 0, leaving view to `translateX(−50%)`
+  opacity 0; pop reverses it; **400 ms `ease`** (0.25,0.1,0.25,1) on transform and opacity.
+
+### 40.6 FileInput (`.bp6-file-input`)
+* Height 30 (small 24, large 40); the native input sets the width (253 in Chrome; Facet 250).
+* Field = the text input look (§5): bg, `inset 0 0 0 1px #111418/20%`, inner shade; focus ring when the
+  hidden input is focused. Text padding-left 8, padding-right = button + 8; text L #5f6b7c D #abb3bf
+  until `hasSelection`, then the default text color; ellipsis.
+* Button (`::after`, content = `buttonText`, default "Browse"): a solid default button inside the end
+  edge, **70×24, margin 3** (small 55×20 margin 2, font 12; large 85×30 margin 5, font 16), radius 4,
+  centered text; bg L #f7f8f8 → hover #eeeff0 → active #dfe0e2 (D #303740 → #252a31 → #1d2126) with the
+  button ring and shadow. Hovering anywhere on the field hovers the button.
+* Disabled: field L #d3d8de/50% D #404854/50%, text #5f6b7c/60% (D #abb3bf/60%); button bg
+  L #8f99a8/20% D #8f99a8/4%, disabled text.
+
+### 40.7 Hotkeys dialog (`.bp6-hotkey-dialog`)
+* A Dialog (§18) with `padding-bottom 0`, body margin 0 / padding 0, `top: 40`.
+* `.bp6-hotkey-column`: padding 30. Group heading H4 (18/600/21) margin-bottom 20; the following
+  headings margin-top 40. Rows: flex, label (14/18, `flex-grow 1`) and the KeyCombo (§33, keys 24 high,
+  4 apart) at the end; 8px between rows.
+* Order (Blueprint's `Hotkeys`): global hotkeys first, then groups by name; a global hotkey without a
+  group goes under "Global".
+
+### 40.8 MultistepDialog (`.bp6-multistep-dialog`)
+* Dialog 800 wide; panels in a row: left (step list) flex 1, right flex 3.
+* Step container: 45 high (margin 4 + step 36 + border-bottom 1 divider), bg viewed L #fff D #383e47,
+  not viewed L #f6f7f9 D #2f343c. Step: padding 6 14, radius 4, same bg; hover (viewed) L #f6f7f9
+  D #2f343c; not-viewed steps have `cursor: not-allowed`.
+* Step number: 24px circle, 14px white digits; active L/D #2d72d2, viewed #8f99a8, not viewed
+  L #5f6b7c/60% D #abb3bf/60%. Title padding-left 8: active L #2d72d2 D #8abbff, viewed default text,
+  not viewed L #5f6b7c/60% D #abb3bf/60%.
+* Left panel D bg #252a31. Right panel bg L #f6f7f9 D #2f343c, border-left 1px divider; body margin 16.
+* Footer (`.bp6-dialog-footer-fixed`): bg L #fff D #383e47, border-top 1px divider, padding 8 8 8 16,
+  buttons at the end 8 apart: Back (default), Next / final (primary). In Blueprint the footer follows the
+  body, leaving the right panel's bg below it when the step list is taller; **Facet pins it to the bottom**.
+
+### 40.9 Qt Quick Controls without a Blueprint counterpart
+* **DoubleSpinBox**: the NumericInput of §5, shared with SpinBox (steppers turn off at the limits unless
+  `wrap`).
+* **GroupBox**: the Section of §26 without the collapse: header 50 (compact 40) with the 14px/600 title at
+  20 (16), 1px divider (L #111418/15% D #fff/20%), body padding 20 (16), Card surface at elevation 0.
+* **RoundButton**: Button (§3) with radius = height / 2 (as Blueprint's round inputs and tags); text
+  padding 12 (large 20), 4px more than a Button; an icon-only one is a circle.
+* **DelayButton**: Button (§3); while held the hover look plus a fill in the button's *pressed* color
+  growing from the start edge over `delay`, inside the 1px ring; checked keeps the pressed (active) look.
+* **StackView**: PanelStack2's motion (§40.5).
+* **SwipeDelegate**: the ItemDelegate menu row (§15) on an opaque surface (L #fff D #252a31), so swipe
+  actions stay hidden underneath; swipe transition 200 ms (0.4,1,0.75,0.9).
+* **Tumbler**: rows of the menu-item height (30; 24 / 40 by size); the current row is an active menu
+  item (bg #2d72d2 10%, D 20%, radius 4; text L #215db0 D #8abbff); other rows fade with their distance
+  (opacity 1 − d / (visible / 2), at least 0.25). Focus outline around the band.
+* **SelectionRectangle**: handles in the primary blue: a 12px #2d72d2 dot (#215db0 while dragged) in a
+  2px ring of the surface color with a 1px dark outline (as the slider handle's `0 0 0 1 #111418/50%`),
+  24px touch area.
