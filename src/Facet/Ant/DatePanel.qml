@@ -302,7 +302,7 @@ Item {
                     inView: false
                     bandColor: days.rowColor(rowState)
                     bandRoundStart: true
-                    textColor: rowState === "selected" ? Qt.rgba(1, 1, 1, 0.5) : "transparent"
+                    textColor: rowState === "selected" ? root.token.colorTextLightSolid : "transparent"
 
                     MouseArea {
                         anchors.fill: parent
