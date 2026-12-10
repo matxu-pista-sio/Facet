@@ -38,6 +38,19 @@ Item {
     }
     SignalSpy { id: filmSpy; target: filmSelect; signalName: "itemSelected" }
 
+    // A target that is not a button opens the list on a tap.
+    Select {
+        id: rectSelect
+        x: 560
+        y: 20
+        items: root.fruits
+        target: Rectangle {
+            implicitWidth: 80
+            implicitHeight: 30
+            color: "tomato"
+        }
+    }
+
     Suggest {
         id: suggest
         x: 20
@@ -197,6 +210,14 @@ Item {
             compare(select.filteredItems, [])
             select.itemPredicate = null
             select.query = ""
+        }
+
+        function test_select_customTarget() {
+            compare(rectSelect.width, 80)
+            mouseClick(rectSelect)
+            tryCompare(rectSelect.popup, "opened", true)
+            keyClick(Qt.Key_Escape)
+            tryCompare(rectSelect.popup, "visible", false)
         }
 
         function test_suggest_typeAndPick() {
