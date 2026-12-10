@@ -205,6 +205,7 @@ set(FACET_ANT_DATA_INTERNAL
     DataCell.qml
     DataDescriptionsCell.qml
     DataEmpty.qml
+    DataFilterDropdown.qml
     DataHeaderCell.qml
     DataSkeletonBlock.qml
     DataSorter.qml

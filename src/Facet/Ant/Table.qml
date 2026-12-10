@@ -43,8 +43,18 @@
 // sortOrder hold the current one and can be set. Sorting works on a copy:
 // `rows` keeps its order.
 //
+// Filtering: a column with `filters: [{ text, value }]` gets antd's filter
+// trigger and dropdown (radios with `filterMultiple: false`); a row stays
+// when `onFilter(value, row)` is true for one of the selected values. As in
+// antd, columns without onFilter only report the selection (filterChanged)
+// so the application can filter. `filteredValue` (wins) or
+// `defaultFilteredValue` give the initial selection; filteredValues holds
+// the applied ones ({ key: [values] }). Applying a filter goes back to
+// page 1.
+//
 // `index` arguments (render, rowClicked) and selectedRows are indexes into
-// `rows`, so the selection stays with its rows when they are sorted.
+// `rows`, so the selection stays with its rows when they are sorted,
+// filtered or paged.
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
@@ -54,7 +64,8 @@ Item {
     id: root
 
     // [{ title, key (or dataIndex), width, align: "left" | "center" | "right",
-    //    render(value, row, index), sorter, sortOrder, defaultSortOrder, sortDirections }]
+    //    render(value, row, index), sorter, sortOrder, defaultSortOrder, sortDirections,
+    //    filters, onFilter(value, row), filterMultiple, filteredValue, defaultFilteredValue }]
     property var columns: []
     // The rows: an array of plain objects, read by each column's key.
     property var rows: []
@@ -75,15 +86,26 @@ Item {
     // Show "Click to sort ascending" (...) over sortable headers.
     property bool showSorterTooltip: true
 
+    // The applied filters: { key: [values] }.
+    property var filteredValues: ({})
+
     // false, or the Pagination settings (see above).
     property var pagination: ({})
-    property int currentPage: root.__paginated && root.pagination.current > 0 ? root.pagination.current : 1
-    property int pageSize: root.__paginated && root.pagination.pageSize > 0 ? root.pagination.pageSize : 10
+    // The current page and page size; a new `pagination` with `current` or
+    // `pageSize` sets them again.
+    property int currentPage: 1
+    property int pageSize: 10
 
-    // The rows as shown, sorted: [{ row, index }] (index into `rows`).
+    // The rows as shown, filtered and sorted: [{ row, index }] (index into `rows`).
     readonly property var displayRows: {
         const source = root.rows || []
-        const list = source.map((row, index) => ({ row: row, index: index }))
+        const filters = root.__activeFilters
+        const list = []
+        for (let i = 0; i < source.length; ++i) {
+            const row = source[i]
+            if (filters.every(f => f.values.some(v => f.test(v, row))))
+                list.push({ row: row, index: i })
+        }
         const column = root.__columnOf(root.sortKey)
         if (column && root.sortOrder.length > 0 && root.__sortable(column)) {
             const sign = root.sortOrder === "descend" ? -1 : 1
@@ -100,6 +122,8 @@ Item {
     signal sortChanged(string key, string order)
     // The user changed the page or the page size.
     signal pageChanged(int page, int pageSize)
+    // The user applied a column's filter (an empty list clears it).
+    signal filterChanged(string key, var values)
 
     readonly property AntToken __t: Ant.token
     property int __hoveredRow: -1
@@ -110,6 +134,16 @@ Item {
     readonly property real __selectionWidth: !rowSelection ? 0
                                            : bordered ? __t.controlHeight + 2 * __t.paddingXS : __t.controlHeight
     readonly property int __cellCount: (columns ? columns.length : 0) + (rowSelection ? 1 : 0)
+    // The applied filters of the columns with onFilter: [{ test, values }].
+    readonly property var __activeFilters: {
+        const list = []
+        for (const c of root.columns || []) {
+            const values = root.filteredValues[root.__keyOf(c)]
+            if (typeof c.onFilter === "function" && root.__isList(values) && values.length > 0)
+                list.push({ test: c.onFilter, values: Array.from(values) })
+        }
+        return list
+    }
     readonly property bool __paginated: pagination !== false && pagination !== null && pagination !== undefined
     readonly property int __pageCount: Math.max(1, Math.ceil(displayRows.length / Math.max(1, pageSize)))
     readonly property int __page: Math.min(Math.max(1, currentPage), __pageCount)
@@ -118,7 +152,7 @@ Item {
         if (!root.__paginated)
             return "none"
         const p = root.pagination.position ?? root.pagination.placement
-        const first = Array.isArray(p) ? p[0] : p
+        const first = root.__isList(p) ? p[0] : p
         return typeof first === "string" && first.length > 0 ? first : "bottomRight"
     }
     readonly property bool __showPager: __paginated && displayRows.length > 0 && __pagerPosition !== "none"
@@ -218,8 +252,14 @@ Item {
             return va - vb
         return String(va).localeCompare(String(vb))
     }
+    // Arrays from a Repeater's modelData can be sequence wrappers rather than
+    // JS arrays (Array.isArray is false for them).
+    function __isList(value: var): bool {
+        return value !== undefined && value !== null && typeof value !== "string"
+               && typeof value.length === "number"
+    }
     function __directions(column: var): var {
-        const d = column && Array.isArray(column.sortDirections) ? column.sortDirections : root.sortDirections
+        const d = column && root.__isList(column.sortDirections) ? Array.from(column.sortDirections) : root.sortDirections
         return d && d.length > 0 ? d : ["ascend", "descend"]
     }
     function __orderOf(column: var): string {
@@ -240,6 +280,41 @@ Item {
         root.sort(key, order)
         root.sortChanged(key, order)
     }
+    // Applies a column's filter values (and goes back to the first page).
+    function filter(key: string, values: var) {
+        const next = Object.assign({}, root.filteredValues)
+        if (root.__isList(values) && values.length > 0)
+            next[key] = Array.from(values)
+        else
+            delete next[key]
+        root.filteredValues = next
+        root.currentPage = 1
+    }
+    function __applyFilter(column: var, values: var) {
+        const key = root.__keyOf(column)
+        root.filter(key, values)
+        root.filterChanged(key, values)
+    }
+    // The initial filters from the columns' filteredValue (wins) or defaultFilteredValue.
+    function __initFilters() {
+        let next = null
+        for (const c of root.columns || []) {
+            const key = root.__keyOf(c)
+            const values = root.__isList(c.filteredValue) ? c.filteredValue
+                         : root.filteredValues[key] === undefined && root.__isList(c.defaultFilteredValue)
+                           ? c.defaultFilteredValue : null
+            if (values === null)
+                continue
+            next = next ?? Object.assign({}, root.filteredValues)
+            if (values.length > 0)
+                next[key] = Array.from(values)
+            else
+                delete next[key]
+        }
+        if (next)
+            root.filteredValues = next
+    }
+
     // The initial sort from the columns' sortOrder (wins) or defaultSortOrder.
     function __initSort() {
         let fallback = null
@@ -257,8 +332,25 @@ Item {
             root.sort(root.__keyOf(fallback), String(fallback.defaultSortOrder))
     }
 
-    onColumnsChanged: __initSort()
-    Component.onCompleted: __initSort()
+    function __initPagination() {
+        if (!root.__paginated)
+            return
+        if (root.pagination.pageSize > 0)
+            root.pageSize = root.pagination.pageSize
+        if (root.pagination.current > 0)
+            root.currentPage = root.pagination.current
+    }
+
+    onColumnsChanged: {
+        __initSort()
+        __initFilters()
+    }
+    onPaginationChanged: __initPagination()
+    Component.onCompleted: {
+        __initSort()
+        __initFilters()
+        __initPagination()
+    }
 
     // The built-in pager: margin 16 0, aligned by its position.
     Component {
@@ -386,6 +478,7 @@ Item {
                     id: headerCell
                     required property var modelData
                     required property int index
+                    objectName: "header:" + root.__keyOf(modelData)
                     width: root.__widths[index] ?? 0
                     token: root.__t
                     column: modelData
@@ -399,6 +492,8 @@ Item {
                     nextSortOrder: root.__nextOrder(modelData)
                     sortDirections: root.__directions(modelData)
                     showSorterTooltip: root.showSorterTooltip
+                    filteredValues: root.filteredValues[root.__keyOf(modelData)] ?? []
+                    onFilterConfirmed: values => root.__applyFilter(headerCell.modelData, values)
                     onClicked: {
                         if (headerCell.sortable)
                             root.__toggleSort(headerCell.modelData)

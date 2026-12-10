@@ -154,6 +154,7 @@ Item {
 
             // showTotal: lineHeight itemSize - 2, marginInlineEnd = item spacing.
             Text {
+                objectName: "totalText"
                 visible: text.length > 0
                 height: root.__itemSize
                 verticalAlignment: Text.AlignVCenter
@@ -268,6 +269,7 @@ Item {
             // The size changer: a Select as wide as its value.
             ComboBox {
                 id: sizeChanger
+                objectName: "sizeChanger"
                 visible: root.showSizeChanger
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.ceil(currentMetrics.advanceWidth) + leftPadding + rightPadding + 2 * root.__t.lineWidth
@@ -308,6 +310,7 @@ Item {
                 }
                 TextField {
                     id: jumperInput
+                    objectName: "quickJumper"
                     anchors.verticalCenter: parent.verticalCenter
                     width: root.Ant.size === Ant.Small ? root.__t.controlHeightLG * 1.1 : root.__t.controlHeightLG * 1.25
                     validator: RegularExpressionValidator { regularExpression: /\d*/ }

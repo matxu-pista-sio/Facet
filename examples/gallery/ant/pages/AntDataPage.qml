@@ -107,6 +107,35 @@ AntGalleryPage {
         }
     }
 
+    readonly property var filterColumns: [
+        { title: "Name", key: "name",
+          filters: [ { text: "Joe", value: "Joe" }, { text: "Jim", value: "Jim" } ],
+          onFilter: (value, row) => row.name.indexOf(value) === 0,
+          sorter: (a, b) => a.name.length - b.name.length, sortDirections: ["descend"] },
+        { title: "Age", key: "age", width: 140, defaultSortOrder: "descend", sorter: (a, b) => a.age - b.age },
+        { title: "Address", key: "address",
+          filters: [ { text: "London", value: "London" }, { text: "New York", value: "New York" } ],
+          filterMultiple: false,
+          onFilter: (value, row) => row.address.indexOf(value) === 0 }
+    ]
+
+    AntExample {
+        title: "Table: filters"
+        description: "Columns with filters get antd's filter dropdown (radios with filterMultiple: false); onFilter "
+                   + "decides which rows stay. OK or closing the dropdown applies the selection, Reset clears it."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.filterColumns
+                rows: page.sortRows
+                filteredValues: ({ name: ["Jim"] })
+            }
+        }
+    }
+
     readonly property var manyRows: {
         const list = []
         for (let i = 0; i < 46; ++i)
