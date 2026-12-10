@@ -49,6 +49,7 @@ endif()
 set(FACET_BLUEPRINT_INPUTS_COMPONENTS
     ControlGroup.qml
     EditableText.qml
+    FileInput.qml
     FormGroup.qml
     InputGroup.qml
     SegmentedControl.qml
@@ -223,7 +224,8 @@ qt_add_qml_module(FacetBlueprint
     VERSION 1.0
     # Controls this style does not implement come from Basic (latest version).
     IMPORTS QtQuick.Controls.Basic
-    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Controls.impl QtQuick.Shapes QtQuick.Effects
+    # QtQuick.Dialogs: FileInput opens the platform's FileDialog.
+    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Controls.impl QtQuick.Shapes QtQuick.Effects QtQuick.Dialogs
     SOURCES
         blueprint.h blueprint.cpp
         blueprinticons.h blueprinticons.cpp

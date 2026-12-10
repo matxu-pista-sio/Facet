@@ -9,7 +9,8 @@ GalleryPage {
     id: page
     title: "Inputs"
     description: "TextField, TextArea, SpinBox, DoubleSpinBox, ComboBox and SearchField from QtQuick.Controls, drawn as "
-               + "Blueprint inputs, plus InputGroup for a left icon and a right element and EditableText for inline edits. "
+               + "Blueprint inputs, plus InputGroup for a left icon and a right element, EditableText for inline edits "
+               + "and FileInput. "
                + "Blueprint.intent colors the ring and Blueprint.size sets the height."
 
     readonly property var intents: [
@@ -129,6 +130,16 @@ GalleryPage {
                 text: "Blueprint's EditableText can span several lines. It grows up to maxLines and scrolls after that."
             }
         }
+    }
+
+    Example {
+        title: "FileInput"
+        description: "Opens the platform's file dialog; the chosen file names replace the placeholder text."
+        FileInput { }
+        FileInput { selectedFiles: ["file:///home/me/report-2026.pdf"] }
+        FileInput { buttonText: "Upload"; Blueprint.size: Blueprint.Small }
+        FileInput { text: "Choose images..."; Blueprint.size: Blueprint.Large }
+        FileInput { text: "Disabled"; enabled: false }
     }
 
     Example {
