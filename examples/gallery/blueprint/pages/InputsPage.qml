@@ -9,7 +9,7 @@ GalleryPage {
     id: page
     title: "Inputs"
     description: "TextField, TextArea, SpinBox, DoubleSpinBox, ComboBox and SearchField from QtQuick.Controls, drawn as "
-               + "Blueprint inputs, plus InputGroup for a left icon and a right element. "
+               + "Blueprint inputs, plus InputGroup for a left icon and a right element and EditableText for inline edits. "
                + "Blueprint.intent colors the ring and Blueprint.size sets the height."
 
     readonly property var intents: [
@@ -96,6 +96,39 @@ GalleryPage {
         ComboBox { model: ["Large", "Apple", "Banana"]; Blueprint.size: Blueprint.Large }
         ComboBox { model: ["Disabled"]; enabled: false }
         ComboBox { model: ["Editable", "Apple", "Banana"]; editable: true }
+    }
+
+    Example {
+        title: "EditableText"
+        description: "Click or tab into the text to edit it; Enter confirms, Escape cancels. Multiline: "
+                   + "Ctrl+Enter confirms. Blueprint.intent colors the text and the rings."
+        flow.width: page.width - 104
+        ColumnLayout {
+            width: page.width - 104
+            spacing: 16
+            EditableText {
+                text: "Report title"
+                font.pixelSize: 28
+                font.weight: Font.DemiBold
+                selectAllOnFocus: true
+            }
+            RowLayout {
+                spacing: 16
+                EditableText { placeholderText: "Edit name..." }
+                EditableText { text: "Hovered and editable" }
+                EditableText { text: "Primary"; Blueprint.intent: Blueprint.Primary }
+                EditableText { text: "Danger"; Blueprint.intent: Blueprint.Danger }
+                EditableText { text: "Disabled"; enabled: false }
+            }
+            EditableText {
+                Layout.preferredWidth: 420
+                multiline: true
+                minLines: 3
+                maxLines: 6
+                placeholderText: "Edit description..."
+                text: "Blueprint's EditableText can span several lines. It grows up to maxLines and scrolls after that."
+            }
+        }
     }
 
     Example {

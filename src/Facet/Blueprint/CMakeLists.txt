@@ -48,6 +48,7 @@ if(Qt6_VERSION VERSION_GREATER_EQUAL 6.11)
 endif()
 set(FACET_BLUEPRINT_INPUTS_COMPONENTS
     ControlGroup.qml
+    EditableText.qml
     FormGroup.qml
     InputGroup.qml
     SegmentedControl.qml
