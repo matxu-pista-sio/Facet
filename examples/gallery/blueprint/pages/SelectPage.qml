@@ -88,7 +88,8 @@ GalleryPage {
 
         Stage {
             id: selectStage
-            width: 360
+            // Room for the list, which is as wide as the longest title.
+            width: 410
             height: 380
             Select {
                 items: page.films
