@@ -111,13 +111,19 @@ InputGroup {
     }
     onActiveFocusChanged: {
         if (activeFocus) {
-            selectAll()
+            // After the click that gave focus has placed the cursor.
+            Qt.callLater(selectAll)
             if (!openOnKeyDown)
                 open()
         } else {
             close()
             __restoreText()
         }
+    }
+    // A click reopens the list closed with Escape (focus stays in the field).
+    onPressed: {
+        if (!openOnKeyDown && !suggestPopup.visible)
+            open()
     }
     onTextEdited: {
         queries.query = text
@@ -190,6 +196,8 @@ InputGroup {
             if (control.__hasSelection && control.text === control.__render(control.selectedItem)) {
                 if (queries.query.length > 0)
                     queries.query = ""
+                // Typing replaces the shown selection.
+                Qt.callLater(control.selectAll)
                 const selected = queries.indexIn(queries.filteredItems, control.selectedItem)
                 if (selected >= 0)
                     queries.setActiveItem(queries.filteredItems[selected])
