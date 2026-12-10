@@ -25,7 +25,8 @@ ListView {
     // function (query) => string for the "Create" row.
     property var createText: query => qsTr("Create \"%1\"").arg(query)
     property real maxHeight: 300
-    property font font: Qt.font({ pixelSize: Tokens.fontSize })
+    property font font
+    font.pixelSize: Tokens.fontSize
 
     readonly property bool showNoResults: queryList.filteredItems.length === 0 && !queryList.createVisible
                                           && noResultsText.length > 0
@@ -37,6 +38,9 @@ ListView {
 
     // Widest row of all the items (the first 500), as SelectMenuItem lays it out.
     readonly property real rowsImplicitWidth: {
+        // Reading the font makes this re-run once the metrics have the real font.
+        if (__metrics.font.pixelSize <= 0)
+            return 0
         const q = queryList
         const all = q.items ? q.items : []
         let widest = __metrics.advanceWidth(noResultsText)
