@@ -9,8 +9,9 @@ import Facet.Gallery
 AntGalleryPage {
     id: page
     title: "Data"
-    description: "TreeView and TableView delegates drawn like antd's Tree and Table, plus the Table, "
-               + "Descriptions, Timeline, Collapse, List and Skeleton components."
+    description: "TreeView and TableView delegates drawn like antd's Tree (checkable, with lines) and Table, plus "
+               + "the Table component with sorting, filters, paging and row selection, and Descriptions, Timeline, "
+               + "Collapse, List and Skeleton."
 
     readonly property real boxWidth: Math.max(320, page.width - 64 - 48)
 
@@ -35,6 +36,39 @@ AntGalleryPage {
         { name: "Joe Black", age: 28, address: "Sydney No. 1 Lake Park" },
         { name: "Jim Red", age: 36, address: "London No. 2 Lake Park" }
     ]
+
+    readonly property var manyRows: {
+        const list = []
+        for (let i = 0; i < 46; ++i)
+            list.push({ name: "Edward King " + i, age: 20 + (i * 7) % 30, address: "London, Park Lane no. " + i })
+        return list
+    }
+
+    AntExample {
+        title: "Table: pagination"
+        description: "pagination takes antd's options: pageSize, showSizeChanger, showQuickJumper, showTotal, "
+                   + "position. Paging happens after sorting and filtering, and the header checkbox selects "
+                   + "the current page."
+
+        ColumnLayout {
+            width: page.boxWidth
+            spacing: 24
+            Table {
+                Layout.fillWidth: true
+                columns: page.sortColumns
+                rows: page.manyRows
+                size: "small"
+                rowSelection: true
+                pagination: ({
+                    pageSize: 5,
+                    showSizeChanger: true,
+                    pageSizeOptions: [5, 10, 20],
+                    showQuickJumper: true,
+                    showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`
+                })
+            }
+        }
+    }
 
     AntExample {
         title: "Table"
@@ -132,39 +166,6 @@ AntGalleryPage {
                 columns: page.filterColumns
                 rows: page.sortRows
                 filteredValues: ({ name: ["Jim"] })
-            }
-        }
-    }
-
-    readonly property var manyRows: {
-        const list = []
-        for (let i = 0; i < 46; ++i)
-            list.push({ name: "Edward King " + i, age: 20 + (i * 7) % 30, address: "London, Park Lane no. " + i })
-        return list
-    }
-
-    AntExample {
-        title: "Table: pagination"
-        description: "pagination takes antd's options: pageSize, showSizeChanger, showQuickJumper, showTotal, "
-                   + "position. Paging happens after sorting and filtering, and the header checkbox selects "
-                   + "the current page."
-
-        ColumnLayout {
-            width: page.boxWidth
-            spacing: 24
-            Table {
-                Layout.fillWidth: true
-                columns: page.sortColumns
-                rows: page.manyRows
-                size: "small"
-                rowSelection: true
-                pagination: ({
-                    pageSize: 5,
-                    showSizeChanger: true,
-                    pageSizeOptions: [5, 10, 20],
-                    showQuickJumper: true,
-                    showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} items`
-                })
             }
         }
     }

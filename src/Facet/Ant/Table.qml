@@ -18,7 +18,7 @@
 //         footer: "3 users"
 //         onRowClicked: (index, row) => console.log(row.name)
 //         onSortChanged: (key, order) => console.log(key, order)
-//         pagination: { pageSize: 5 }   // false: no pager
+//         pagination: ({ pageSize: 5 }) // false: no pager
 //     }
 //
 // Columns with a `width` keep it; the others share the remaining width.
