@@ -93,6 +93,26 @@ AntGalleryPage {
     }
 
     AntExample {
+        title: "AutoComplete"
+        description: "An Input that suggests values. The first one filters a fixed list; the second builds its "
+                   + "options from the typed text (filterOption: false and onSearched)."
+        AutoComplete {
+            width: 200
+            placeholderText: "Type a street"
+            allowClear: true
+            options: ["Burns Bay Road", "Downing Street", "Wall Street"]
+        }
+        AutoComplete {
+            id: mirror
+            width: 200
+            placeholderText: "Type anything"
+            filterOption: false
+            options: []
+            onSearched: text => mirror.options = text.length > 0 ? [text, text + text, text + text + text] : []
+        }
+    }
+
+    AntExample {
         title: "Sizes"
         description: "Ant.size: Large, Middle (default) and Small."
         ColumnLayout {
