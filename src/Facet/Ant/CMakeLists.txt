@@ -91,10 +91,12 @@ set(FACET_ANT_SELECTION_INTERNAL
     SelectionRadioButtonItem.qml
     SelectionRadioIndicator.qml
     SelectionSliderHandle.qml
+    SelectionSliderMarks.qml
     SelectionSpinDots.qml
     SelectionSwitchIndicator.qml
     SelectionValueTip.qml
     SelectionWave.qml
+    slidermarks.js
 )
 
 # Overlays: Popup, ToolTip, Menu, Dialog, Drawer, Popconfirm

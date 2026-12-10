@@ -12,6 +12,14 @@ AntGalleryPage {
     description: "CheckBox, RadioButton and Switch from QtQuick.Controls, drawn as antd Checkbox, Radio and Switch. "
                + "Click them to see the wave."
 
+    // antd's Slider marks demo: a label per value, one with its own style.
+    readonly property var temperatures: ({
+        0: "0°C",
+        26: "26°C",
+        37: "37°C",
+        100: { label: "100°C", color: "#f50", bold: true }
+    })
+
     AntExample {
         title: "Checkbox"
         description: "Unchecked, checked, indeterminate (tristate) and disabled."
@@ -145,6 +153,25 @@ AntGalleryPage {
         }
         Slider { orientation: Qt.Vertical; height: 160; value: 0.6 }
         RangeSlider { orientation: Qt.Vertical; height: 160; first.value: 0.2; second.value: 0.7 }
+    }
+
+    AntExample {
+        title: "Slider marks and dots"
+        description: "marks labels values under the rail (beside it when vertical); dots puts a dot on every step; "
+                   + "included: false drops the track; with stepSize 0 and snapMode SnapAlways the handle only "
+                   + "stops on marks (antd step={null})."
+        ColumnLayout {
+            width: 520
+            spacing: 12
+            Slider { Layout.fillWidth: true; to: 100; stepSize: 1; value: 37; marks: page.temperatures }
+            RangeSlider { Layout.fillWidth: true; to: 100; stepSize: 1; first.value: 26; second.value: 37; marks: page.temperatures }
+            Slider { Layout.fillWidth: true; to: 100; stepSize: 1; value: 37; marks: page.temperatures; included: false }
+            Slider { Layout.fillWidth: true; to: 100; value: 37; marks: page.temperatures; snapMode: Slider.SnapAlways }
+            Slider { Layout.fillWidth: true; to: 100; stepSize: 10; value: 30; dots: true }
+            Slider { Layout.fillWidth: true; to: 100; stepSize: 1; value: 37; marks: page.temperatures; enabled: false }
+        }
+        Slider { orientation: Qt.Vertical; height: 300; to: 100; stepSize: 1; value: 37; marks: page.temperatures }
+        RangeSlider { orientation: Qt.Vertical; height: 300; to: 100; stepSize: 10; first.value: 20; second.value: 50; dots: true }
     }
 
     AntExample {
