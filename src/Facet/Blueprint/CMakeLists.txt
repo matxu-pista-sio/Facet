@@ -140,6 +140,8 @@ set(FACET_BLUEPRINT_DISPLAY_COMPONENTS
     ButtonStrip.qml
     Callout.qml
     Card.qml
+    CardList.qml
+    CheckboxCard.qml
     Code.qml
     Collapse.qml
     CompoundTag.qml
@@ -148,12 +150,15 @@ set(FACET_BLUEPRINT_DISPLAY_COMPONENTS
     Heading.qml
     KeyCombo.qml
     NonIdealState.qml
+    RadioCard.qml
     Section.qml
     SectionCard.qml
     Skeleton.qml
+    SwitchCard.qml
     Tag.qml
 )
 set(FACET_BLUEPRINT_DISPLAY_INTERNAL
+    CardBackground.qml
     ComponentKey.qml
     ComponentSegment.qml
 )

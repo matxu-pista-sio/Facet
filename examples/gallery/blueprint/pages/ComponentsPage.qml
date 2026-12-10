@@ -157,6 +157,67 @@ GalleryPage {
     }
 
     Example {
+        title: "CardList"
+        description: "Cards stacked as the rows of one card, with muted dividers; interactive rows tint on hover."
+        CardList {
+            width: 300
+            Card { interactive: true; Label { text: "Dataset A" } }
+            Card { interactive: true; selected: true; Label { text: "Dataset B (selected)" } }
+            Card {
+                interactive: true
+                RowLayout {
+                    width: parent.width
+                    Label { text: "Dataset C"; Layout.fillWidth: true }
+                    Icon { name: "chevron-right"; color: Tokens.of(Blueprint.dark).icon }
+                }
+            }
+        }
+        CardList {
+            width: 260
+            compact: true
+            Card { Label { text: "Compact row" } }
+            Card { Label { text: "Another row" } }
+        }
+        CardList {
+            width: 260
+            bordered: false
+            Card { Label { text: "Unbordered row" } }
+            Card { Label { text: "Another row" } }
+        }
+    }
+
+    Example {
+        title: "Control cards"
+        description: "CheckboxCard, RadioCard and SwitchCard: the whole card toggles, and a checked card is "
+                   + "drawn selected. They also work as CardList rows."
+        flow.width: page.width - 104
+        ColumnLayout {
+            spacing: 16
+            Row {
+                spacing: 12
+                CheckboxCard { text: "Weekly summary"; checked: true }
+                CheckboxCard { text: "Product news" }
+                CheckboxCard { text: "Right aligned"; alignIndicator: Qt.AlignRight }
+                CheckboxCard { text: "Disabled"; enabled: false }
+            }
+            Row {
+                spacing: 12
+                RadioCard { text: "Monthly"; checked: true }
+                RadioCard { text: "Yearly" }
+                SwitchCard { text: "Dark mode"; checked: true }
+                SwitchCard { text: "Compact"; compact: true }
+                SwitchCard { text: "Not selected"; checked: true; showAsSelectedWhenChecked: false }
+            }
+            CardList {
+                Layout.preferredWidth: 320
+                SwitchCard { text: "Wi-Fi"; checked: true }
+                SwitchCard { text: "Bluetooth" }
+                SwitchCard { text: "Airplane mode" }
+            }
+        }
+    }
+
+    Example {
         title: "Section"
         flow.width: page.width - 104
         ColumnLayout {
