@@ -1,6 +1,7 @@
 // Copyright 2026 Yasser Grimes. SPDX-License-Identifier: Apache-2.0
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Dialogs
 import QtQuick.Layouts
 import Facet.Blueprint
 import Facet.Gallery
@@ -134,8 +135,8 @@ GalleryPage {
 
     Example {
         title: "FileInput"
-        description: "Opens the platform's file dialog; the chosen file names replace the placeholder text."
-        FileInput { }
+        description: "Opens the FileDialog given as its dialog; the chosen file names replace the placeholder text."
+        FileInput { dialog: FileDialog { } }
         FileInput { selectedFiles: ["file:///home/me/report-2026.pdf"] }
         FileInput { buttonText: "Upload"; Blueprint.size: Blueprint.Small }
         FileInput { text: "Choose images..."; Blueprint.size: Blueprint.Large }

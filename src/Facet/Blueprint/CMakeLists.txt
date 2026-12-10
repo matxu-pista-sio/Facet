@@ -251,8 +251,7 @@ qt_add_qml_module(FacetBlueprint
     VERSION 1.0
     # Controls this style does not implement come from Basic (latest version).
     IMPORTS QtQuick.Controls.Basic
-    # QtQuick.Dialogs: FileInput opens the platform's FileDialog.
-    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Controls.impl QtQuick.Shapes QtQuick.Effects QtQuick.Dialogs
+    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Controls.impl QtQuick.Shapes QtQuick.Effects
     SOURCES
         blueprint.h blueprint.cpp
         blueprinticons.h blueprinticons.cpp

@@ -2,19 +2,26 @@
 //
 // Blueprint FileInput: an input-looking field with a "Browse" button inside
 // its end edge (spec section 40). Clicking it (or Space / Enter) opens the
-// platform's file dialog, like the browser's file picker under Blueprint's.
+// file dialog you give it, like the browser's file picker under Blueprint's.
 //
-//     FileInput { onAccepted: console.log(selectedFile) }
-//     FileInput { text: "Choose images..."; nameFilters: ["Images (*.png *.jpg)"]; fileMode: FileDialog.OpenFiles }
+//     import QtQuick.Dialogs
+//
+//     FileInput {
+//         dialog: FileDialog { nameFilters: ["Images (*.png *.jpg)"] }
+//         onAccepted: console.log(selectedFile)
+//     }
+//     FileInput { dialog: FolderDialog { } }                  // selectedFolder works too
+//     FileInput { onBrowseRequested: myPicker.open() }       // any other picker:
+//                                                            // set selectedFiles yourself
 //     FileInput { buttonText: "Upload"; Blueprint.size: Blueprint.Large; Layout.fillWidth: true }
 //
+// `dialog` is any object with open(), an accepted() signal and selectedFiles
+// (FileDialog) or selectedFolder (FolderDialog). Facet does not import
+// QtQuick.Dialogs itself, so apps that never use a FileInput don't deploy it.
 // `text` is shown until a file is chosen, then `selectionText` (the file
-// names) in the regular text color. fileMode, nameFilters, currentFolder and
-// dialogTitle go to the FileDialog (import QtQuick.Dialogs for the
-// FileDialog enums). Call browse() to open the dialog from code.
+// names) in the regular text color. Call browse() to open the dialog from code.
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Dialogs
 import QtQuick.Templates as T
 import Facet.Blueprint
 
@@ -31,25 +38,43 @@ T.Control {
     // Shown once files are chosen: their names, comma separated.
     property string selectionText: selectedFiles.map(f => decodeURIComponent(f.toString().replace(/^.*[\/\\]/, ""))).join(", ")
 
-    // FileDialog settings.
-    property int fileMode: FileDialog.OpenFile
-    property list<string> nameFilters
-    property url currentFolder
-    property string dialogTitle
+    // The dialog browse() opens: a FileDialog or FolderDialog from
+    // QtQuick.Dialogs, or any object with open(), accepted() and
+    // selectedFiles / selectedFolder. Without one, browse() only emits
+    // browseRequested().
+    property var dialog: null
 
     // Emitted when the dialog closes with a selection.
     signal accepted()
+    // Emitted by browse(), with or without a dialog.
+    signal browseRequested()
 
     function browse() {
         if (!enabled)
             return
-        if (!__dialog)
-            __dialog = dialogComponent.createObject(control) as FileDialog
-        if (__dialog)
-            __dialog.open()
+        browseRequested()
+        const d = control.dialog
+        if (d && typeof d.open === "function")
+            d.open()
     }
 
-    property FileDialog __dialog: null
+    Connections {
+        target: control.dialog
+        ignoreUnknownSignals: true
+        function onAccepted() {
+            const d = control.dialog
+            if (!d)
+                return
+            if (d.selectedFiles !== undefined && d.selectedFiles.length > 0)
+                control.selectedFiles = d.selectedFiles
+            else if (d.selectedFolder !== undefined && d.selectedFolder.toString().length > 0)
+                control.selectedFiles = [d.selectedFolder]
+            else
+                return
+            control.accepted()
+        }
+    }
+
     readonly property bool __dark: Blueprint.dark
     readonly property ThemeTokens __t: Tokens.of(__dark)
     readonly property int __size: Blueprint.size
@@ -99,21 +124,6 @@ T.Control {
     HoverHandler {
         enabled: control.enabled
         cursorShape: Qt.PointingHandCursor
-    }
-
-    Component {
-        id: dialogComponent
-        FileDialog {
-            id: dialog
-            fileMode: control.fileMode
-            nameFilters: control.nameFilters
-            currentFolder: control.currentFolder
-            title: control.dialogTitle
-            onAccepted: {
-                control.selectedFiles = dialog.selectedFiles
-                control.accepted()
-            }
-        }
     }
 
     contentItem: Text {

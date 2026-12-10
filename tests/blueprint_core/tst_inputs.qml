@@ -22,6 +22,18 @@ Item {
         editable: true
     }
     FileInput { id: file; x: 20; y: 80 }
+    // Stands in for a QtQuick.Dialogs FileDialog / FolderDialog.
+    QtObject {
+        id: fakeDialog
+        property int opened: 0
+        property list<url> selectedFiles
+        property url selectedFolder
+        signal accepted()
+        function open() { opened++ }
+    }
+    FileInput { id: dialogFile; x: 300; y: 80; dialog: fakeDialog }
+    SignalSpy { id: browseSpy; target: file; signalName: "browseRequested" }
+    SignalSpy { id: acceptedSpy; target: dialogFile; signalName: "accepted" }
     GroupBox { id: group; x: 20; y: 140; title: "Group"; Label { text: "Body" } }
     GroupBox { id: compactGroup; x: 300; y: 140; title: "Compact"; compact: true; Label { text: "Body" } }
     DelayButton { id: delay; x: 20; y: 320; text: "Hold"; delay: 100 }
@@ -50,6 +62,34 @@ Item {
             verify(file.hasSelection)
             compare(file.selectionText, "a report.pdf, b.png")
             compare(file.selectedFile, file.selectedFiles[0])
+        }
+
+        function test_fileInputDialog() {
+            // Without a dialog, browsing only asks the application.
+            browseSpy.clear()
+            mouseClick(file)
+            compare(browseSpy.count, 1)
+
+            // With one, it opens it and takes its files when accepted.
+            mouseClick(dialogFile)
+            compare(fakeDialog.opened, 1)
+            fakeDialog.selectedFiles = ["file:///tmp/c.txt"]
+            fakeDialog.accepted()
+            compare(acceptedSpy.count, 1)
+            compare(dialogFile.selectionText, "c.txt")
+
+            // A FolderDialog reports selectedFolder instead.
+            fakeDialog.selectedFiles = []
+            fakeDialog.selectedFolder = "file:///tmp/photos"
+            fakeDialog.accepted()
+            compare(acceptedSpy.count, 2)
+            compare(dialogFile.selectionText, "photos")
+
+            // Disabled inputs don't browse.
+            dialogFile.enabled = false
+            dialogFile.browse()
+            compare(fakeDialog.opened, 1)
+            dialogFile.enabled = true
         }
 
         function test_groupBox() {
