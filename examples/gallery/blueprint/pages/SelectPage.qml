@@ -10,8 +10,7 @@ GalleryPage {
     id: page
     title: "Select"
     description: "Select, Suggest, MultiSelect and Omnibar from @blueprintjs/select, and TagInput. Type to filter, "
-               + "Up / Down move the active row, Enter picks it, Escape closes. The pinned examples stay open; "
-               + "the others are interactive."
+               + "Up / Down move the active row, Enter picks it, Escape closes."
 
     // A few of Blueprint's TOP_100_FILMS, the data of its select examples.
     readonly property var films: [
@@ -43,6 +42,19 @@ GalleryPage {
         return exactMatch ? title === q : (film.rank + ". " + title + " " + film.year).indexOf(q) >= 0
     }
 
+    readonly property var commands: [
+        { name: "New file", icon: "document", shortcut: "Ctrl+N" },
+        { name: "Open file…", icon: "folder-open", shortcut: "Ctrl+O" },
+        { name: "Save", icon: "floppy-disk", shortcut: "Ctrl+S" },
+        { name: "Find in files", icon: "search-text", shortcut: "Ctrl+Shift+F" },
+        { name: "Toggle sidebar", icon: "list-detail-view", shortcut: "Ctrl+B" },
+        { name: "Zoom in", icon: "zoom-in", shortcut: "Ctrl++" },
+        { name: "Zoom out", icon: "zoom-out", shortcut: "Ctrl+-" },
+        { name: "Settings", icon: "cog", shortcut: "Ctrl+," },
+        { name: "Keyboard shortcuts", icon: "key-command", shortcut: "?" },
+        { name: "Sign out", icon: "log-out", shortcut: "" }
+    ]
+
     // Keeps a pinned list open only while the example is scrolled into view
     // (popups are not clipped by the page) and after the layouts placed it.
     component Stage: Item {
@@ -70,17 +82,15 @@ GalleryPage {
     }
 
     Example {
-        title: "Select"
-        description: "A button that opens a filterable list. Items are strings or objects (textRole, labelRole for "
-                   + "the muted label); the selected item gets a tick. createNewItemFromQuery adds a Create row."
+        title: "Select and MultiSelect, pinned open"
+        description: "The selected film has a tick, the keyboard-active row is blue, the year is the muted label."
         flow.width: page.width - 104
 
         Stage {
             id: selectStage
-            width: 300
+            width: 360
             height: 380
             Select {
-                id: pinnedSelect
                 items: page.films
                 textRole: "title"
                 labelRole: "year"
@@ -90,65 +100,179 @@ GalleryPage {
                 popup.visible: selectStage.inView
             }
         }
-
-        ColumnLayout {
-            spacing: 12
-            RowLayout {
-                spacing: 12
-                Select {
-                    items: page.films
-                    textRole: "title"
-                    labelRole: "year"
-                    itemPredicate: page.filterFilm
-                    iconName: "film"
-                    placeholderText: "Choose a film…"
-                }
-                Select {
-                    items: ["Apple", "Banana", "Cherry", "Grape", "Orange", "Pear"]
-                    filterable: false
-                    selectedItem: "Banana"
-                }
-            }
-            RowLayout {
-                spacing: 12
-                Select {
-                    property var created: []
-                    items: page.films.concat(created)
-                    textRole: "title"
-                    labelRole: "year"
-                    itemPredicate: page.filterFilm
-                    placeholderText: "Create new items"
-                    createNewItemFromQuery: query => ({ rank: 100 + created.length, title: query, year: 2026 })
-                    onItemSelected: (item, index) => {
-                        if (index < 0)
-                            created = created.concat([item])
-                    }
-                }
-                Select {
-                    items: page.films
-                    textRole: "title"
-                    placeholderText: "Disabled"
-                    enabled: false
-                }
-            }
-            Select {
-                Layout.fillWidth: true
-                fill: true
-                matchTargetWidth: true
+        Stage {
+            id: multiStage
+            width: 420
+            height: 380
+            MultiSelect {
+                width: 420
                 items: page.films
                 textRole: "title"
                 labelRole: "year"
                 itemPredicate: page.filterFilm
-                placeholderText: "Fill, list as wide as the button"
-            }
-            Select {
-                items: ["Tiny", "Small", "Medium", "Large", "Huge"]
-                filterable: false
-                selectedItem: "Large"
-                Blueprint.size: Blueprint.Large
+                selectedItems: [page.films[0], page.films[3]]
+                activeItem: page.films[1]
+                showClearButton: true
+                popup.closePolicy: Popup.NoAutoClose
+                popup.visible: multiStage.inView
             }
         }
     }
+
+    Example {
+        title: "Select"
+        description: "A button that opens a filterable list. Items are strings or objects (textRole, and labelRole "
+                   + "for the muted label). filterable: false drops the field; createNewItemFromQuery adds a Create "
+                   + "row; target replaces the button."
+        flow.width: page.width - 104
+
+        Select {
+            items: page.films
+            textRole: "title"
+            labelRole: "year"
+            itemPredicate: page.filterFilm
+            iconName: "film"
+            placeholderText: "Choose a film…"
+        }
+        Select {
+            items: ["Apple", "Banana", "Cherry", "Grape", "Orange", "Pear"]
+            filterable: false
+            selectedItem: "Banana"
+        }
+        Select {
+            property var created: []
+            items: page.films.concat(created)
+            textRole: "title"
+            labelRole: "year"
+            itemPredicate: page.filterFilm
+            placeholderText: "Create new items"
+            createNewItemFromQuery: query => ({ rank: 100 + created.length, title: query, year: 2026 })
+            onItemSelected: (item, index) => {
+                if (index < 0)
+                    created = created.concat([item])
+            }
+        }
+        Select {
+            items: page.films
+            textRole: "title"
+            placeholderText: "Disabled"
+            enabled: false
+        }
+        Select {
+            id: colorSelect
+            items: ["Blue", "Green", "Orange", "Red", "Violet"]
+            filterable: false
+            target: Tag {
+                text: colorSelect.selectedItem ? colorSelect.selectedItem : "Pick a color"
+                interactive: true
+                Blueprint.rightIcon: "caret-down"
+                Blueprint.intent: Blueprint.Primary
+            }
+        }
+        Select {
+            width: 360
+            matchTargetWidth: true
+            items: page.films
+            textRole: "title"
+            labelRole: "year"
+            itemPredicate: page.filterFilm
+            placeholderText: "List as wide as the button"
+        }
+        Select {
+            items: ["Tiny", "Small", "Medium", "Large", "Huge"]
+            filterable: false
+            selectedItem: "Large"
+            Blueprint.size: Blueprint.Large
+        }
+    }
+
+    Example {
+        title: "MultiSelect"
+        description: "A TagInput of the picked items. Picking an item again removes it; Backspace removes the last "
+                   + "tag; pasting comma-separated titles picks those films."
+        flow.width: page.width - 104
+
+        MultiSelect {
+            width: 420
+            items: page.films
+            textRole: "title"
+            labelRole: "year"
+            itemPredicate: page.filterFilm
+            placeholderText: "Search films…"
+            showClearButton: true
+            resetOnSelect: true
+        }
+        MultiSelect {
+            width: 420
+            items: page.films
+            textRole: "title"
+            itemPredicate: page.filterFilm
+            selectedItems: [page.films[6], page.films[9]]
+            leftIcon: "film"
+            tagIntent: Blueprint.Primary
+            tagMinimal: true
+            placeholderText: "Minimal primary tags"
+        }
+    }
+
+    Example {
+        title: "Suggest"
+        description: "An input that lists matching items as you type; picking one fills the field. openOnKeyDown "
+                   + "waits for the first key before opening the list."
+        flow.width: page.width - 104
+
+        Suggest {
+            width: 300
+            items: page.films
+            textRole: "title"
+            labelRole: "year"
+            itemPredicate: page.filterFilm
+            placeholderText: "Search films…"
+        }
+        Suggest {
+            width: 300
+            items: page.films
+            textRole: "title"
+            itemPredicate: page.filterFilm
+            selectedItem: page.films[13]
+            openOnKeyDown: true
+            leftIcon: "film"
+        }
+    }
+
+    Example {
+        title: "Omnibar"
+        description: "A command palette at the top of the window. Open it with the button or Ctrl+K."
+        flow.width: page.width - 104
+
+        Button {
+            text: "Open the omnibar"
+            icon.name: "search"
+            onClicked: omnibar.open()
+        }
+        KeyCombo {
+            combo: "mod+k"
+        }
+        Label {
+            text: page.omnibarResult.length > 0 ? "Ran: " + page.omnibarResult : ""
+            color: Tokens.of(Blueprint.dark).textMuted
+        }
+
+        Omnibar {
+            id: omnibar
+            items: page.commands
+            textRole: "name"
+            labelRole: "shortcut"
+            iconRole: "icon"
+            resetOnSelect: true
+            onItemSelected: (item, index) => page.omnibarResult = item.name
+        }
+        Shortcut {
+            sequence: "Ctrl+K"
+            onActivated: omnibar.open()
+        }
+    }
+    property string omnibarResult
 
     Example {
         title: "TagInput"
