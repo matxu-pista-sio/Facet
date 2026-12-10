@@ -107,6 +107,9 @@ T.Control {
     readonly property bool __hasFocus: activeFocus || searchInput.activeFocus
     readonly property bool __focused: __hasFocus || open
     readonly property bool __hovered: boxHover.hovered
+    // Right-to-left by locale only: LayoutMirroring mirrors text alignment
+    // and positioners by itself, so only flip them when it is not enabled.
+    readonly property bool __flip: mirrored && !LayoutMirroring.enabled
 
     // ---- Values and options ----------------------------------------------
 
@@ -579,7 +582,7 @@ T.Control {
             width: parent.width
             height: parent.height
             verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: control.mirrored ? Text.AlignRight : Text.AlignLeft
+            horizontalAlignment: control.__flip ? Text.AlignRight : Text.AlignLeft
             elide: Text.ElideRight
             text: control.__hasValue ? control.__labelFor(control.__values[0]) : ""
             font: control.font
@@ -598,7 +601,7 @@ T.Control {
             width: parent.width - (control.__multiple ? control.__multiPlaceholderInset : 0)
             height: parent.height
             verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: control.mirrored ? Text.AlignRight : Text.AlignLeft
+            horizontalAlignment: control.__flip ? Text.AlignRight : Text.AlignLeft
             elide: Text.ElideRight
             text: control.placeholder
             font: control.font
@@ -617,7 +620,7 @@ T.Control {
             visible: control.__multiple
             width: parent.width
             spacing: 0
-            layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
+            layoutDirection: control.__flip ? Qt.RightToLeft : Qt.LeftToRight
 
             Repeater {
                 model: control.__multiple ? control.__tagModel : []
@@ -661,7 +664,7 @@ T.Control {
             parent: control.__multiple ? multipleSlot : singleSlot
             anchors.fill: parent
             verticalAlignment: TextInput.AlignVCenter
-            horizontalAlignment: control.mirrored ? TextInput.AlignRight : TextInput.AlignLeft
+            horizontalAlignment: control.__flip ? TextInput.AlignRight : TextInput.AlignLeft
             enabled: control.enabled
             visible: control.showSearch
             readOnly: !control.showSearch
@@ -718,6 +721,9 @@ T.Control {
         }
 
         contentItem: Item {
+            // The dropdown follows the select's direction.
+            LayoutMirroring.enabled: control.mirrored
+            LayoutMirroring.childrenInherit: true
             implicitWidth: list.implicitWidth
             implicitHeight: control.__rows.length > 0 ? list.contentHeight : emptyBox.implicitHeight
 

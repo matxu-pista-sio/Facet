@@ -184,6 +184,9 @@ Input {
         }
 
         contentItem: Item {
+            // The dropdown follows the input's direction.
+            LayoutMirroring.enabled: control.LayoutMirroring.enabled
+            LayoutMirroring.childrenInherit: true
             implicitHeight: control.__rows.length > 0 ? list.contentHeight : emptyBox.implicitHeight
 
             ListView {

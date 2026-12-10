@@ -66,6 +66,9 @@ T.Control {
     property int __activeResult: -1
     readonly property bool __hasFocus: activeFocus || searchInput.activeFocus
     readonly property bool __hovered: boxHover.hovered
+    // Right-to-left by locale only: LayoutMirroring mirrors text alignment
+    // and positioners by itself, so only flip them when it is not enabled.
+    readonly property bool __flip: mirrored && !LayoutMirroring.enabled
 
     // ---- Paths --------------------------------------------------------------
 
@@ -457,7 +460,7 @@ T.Control {
             width: parent.width
             height: parent.height
             verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: control.mirrored ? Text.AlignRight : Text.AlignLeft
+            horizontalAlignment: control.__flip ? Text.AlignRight : Text.AlignLeft
             elide: Text.ElideRight
             text: control.__displayText
             font: control.font
@@ -474,7 +477,7 @@ T.Control {
             width: parent.width
             height: parent.height
             verticalAlignment: Text.AlignVCenter
-            horizontalAlignment: control.mirrored ? Text.AlignRight : Text.AlignLeft
+            horizontalAlignment: control.__flip ? Text.AlignRight : Text.AlignLeft
             elide: Text.ElideRight
             text: control.placeholder
             font: control.font
@@ -485,7 +488,7 @@ T.Control {
             id: searchInput
             anchors.fill: parent
             verticalAlignment: TextInput.AlignVCenter
-            horizontalAlignment: control.mirrored ? TextInput.AlignRight : TextInput.AlignLeft
+            horizontalAlignment: control.__flip ? TextInput.AlignRight : TextInput.AlignLeft
             enabled: control.enabled
             visible: control.showSearch
             readOnly: !control.showSearch
@@ -530,6 +533,10 @@ T.Control {
         }
 
         contentItem: Item {
+            // The dropdown follows the cascader's direction: the columns run
+            // right to left when it is mirrored.
+            LayoutMirroring.enabled: control.mirrored
+            LayoutMirroring.childrenInherit: true
             implicitWidth: control.__searching ? (control.__results.length > 0 ? results.implicitWidth : Math.max(control.width, emptyBox.implicitWidth))
                                                : columnRow.implicitWidth
             implicitHeight: control.__searching && control.__results.length === 0 ? emptyBox.implicitHeight : 180
@@ -537,7 +544,6 @@ T.Control {
             Row {
                 id: columnRow
                 visible: !control.__searching
-                layoutDirection: control.mirrored ? Qt.RightToLeft : Qt.LeftToRight
 
                 Repeater {
                     model: control.__columns.length

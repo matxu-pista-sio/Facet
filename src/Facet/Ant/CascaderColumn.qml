@@ -108,7 +108,7 @@ Item {
                     textFormat: item.row.highlight !== undefined ? Text.StyledText : Text.PlainText
                     font: item.font
                     elide: Text.ElideRight
-                    horizontalAlignment: root.mirrored ? Text.AlignRight : Text.AlignLeft
+                    horizontalAlignment: root.mirrored && !LayoutMirroring.enabled ? Text.AlignRight : Text.AlignLeft
                     color: item.enabled ? root.token.colorText : root.token.colorTextDisabled
                 }
                 Icon {

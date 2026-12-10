@@ -34,8 +34,9 @@ T.ItemDelegate {
                             implicitContentWidth + leftPadding + rightPadding)
     implicitHeight: Math.max(token.controlHeight, implicitContentHeight + topPadding + bottomPadding)
 
-    leftPadding: grouped ? token.controlPaddingHorizontal * 2 : token.controlPaddingHorizontal
-    rightPadding: token.controlPaddingHorizontal
+    // Grouped options are indented on the start side.
+    leftPadding: grouped && !mirrored ? token.controlPaddingHorizontal * 2 : token.controlPaddingHorizontal
+    rightPadding: grouped && mirrored ? token.controlPaddingHorizontal * 2 : token.controlPaddingHorizontal
     topPadding: Math.round((token.controlHeight - token.fontSize * token.lineHeight) / 2)
     bottomPadding: topPadding
     hoverEnabled: !group
@@ -63,7 +64,7 @@ T.ItemDelegate {
             text: root.text
             font: root.font
             elide: Text.ElideRight
-            horizontalAlignment: root.mirrored ? Text.AlignRight : Text.AlignLeft
+            horizontalAlignment: root.mirrored && !LayoutMirroring.enabled ? Text.AlignRight : Text.AlignLeft
             color: root.group ? root.token.colorTextDescription
                  : root.enabled ? root.token.colorText : root.token.colorTextDisabled
         }
