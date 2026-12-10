@@ -9,7 +9,7 @@ GalleryPage {
     id: page
     title: "Groups"
     description: "Components that arrange other controls: ButtonStrip (Blueprint's ButtonGroup), ControlGroup, "
-               + "SegmentedControl, FormGroup, Navbar and Breadcrumbs."
+               + "SegmentedControl, FormGroup, Qt's GroupBox (drawn as a Section), Navbar and Breadcrumbs."
 
     Example {
         title: "ButtonStrip"
@@ -116,6 +116,33 @@ GalleryPage {
                 disabled: true
                 TextField { Layout.fillWidth: true; placeholderText: "Disabled" }
             }
+        }
+    }
+
+    Example {
+        title: "GroupBox"
+        description: "Qt's GroupBox drawn as a Blueprint Section: a titled card with a divider under the header."
+        GroupBox {
+            title: "Network"
+            width: 280
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: 12
+                CheckBox { text: "Use a proxy"; checked: true }
+                TextField { Layout.fillWidth: true; placeholderText: "proxy.example.com" }
+            }
+        }
+        GroupBox {
+            title: "Compact"
+            compact: true
+            width: 240
+            Label { text: "A 40px header, 16px padding." }
+        }
+        GroupBox {
+            title: "Disabled"
+            enabled: false
+            width: 240
+            CheckBox { text: "Not available"; checked: true }
         }
     }
 

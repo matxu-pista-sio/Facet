@@ -130,6 +130,7 @@ set(FACET_BLUEPRINT_NAVIGATION_INTERNAL
 
 # Display: Tag, Callout, Card, Section, NonIdealState, EntityTitle, ...
 set(FACET_BLUEPRINT_DISPLAY_CONTROLS
+    GroupBox.qml
 )
 set(FACET_BLUEPRINT_DISPLAY_COMPONENTS
     ButtonStrip.qml
