@@ -62,6 +62,26 @@ AntGalleryPage {
     }
 
     AntExample {
+        title: "Cascader"
+        description: "Picks a path through nested options, one column per level. The first one opens columns on "
+                   + "hover (expandTrigger: \"hover\"), the second accepts any level (changeOnSelect), the third "
+                   + "searches the paths (showSearch)."
+        Item {
+            implicitWidth: 260
+            implicitHeight: 230
+            Cascader {
+                width: 260
+                options: page.residences
+                value: ["zhejiang", "hangzhou", "xihu"]
+                expandTrigger: "hover"
+                open: true
+            }
+        }
+        Cascader { width: 200; options: page.residences; placeholder: "Any level"; changeOnSelect: true }
+        Cascader { width: 200; options: page.residences; placeholder: "Search"; showSearch: true }
+    }
+
+    AntExample {
         title: "Basic usage"
         description: "A single Select, with a placeholder, disabled, loading and allowClear."
         Select { width: 120; options: page.people; value: "lucy" }
@@ -119,26 +139,6 @@ AntGalleryPage {
             options: []
             onSearched: text => mirror.options = text.length > 0 ? [text, text + text, text + text + text] : []
         }
-    }
-
-    AntExample {
-        title: "Cascader"
-        description: "Picks a path through nested options, one column per level. The first one opens columns on "
-                   + "hover (expandTrigger: \"hover\"), the second accepts any level (changeOnSelect), the third "
-                   + "searches the paths (showSearch)."
-        Item {
-            implicitWidth: 260
-            implicitHeight: 230
-            Cascader {
-                width: 260
-                options: page.residences
-                value: ["zhejiang", "hangzhou", "xihu"]
-                expandTrigger: "hover"
-                open: true
-            }
-        }
-        Cascader { width: 200; options: page.residences; placeholder: "Any level"; changeOnSelect: true }
-        Cascader { width: 200; options: page.residences; placeholder: "Search"; showSearch: true }
     }
 
     AntExample {
