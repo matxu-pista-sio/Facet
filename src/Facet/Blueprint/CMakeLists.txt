@@ -142,6 +142,7 @@ set(FACET_BLUEPRINT_DISPLAY_COMPONENTS
     Card.qml
     Code.qml
     Collapse.qml
+    CompoundTag.qml
     Divider.qml
     EntityTitle.qml
     Heading.qml

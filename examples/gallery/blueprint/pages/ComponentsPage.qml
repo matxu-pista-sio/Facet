@@ -9,8 +9,9 @@ import Facet.Gallery
 GalleryPage {
     id: page
     title: "Components"
-    description: "Blueprint components that Qt Quick Controls does not have: Tag, Callout, Card, Section, "
-               + "NonIdealState, EntityTitle, Skeleton, KeyCombo, Heading, Code and Divider."
+    description: "Blueprint components that Qt Quick Controls does not have: Tag, CompoundTag, Callout, Card, "
+               + "CardList, control cards, Section, NonIdealState, EntityTitle, Skeleton, KeyCombo, Heading, Code "
+               + "and Divider."
 
     readonly property var intents: [
         { name: "Default", value: Blueprint.NoIntent },
@@ -53,6 +54,49 @@ GalleryPage {
                 Tag { text: "Right icon"; Blueprint.rightIcon: "caret-down"; Blueprint.variant: Blueprint.Minimal }
                 Tag { text: "Large"; Blueprint.size: Blueprint.Large; icon.name: "geolocation"; removable: true }
                 Tag { text: "Large minimal"; Blueprint.size: Blueprint.Large; Blueprint.variant: Blueprint.Minimal; Blueprint.intent: Blueprint.Danger }
+            }
+        }
+    }
+
+    Example {
+        title: "CompoundTag"
+        description: "A tag in two parts: a darker left part and the value on the right."
+        flow.width: page.width - 104
+        ColumnLayout {
+            spacing: 12
+            Row {
+                spacing: 8
+                Repeater {
+                    model: page.intents
+                    delegate: CompoundTag {
+                        required property var modelData
+                        leftText: "Intent"
+                        text: modelData.name
+                        Blueprint.intent: modelData.value
+                    }
+                }
+            }
+            Row {
+                spacing: 8
+                Repeater {
+                    model: page.intents
+                    delegate: CompoundTag {
+                        required property var modelData
+                        leftText: "Minimal"
+                        text: modelData.name
+                        Blueprint.intent: modelData.value
+                        Blueprint.variant: Blueprint.Minimal
+                        interactive: true
+                    }
+                }
+            }
+            Row {
+                spacing: 8
+                CompoundTag { leftText: "Owner"; text: "Jane"; icon.name: "person"; round: true }
+                CompoundTag { leftText: "Env"; text: "prod"; removable: true; Blueprint.intent: Blueprint.Danger }
+                CompoundTag { leftText: "Sort"; text: "Name"; Blueprint.rightIcon: "caret-down"; interactive: true }
+                CompoundTag { leftText: "Large"; text: "Tag"; icon.name: "tag"; Blueprint.size: Blueprint.Large; removable: true }
+                CompoundTag { leftText: "Large"; text: "Round"; round: true; Blueprint.size: Blueprint.Large; Blueprint.intent: Blueprint.Primary }
             }
         }
     }
