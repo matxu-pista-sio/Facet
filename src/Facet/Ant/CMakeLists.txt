@@ -243,6 +243,7 @@ set(FACET_ANT_SELECT_COMPONENTS
     Select.qml
 )
 set(FACET_ANT_SELECT_INTERNAL
+    selectoptions.js
     SelectOption.qml
     SelectPopup.qml
     SelectSuffix.qml

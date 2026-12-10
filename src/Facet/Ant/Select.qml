@@ -35,6 +35,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Ant
+import "selectoptions.js" as Options
 
 T.Control {
     id: control
@@ -113,61 +114,30 @@ T.Control {
         const v = control.value
         if (v === undefined || v === null)
             return []
-        if (control.__multiple && control.__isList(v))
-            return control.__toArray(v)
+        if (control.__multiple && Options.isList(v))
+            return Options.toArray(v)
         return [v]
     }
     readonly property bool __hasValue: __values.length > 0
     readonly property bool __maxReached: __multiple && maxCount >= 0 && __values.length >= maxCount
 
     // value -> normalized option ({ value, label, disabled, raw }).
-    readonly property var __byValue: {
-        const map = new Map()
-        const add = o => {
-            const n = control.__normalize(o)
-            if (n && !map.has(n.value))
-                map.set(n.value, n)
-        }
-        for (const o of control.__toArray(control.options)) {
-            if (control.__isGroup(o))
-                control.__toArray(o.options).forEach(add)
-            else
-                add(o)
-        }
-        return map
+    readonly property var __byValue: Options.valueMap(options)
+
+    // Tags mode: values that are not options are offered as options too
+    // (sorted, after the others, like antd).
+    readonly property var __customValues: {
+        if (!__tags)
+            return []
+        const extra = __values.filter(v => !__byValue.has(v))
+        extra.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+        return extra
     }
 
     // The dropdown rows: { kind: "group" | "option", value, label, disabled,
     // grouped, create, raw }, filtered by the search text.
-    readonly property var __rows: __buildRows()
-
-    // Lists may arrive as JS arrays or as converted sequences (QVariantList),
-    // which Array.isArray does not recognize.
-    function __isList(x) {
-        return x !== null && typeof x === "object" && typeof x.length === "number"
-    }
-
-    function __toArray(x) {
-        if (!control.__isList(x))
-            return []
-        const a = []
-        for (let i = 0; i < x.length; ++i)
-            a.push(x[i])
-        return a
-    }
-
-    function __isGroup(o) {
-        return o !== null && typeof o === "object" && control.__isList(o.options)
-    }
-
-    function __normalize(o) {
-        if (o === undefined || o === null)
-            return null
-        if (typeof o !== "object")
-            return { value: o, label: String(o), disabled: false, raw: { value: o, label: String(o) } }
-        const label = o.label !== undefined && o.label !== null ? String(o.label) : String(o.value)
-        return { value: o.value, label: label, disabled: !!o.disabled, raw: o }
-    }
+    readonly property var __rows: Options.buildRows(options, __search, filterOption, optionFilterProp,
+                                                    __customValues, __tags)
 
     function __labelFor(v) {
         const o = control.__byValue.get(v)
@@ -177,94 +147,6 @@ T.Control {
     function __optionFor(v) {
         const o = control.__byValue.get(v)
         return o ? o.raw : { value: v, label: String(v) }
-    }
-
-    function __buildRows() {
-        const search = control.__search
-        const items = []
-        for (const o of control.__toArray(control.options)) {
-            if (control.__isGroup(o)) {
-                const children = []
-                for (const c of control.__toArray(o.options)) {
-                    const n = control.__normalize(c)
-                    if (n)
-                        children.push(n)
-                }
-                items.push({ group: true, label: o.label !== undefined ? String(o.label) : "", raw: o, children: children })
-            } else {
-                const n = control.__normalize(o)
-                if (n)
-                    items.push(n)
-            }
-        }
-        // Tags mode: values that are not options become options (antd sorts them).
-        if (control.__tags) {
-            const extra = control.__values.filter(v => !control.__byValue.has(v))
-            extra.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
-            for (const v of extra)
-                items.push(control.__normalize(v))
-        }
-
-        let filtered = items
-        if (search.length > 0 && control.filterOption !== false) {
-            const custom = typeof control.filterOption === "function"
-            const upper = search.toUpperCase()
-            const prop = control.optionFilterProp
-            const has = (x, text) => x !== undefined && x !== null && String(x).toUpperCase().indexOf(text) >= 0
-            const matches = item => {
-                if (custom)
-                    return !!control.filterOption(search, item.raw)
-                if (prop.length > 0)
-                    return has(item.raw[prop], upper)
-                if (item.group)
-                    return has(item.label, upper)
-                return has(item.value, upper)
-            }
-            filtered = []
-            for (const item of items) {
-                if (item.group) {
-                    if (matches(item)) {
-                        filtered.push(item)
-                    } else {
-                        const children = item.children.filter(matches)
-                        if (children.length > 0)
-                            filtered.push({ group: true, label: item.label, raw: item.raw, children: children })
-                    }
-                } else if (matches(item)) {
-                    filtered.push(item)
-                }
-            }
-        }
-
-        const rows = []
-        // Tags mode offers the search text itself first, unless an option has
-        // that value already.
-        if (control.__tags && search.length > 0) {
-            let exists = false
-            for (const item of filtered) {
-                const list = item.group ? item.children : [item]
-                for (const c of list) {
-                    if (c.value === search || (control.optionFilterProp.length > 0 && c.raw[control.optionFilterProp] === search))
-                        exists = true
-                }
-            }
-            const known = control.__byValue.get(search)
-            if (!exists && !(known && known.disabled))
-                rows.push({ kind: "option", value: search, label: search, disabled: false, grouped: false, create: true,
-                            raw: { value: search, label: search } })
-        }
-        for (const item of filtered) {
-            if (item.group) {
-                rows.push({ kind: "group", label: item.label, disabled: true, grouped: false, create: false, raw: item.raw })
-                for (const c of item.children)
-                    rows.push({ kind: "option", value: c.value, label: c.label, disabled: c.disabled, grouped: true,
-                                create: false, raw: c.raw })
-            } else {
-                rows.push({ kind: "option", value: item.value, label: item.label, disabled: item.disabled, grouped: false,
-                            create: false, raw: item.raw })
-            }
-        }
-        return rows
     }
 
     function __isSelected(v) {
@@ -390,7 +272,7 @@ T.Control {
 
     function __splitTokens(text) {
         let parts = [text]
-        for (const sep of control.__toArray(control.tokenSeparators)) {
+        for (const sep of Options.toArray(control.tokenSeparators)) {
             const next = []
             for (const p of parts)
                 p.split(sep).forEach(x => next.push(x))
@@ -400,7 +282,7 @@ T.Control {
     }
 
     function __onSearchEdited(text) {
-        const separators = control.__toArray(control.tokenSeparators)
+        const separators = Options.toArray(control.tokenSeparators)
         if (control.__multiple && separators.some(s => s.length > 0 && text.indexOf(s) >= 0)) {
             const values = control.__values.slice()
             for (const part of control.__splitTokens(text)) {
@@ -512,10 +394,10 @@ T.Control {
 
     function __syncPopup() {
         if (control.open && control.enabled && control.__popupHasContent) {
-            if (!popup.visible)
-                popup.open()
-        } else if (popup.visible) {
-            popup.close()
+            if (!dropdown.visible)
+                dropdown.open()
+        } else if (dropdown.visible) {
+            dropdown.close()
         }
     }
 
@@ -811,7 +693,7 @@ T.Control {
 
     // The dropdown (a Popup, like ComboBox.popup).
     readonly property T.Popup popup: SelectPopup {
-        id: popup
+        id: dropdown
         parent: control
         owner: control
         width: control.popupMatchSelectWidth === true ? control.width
