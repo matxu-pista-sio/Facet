@@ -6,15 +6,27 @@
 //     Switch { Ant.size: Ant.Small }
 //     Switch { Ant.loading: true; checked: true }
 //     Switch { text: "Notifications" }          // Qt's label, beside the track
+//     Switch { checkedText: "ON"; uncheckedText: "OFF" }                   // inside the track
+//     Switch { checkedIcon: "CheckOutlined"; uncheckedIcon: "CloseOutlined" }
 //
 // Track, handle, the pressed stretch, loading and the wave follow antd's
 // switch/style/index.js. A loading switch ignores clicks, like antd.
+// checkedText / uncheckedText and checkedIcon / uncheckedIcon (Ant icon
+// names) are antd's checkedChildren / unCheckedChildren: 12px white content
+// inside the track, which grows to fit it. They are Facet.Ant additions:
+// they work under `import QtQuick.Controls`, and `import Facet.Ant` also
+// makes them known to qmllint.
 import QtQuick
 import QtQuick.Templates as T
 import Facet.Ant
 
 T.Switch {
     id: control
+
+    property string checkedText
+    property string uncheckedText
+    property string checkedIcon
+    property string uncheckedIcon
 
     readonly property AntToken __t: Ant.token
 
@@ -49,6 +61,11 @@ T.Switch {
         small: control.Ant.size === Ant.Small
         loading: control.Ant.loading
         focusVisible: control.visualFocus
+        mirrored: control.mirrored
+        checkedText: control.checkedText
+        uncheckedText: control.uncheckedText
+        checkedIcon: control.checkedIcon
+        uncheckedIcon: control.uncheckedIcon
     }
 
     contentItem: SelectionLabel {

@@ -60,6 +60,7 @@ T.SwitchDelegate {
         enabled: control.enabled
         small: control.Ant.size === Ant.Small
         loading: control.Ant.loading
+        mirrored: control.mirrored
     }
 
     background: SelectionDelegateBackground {

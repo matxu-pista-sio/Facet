@@ -47,6 +47,21 @@ AntGalleryPage {
     }
 
     AntExample {
+        title: "Switch with text and icons"
+        description: "checkedText / uncheckedText and checkedIcon / uncheckedIcon put antd's checkedChildren / "
+                   + "unCheckedChildren inside the track, which grows to fit them."
+        Switch { checkedText: "ON"; uncheckedText: "OFF"; checked: true }
+        Switch { checkedText: "ON"; uncheckedText: "OFF" }
+        Switch { checkedText: "开启"; uncheckedText: "关闭"; checked: true }
+        Switch { checkedText: "1"; uncheckedText: "0" }
+        Switch { checkedIcon: "CheckOutlined"; uncheckedIcon: "CloseOutlined"; checked: true }
+        Switch { checkedIcon: "CheckOutlined"; uncheckedIcon: "CloseOutlined" }
+        Switch { checkedText: "ON"; uncheckedText: "OFF"; checked: true; Ant.size: Ant.Small }
+        Switch { checkedText: "ON"; uncheckedText: "OFF"; Ant.size: Ant.Small }
+        Switch { checkedText: "Notifications"; uncheckedText: "Off"; checked: true }
+    }
+
+    AntExample {
         title: "RadioGroup"
         description: "antd Radio.Group: radios, or joined buttons with optionType: \"button\" in the outline or "
                    + "solid buttonStyle, sized by Ant.size."
