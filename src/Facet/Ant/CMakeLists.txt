@@ -236,6 +236,7 @@ set(FACET_ANT_DATES_CONTROLS
 )
 set(FACET_ANT_DATES_COMPONENTS
     DatePicker.qml
+    RangePicker.qml
     TimePicker.qml
 )
 set(FACET_ANT_DATES_INTERNAL
