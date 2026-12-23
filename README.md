@@ -46,7 +46,8 @@ FetchContent_MakeAvailable(Facet)
 **2. Link a design system** to your app:
 
 ```cmake
-target_link_libraries(myapp PRIVATE Qt6::Quick Qt6::QuickControls2 Facet::Ant)   # or Facet::Blueprint
+# Facet::Ant for Ant Design, Facet::Blueprint for Blueprint
+target_link_libraries(myapp PRIVATE Qt6::Quick Qt6::QuickControls2 Facet::Ant)
 ```
 
 Linking is enough: Facet's QML is compiled into the library, so there is no
