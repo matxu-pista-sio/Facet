@@ -810,3 +810,25 @@ It bundles icon fonts and derives design tokens from:
 
 Details are in [NOTICE](NOTICE). Facet is not affiliated with or endorsed by
 Palantir or the Ant Design team.
+
+---
+
+## From the author of Facet: Denderites
+
+<p align="center">
+  <a href="https://denderites.com"><img src="docs/images/denderites/desktop.png" height="200" alt="Denderites on the desktop: a launch plan with tasks, owners, deadlines and roll-ups"></a>
+  <a href="https://denderites.com"><img src="docs/images/denderites/phone.png" height="200" alt="The same map on a phone"></a>
+  <a href="https://denderites.com"><img src="docs/images/denderites/goal.png" height="200" alt="Fireworks over the map when a goal is reached"></a>
+</p>
+
+**[Denderites](https://denderites.com)** is a keyboard-driven mind mapper for
+very large trees, built with Qt Quick. Notes, tasks, timers, deadlines, goals
+and decisions grow in one living tree that stays readable at ten nodes and at
+a hundred thousand. Vim keys on the desktop, touch on the phone, and shared
+maps where your team and your AI agents work side by side.
+
+<p align="center">
+  <b><a href="https://denderites.com/app/">Open the app, free</a></b> ·
+  <a href="https://denderites.com/download/">Download</a><br>
+  <sub>Linux · Windows · macOS · Android · the web</sub>
+</p>
