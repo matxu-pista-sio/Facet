@@ -1,30 +1,83 @@
-# Facet
+<h1 align="center">Facet</h1>
 
-**Design-system styles for Qt Quick Controls.** Facet makes ordinary Qt Quick
-Controls look and behave like a well-known web design system, and adds that
-system's components that Qt does not have.
+<p align="center">
+  <b>Your Qt Quick app, in the web's best design systems.</b><br>
+  One line of C++ redraws every Qt Quick control as
+  <a href="https://blueprintjs.com">Blueprint</a> or <a href="https://ant.design">Ant Design</a>:
+  matched to the original, themeable, and with the components Qt never had.
+</p>
 
-| Module | Design system | Controls styled | Extra components |
-|---|---|---|---|
-| [`Facet.Blueprint`](#facetblueprint) | [Blueprint](https://blueprintjs.com) 6 by Palantir | 60 | 50 |
-| [`Facet.Ant`](#facetant) | [Ant Design](https://ant.design) 6 (antd 6.7) | 59 | 64 |
-
-Every visual control in Qt Quick Controls 6.12 is styled (`SwipeView` has
-nothing to draw, and Facet.Ant keeps Basic's `StackView` transitions since antd
-has none), and the extra components
-cover what desktop apps reach for: date and time pickers, selects with tags and
-search, color picking, tag inputs, command palettes, sortable and filterable
-tables. Facet targets **Qt 6.12 LTS and newer**, CMake and C++17.
+<p align="center">
+  <img alt="Qt 6.12+" src="https://img.shields.io/badge/Qt-6.12%2B-41cd52?logo=qt&logoColor=white">
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599c?logo=cplusplus&logoColor=white">
+  <img alt="CMake 3.22+" src="https://img.shields.io/badge/CMake-3.22%2B-064f8c?logo=cmake&logoColor=white">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+</p>
 
 | Blueprint | Ant Design |
 |---|---|
 | ![Blueprint buttons, light theme](docs/images/blueprint/buttons-light.png) | ![Ant Design themed from three seeds](docs/images/ant/theme-light.png) |
 | ![Blueprint Select and MultiSelect, dark theme](docs/images/blueprint/select-dark.png) | ![Ant Design date and time pickers, dark theme](docs/images/ant/dates-dark.png) |
 
+```cpp
+QQuickStyle::setStyle("Facet.Ant");   // or "Facet.Blueprint": that is the whole migration
+```
+
+| Module | Design system | Controls styled | Extra components |
+|---|---|---|---|
+| [`Facet.Blueprint`](#facetblueprint) | [Blueprint](https://blueprintjs.com) 6 by Palantir | 60 | 50 |
+| [`Facet.Ant`](#facetant) | [Ant Design](https://ant.design) 6 (antd 6.7) | 59 | 64 |
+
+## Why Facet
+
+- **No rewrite.** Facet is a Qt Quick Controls style. The `Button`, `TextField`,
+  `ComboBox`, `Menu`, `Dialog`, `TreeView` and `TableView` you already use are
+  redrawn by the design system, and your QML stays as it is.
+- **Looks like the real thing.** Each control was measured from the library's
+  own CSS in a browser, with hover, pressed and focus states, and compared
+  with renders of the original.
+- **More than a skin.** On top of the 119 styled controls come 114 components
+  Qt Quick does not have: date and time pickers, selects with tags and search,
+  cascaders, a color picker, a command palette, tables that sort, filter and
+  page, checkable trees, toasts, drawers, steps, popconfirms and more.
+- **Theming that scales.** Light, dark or the system's scheme, per window or
+  per subtree. Facet.Ant derives its whole palette from a few seed colors as
+  antd 6 does, with a C++ port of antd's algorithm that is tested against antd.
+- **1,554 icons included.** Blueprint's and Ant Design's complete icon sets
+  ship as fonts: `icon.name: "SaveOutlined"` just works.
+- **Built like Qt's own styles.** It has the architecture of Qt's Material and
+  Universal styles: `QtQuick.Templates` controls in a `qt_add_qml_module`, and
+  a C++ attached type that propagates like `Material.theme`. The QML is
+  compiled ahead of time, qmllint reports zero warnings, and QuickTest suites
+  cover the components.
+- **Free for any app.** Apache-2.0, for open-source and commercial apps alike.
+
+Facet targets **Qt 6.12 LTS and newer**, CMake and C++17. Every visual control
+in Qt Quick Controls 6.12 is styled (`SwipeView` has nothing to draw, and
+Facet.Ant keeps Basic's `StackView` transitions since antd has none).
+
+## Try it in a minute
+
+```sh
+git clone https://github.com/matxu-pista-sio/Facet.git && cd Facet
+cmake --preset default -DCMAKE_PREFIX_PATH=$HOME/Qt/6.12.1/gcc_64
+cmake --build build/default
+./build/default/examples/gallery/facet-gallery --design ant     # or --design blueprint
+```
+
+The gallery has a page per area, a dark-theme switch and a button that swaps
+the design system. Have a QML file already? Restyle it without writing any C++:
+
+```sh
+QML_IMPORT_PATH=build/default/qml QT_QUICK_CONTROLS_STYLE=Facet.Ant \
+    $HOME/Qt/6.12.1/gcc_64/bin/qml your-file.qml
+```
+
 ---
 
 ## Contents
 
+- [Why Facet](#why-facet) · [Try it in a minute](#try-it-in-a-minute)
 - [Quick start](#quick-start)
 - [Adding Facet to your project](#adding-facet-to-your-project)
 - [Two ways to use a style](#two-ways-to-use-a-style)
@@ -98,7 +151,7 @@ system. Complete apps: [`examples/hello`](examples/hello) (Blueprint) and
 ```cmake
 include(FetchContent)
 FetchContent_Declare(Facet
-    GIT_REPOSITORY <url of this repository>
+    GIT_REPOSITORY https://github.com/matxu-pista-sio/Facet.git
     GIT_TAG        main)
 FetchContent_MakeAvailable(Facet)      # or: add_subdirectory(third_party/facet)
 
