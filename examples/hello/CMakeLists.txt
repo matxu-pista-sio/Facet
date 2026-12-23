@@ -1,4 +1,4 @@
-# The smallest app using Facet.Blueprint. See README.md, "Quick start".
+# The smallest app using Facet.Blueprint. See README.md, "Add Facet to your CMake project", and docs/blueprint.md.
 qt_add_executable(facet-hello main.cpp)
 
 qt_add_qml_module(facet-hello

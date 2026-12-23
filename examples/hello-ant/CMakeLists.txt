@@ -1,4 +1,4 @@
-# The smallest app using Facet.Ant. See README.md, "Ant Design".
+# The smallest app using Facet.Ant. See README.md, "Add Facet to your CMake project", and docs/ant.md.
 qt_add_executable(facet-hello-ant main.cpp)
 
 qt_add_qml_module(facet-hello-ant
